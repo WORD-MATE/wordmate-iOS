@@ -32,6 +32,9 @@ struct StudentNotificationOverlay: View {
             Text("알림")
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(StudentMainPalette.ink)
+                .padding(.horizontal, 5)
+                .padding(.vertical, 2)
+                .background(Color(red: 250 / 255, green: 225 / 255, blue: 88 / 255), in: RoundedRectangle(cornerRadius: 4))
 
             Text("3")
                 .font(.system(size: 10, weight: .bold))

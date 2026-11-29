@@ -28,7 +28,7 @@ struct StudentNotificationItem: Identifiable {
         StudentNotificationItem(
             id: "friend-request",
             title: "친구 요청",
-            message: "욱골걸님이 친구 요청을 보냈어요.",
+            message: "옥물걸님이 친구 요청을 보냈어요.",
             time: "2시간 전",
             symbol: "person.2.fill",
             tint: Color(red: 75 / 255, green: 148 / 255, blue: 225 / 255)
