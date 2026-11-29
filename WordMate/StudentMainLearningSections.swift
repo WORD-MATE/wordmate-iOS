@@ -96,7 +96,7 @@ struct StudentMainLearningSections: View {
                 HStack {
                     Spacer()
                     Text("퀴즈 풀기  ›")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(StudentMainPalette.ink)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
@@ -121,6 +121,7 @@ struct StudentMainLearningSections: View {
                 missionRow(title: "오늘의 문장 퀴즈", progress: "0/1", reward: "+10 XP", isComplete: false)
             }
             .padding(.horizontal, 12)
+            .padding(.vertical, 4)
             .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
         }
     }
@@ -128,9 +129,9 @@ struct StudentMainLearningSections: View {
     private var ranking: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                HStack(spacing: 10) {
+                HStack(spacing: 16) {
                     Text("23위")
-                        .font(.system(size: 24, weight: .heavy))
+                        .font(.system(size: 28, weight: .heavy))
                         .tracking(-0.4)
                     HStack(spacing: 2) {
                         Image(systemName: "arrow.up")
@@ -147,22 +148,25 @@ struct StudentMainLearningSections: View {
                 StudentMainNoticeButton(title: "전체 랭킹", onAction: onAction) {
                     HStack(spacing: 4) {
                         Text("전체 랭킹")
-                            .font(.system(size: 10, weight: .medium))
+                            .font(.system(size: 12, weight: .medium))
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 9, weight: .semibold))
+                            .font(.system(size: 10, weight: .semibold))
                     }
                     .foregroundStyle(StudentMainPalette.muted)
                 }
             }
 
-            VStack(spacing: 2) {
+            VStack(spacing: 3) {
                 rankingRow(place: "22", name: "양지우", xp: "450 XP", change: "+38", isCurrentUser: false)
                 rankingRow(place: "23", name: "나", xp: "412 XP", change: "", isCurrentUser: true)
                 rankingRow(place: "24", name: "양지우", xp: "401 XP", change: "−11", isCurrentUser: false)
             }
-            .padding(8)
-            .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
+            .padding(.horizontal, 4)
+            .padding(.vertical, 8)
         }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
     }
 
     private func sectionTitle(_ title: String) -> some View {
@@ -219,17 +223,21 @@ struct StudentMainLearningSections: View {
                     .frame(width: 20)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(title)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(StudentMainPalette.ink)
-                    if !isComplete {
-                        ProgressView(value: progressValue(for: progress), total: progressTotal(for: progress))
-                            .tint(StudentMainPalette.lime)
+                    HStack(spacing: 4) {
+                        Text(title)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(StudentMainPalette.ink)
+                        Spacer(minLength: 4)
+                        Text(progress)
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(StudentMainPalette.muted)
                     }
+                    ProgressView(value: progressValue(for: progress), total: progressTotal(for: progress))
+                        .tint(StudentMainPalette.lime)
                 }
                 Spacer(minLength: 4)
                 Text(reward)
-                    .font(.system(size: isComplete ? 13 : 9, weight: isComplete ? .bold : .medium))
+                    .font(.system(size: isComplete ? 13 : 12, weight: isComplete ? .bold : .medium))
                     .foregroundStyle(isComplete ? StudentMainPalette.ink : StudentMainPalette.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -237,7 +245,7 @@ struct StudentMainLearningSections: View {
                     .frame(width: isComplete ? 97 : nil, height: isComplete ? 36 : nil)
                     .background(isComplete ? StudentMainPalette.lime : .clear, in: RoundedRectangle(cornerRadius: isComplete ? 4 : 0))
             }
-            .frame(minHeight: 42)
+            .frame(height: 64)
             .contentShape(Rectangle())
         }
     }
@@ -246,7 +254,7 @@ struct StudentMainLearningSections: View {
         StudentMainNoticeButton(title: "랭킹 \(place)위 \(name)", onAction: onAction) {
             HStack(spacing: 8) {
                 Text(place)
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 14, weight: .semibold))
                     .frame(width: 20)
                 Image(systemName: "person.fill")
                     .font(.system(size: 12, weight: .medium))
@@ -255,20 +263,20 @@ struct StudentMainLearningSections: View {
                     .background(Color(red: 232 / 255, green: 235 / 255, blue: 239 / 255), in: RoundedRectangle(cornerRadius: 6))
                     .accessibilityHidden(true)
                 Text(name)
-                    .font(.system(size: 12, weight: isCurrentUser ? .bold : .medium))
+                    .font(.system(size: 14, weight: isCurrentUser ? .bold : .medium))
                     .foregroundStyle(StudentMainPalette.ink)
                 Spacer()
                 Text(xp)
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 14, weight: .semibold))
                 if !change.isEmpty {
                     Text(change)
                         .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(StudentMainPalette.muted)
                 }
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, 12)
             .frame(height: 44)
-            .background(isCurrentUser ? Color(red: 232 / 255, green: 234 / 255, blue: 237 / 255) : .clear, in: RoundedRectangle(cornerRadius: 5))
+            .background(isCurrentUser ? Color(red: 232 / 255, green: 234 / 255, blue: 237 / 255) : .clear, in: RoundedRectangle(cornerRadius: 8))
             .contentShape(Rectangle())
         }
     }

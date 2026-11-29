@@ -13,9 +13,10 @@ struct StudentMainBottomBar: View {
         }
         .frame(height: 64)
         .background(.white)
-        .overlay {
+        .overlay(alignment: .top) {
             Rectangle()
-                .stroke(Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255), lineWidth: 1)
+                .fill(Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255))
+                .frame(height: 1)
         }
     }
 
@@ -38,6 +39,7 @@ struct StudentMainBottomBar: View {
         StudentMainNoticeButton(title: title, onAction: onAction) {
             VStack(spacing: 4) {
                 icon()
+                    .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
                     .frame(width: 23, height: 23)
                     .accessibilityHidden(true)
                 Text(title)
