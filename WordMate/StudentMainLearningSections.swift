@@ -18,7 +18,7 @@ struct StudentMainLearningSections: View {
             sectionTitle("오늘 할 일")
             HStack(spacing: 10) {
                 taskCard(title: "오늘의 복습", count: "12", icon: "arrow.clockwise", tint: Color(red: 76 / 255, green: 142 / 255, blue: 216 / 255))
-                taskCard(title: "오답노트", count: "7", icon: "xmark.circle", tint: Color(red: 236 / 255, green: 93 / 255, blue: 101 / 255))
+                taskCard(title: "오답노트", count: "7", icon: "xmark.circle", tint: Color(red: 236 / 255, green: 93 / 255, blue: 101 / 255), wrongNote: true)
             }
         }
     }
@@ -83,7 +83,12 @@ struct StudentMainLearningSections: View {
                         .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(StudentMainPalette.muted)
                 }
-                Text("Small habits, repeated every day, quietly shape who we become.")
+                (
+                    Text("Small habits, ")
+                    + Text("repeated every day").underline()
+                    + Text(", quietly shape ")
+                    + Text("who we become.").underline()
+                )
                     .font(.system(size: 14, weight: .heavy))
                     .tracking(-0.2)
                     .multilineTextAlignment(.leading)
@@ -95,7 +100,8 @@ struct StudentMainLearningSections: View {
                         .foregroundStyle(StudentMainPalette.ink)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
-                        .background(StudentMainPalette.lime, in: RoundedRectangle(cornerRadius: 5))
+                        .frame(width: 97, height: 36)
+                        .background(StudentMainPalette.lime, in: RoundedRectangle(cornerRadius: 4))
                 }
             }
             .padding(14)
@@ -122,11 +128,20 @@ struct StudentMainLearningSections: View {
     private var ranking: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                HStack(spacing: 6) {
-                    sectionTitle("23위")
-                    Text("▲ 5")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(Color(red: 75 / 255, green: 143 / 255, blue: 220 / 255))
+                HStack(spacing: 10) {
+                    Text("23위")
+                        .font(.system(size: 24, weight: .heavy))
+                        .tracking(-0.4)
+                    HStack(spacing: 2) {
+                        Image(systemName: "arrow.up")
+                            .font(.system(size: 8, weight: .bold))
+                        Text("5")
+                            .font(.system(size: 10, weight: .bold))
+                    }
+                    .foregroundStyle(Color(red: 67 / 255, green: 132 / 255, blue: 205 / 255))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 4)
+                    .background(Color(red: 229 / 255, green: 241 / 255, blue: 253 / 255), in: RoundedRectangle(cornerRadius: 3))
                 }
                 Spacer()
                 StudentMainNoticeButton(title: "전체 랭킹", onAction: onAction) {
@@ -141,7 +156,7 @@ struct StudentMainLearningSections: View {
             }
 
             VStack(spacing: 2) {
-                rankingRow(place: "22", name: "양지윤", xp: "450 XP", change: "+38", isCurrentUser: false)
+                rankingRow(place: "22", name: "양지우", xp: "450 XP", change: "+38", isCurrentUser: false)
                 rankingRow(place: "23", name: "나", xp: "412 XP", change: "", isCurrentUser: true)
                 rankingRow(place: "24", name: "양지우", xp: "401 XP", change: "−11", isCurrentUser: false)
             }
@@ -157,16 +172,27 @@ struct StudentMainLearningSections: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private func taskCard(title: String, count: String, icon: String, tint: Color) -> some View {
+    private func taskCard(title: String, count: String, icon: String, tint: Color, wrongNote: Bool = false) -> some View {
         StudentMainNoticeButton(title: title, onAction: onAction) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Image(systemName: icon)
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(tint)
-                        .frame(width: 28, height: 28)
-                        .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
-                        .accessibilityHidden(true)
+                    Group {
+                        if wrongNote {
+                            Image("WrongAnswersIcon")
+                                .resizable()
+                                .frame(width: 24, height: 24)
+                                .frame(width: 28, height: 28)
+                                .background(Color(red: 231 / 255, green: 234 / 255, blue: 238 / 255), in: RoundedRectangle(cornerRadius: 6))
+                        } else {
+                            Image(systemName: icon)
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(tint)
+                                .frame(width: 28, height: 28)
+                                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                        }
+                    }
+                    .frame(width: 28, height: 28)
+                    .accessibilityHidden(true)
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.system(size: 10, weight: .medium))
@@ -203,9 +229,13 @@ struct StudentMainLearningSections: View {
                 }
                 Spacer(minLength: 4)
                 Text(reward)
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundStyle(StudentMainPalette.muted)
+                    .font(.system(size: isComplete ? 13 : 9, weight: isComplete ? .bold : .medium))
+                    .foregroundStyle(isComplete ? StudentMainPalette.ink : StudentMainPalette.muted)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.horizontal, isComplete ? 14 : 0)
+                    .frame(width: isComplete ? 97 : nil, height: isComplete ? 36 : nil)
+                    .background(isComplete ? StudentMainPalette.lime : .clear, in: RoundedRectangle(cornerRadius: isComplete ? 4 : 0))
             }
             .frame(minHeight: 42)
             .contentShape(Rectangle())
@@ -216,28 +246,28 @@ struct StudentMainLearningSections: View {
         StudentMainNoticeButton(title: "랭킹 \(place)위 \(name)", onAction: onAction) {
             HStack(spacing: 8) {
                 Text(place)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .semibold))
                     .frame(width: 20)
                 Image(systemName: "person.fill")
-                    .font(.system(size: 9, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(StudentMainPalette.muted)
-                    .frame(width: 20, height: 20)
-                    .background(Color(red: 232 / 255, green: 235 / 255, blue: 239 / 255), in: Circle())
+                    .frame(width: 28, height: 28)
+                    .background(Color(red: 232 / 255, green: 235 / 255, blue: 239 / 255), in: RoundedRectangle(cornerRadius: 6))
                     .accessibilityHidden(true)
                 Text(name)
-                    .font(.system(size: 10, weight: isCurrentUser ? .bold : .medium))
+                    .font(.system(size: 12, weight: isCurrentUser ? .bold : .medium))
                     .foregroundStyle(StudentMainPalette.ink)
                 Spacer()
                 Text(xp)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .semibold))
                 if !change.isEmpty {
                     Text(change)
-                        .font(.system(size: 9, weight: .medium))
+                        .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(StudentMainPalette.muted)
                 }
             }
             .padding(.horizontal, 8)
-            .frame(height: 30)
+            .frame(height: 44)
             .background(isCurrentUser ? Color(red: 232 / 255, green: 234 / 255, blue: 237 / 255) : .clear, in: RoundedRectangle(cornerRadius: 5))
             .contentShape(Rectangle())
         }

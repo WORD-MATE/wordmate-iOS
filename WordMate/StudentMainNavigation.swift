@@ -5,27 +5,46 @@ struct StudentMainBottomBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            tabItem("홈", icon: "house.fill", selected: true)
-            tabItem("단어팩", icon: "square.grid.2x2", selected: false)
-            tabItem("대결", icon: "person.2", selected: false)
-            tabItem("랭킹", icon: "trophy", selected: false)
-            tabItem("마이", icon: "person", selected: false)
+            tabItem("홈", systemIcon: "house.fill", selected: true)
+            tabItem("단어팩", asset: "WordPackTabIcon", selected: false)
+            tabItem("대결", asset: "DuelTabIcon", selected: false)
+            tabItem("랭킹", systemIcon: "trophy.fill", selected: false)
+            tabItem("마이", systemIcon: "person.fill", selected: false)
         }
-        .padding(.top, 8)
-        .padding(.bottom, 4)
-        .background(.white.shadow(.drop(color: .black.opacity(0.07), radius: 8, y: -2)))
+        .frame(height: 64)
+        .background(.white)
+        .overlay {
+            Rectangle()
+                .stroke(Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255), lineWidth: 1)
+        }
     }
 
-    private func tabItem(_ title: String, icon: String, selected: Bool) -> some View {
+    private func tabItem(_ title: String, asset: String, selected: Bool) -> some View {
+        tabItem(title, selected: selected) {
+            Image(asset)
+                .resizable()
+                .renderingMode(.template)
+        }
+    }
+
+    private func tabItem(_ title: String, systemIcon: String, selected: Bool) -> some View {
+        tabItem(title, selected: selected) {
+            Image(systemName: systemIcon)
+                .font(.system(size: 18, weight: selected ? .semibold : .regular))
+        }
+    }
+
+    private func tabItem<Icon: View>(_ title: String, selected: Bool, @ViewBuilder icon: () -> Icon) -> some View {
         StudentMainNoticeButton(title: title, onAction: onAction) {
             VStack(spacing: 4) {
-                Image(systemName: icon)
-                    .font(.system(size: 15, weight: selected ? .semibold : .regular))
+                icon()
+                    .frame(width: 23, height: 23)
+                    .accessibilityHidden(true)
                 Text(title)
-                    .font(.system(size: 9, weight: selected ? .bold : .regular))
+                    .font(.system(size: 10, weight: selected ? .bold : .regular))
+                    .foregroundStyle(selected ? Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255) : StudentMainPalette.muted)
             }
-            .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
         }
     }
