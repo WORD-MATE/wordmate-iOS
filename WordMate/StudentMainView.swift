@@ -43,9 +43,15 @@ struct StudentMainView: View {
             Spacer()
 
             StudentMainNoticeButton(title: "알림", onAction: showNotice) {
-                Image(systemName: "bell.badge.fill")
+                Image(systemName: "bell")
                     .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(StudentMainPalette.muted)
+                    .overlay(alignment: .topTrailing) {
+                        Circle()
+                            .fill(Color(red: 239 / 255, green: 68 / 255, blue: 68 / 255))
+                            .frame(width: 6, height: 6)
+                            .offset(x: 1, y: -1)
+                    }
             }
         }
         .padding(.horizontal, 20)
@@ -85,18 +91,23 @@ struct StudentMainView: View {
     private var summaryCards: some View {
         HStack(spacing: 8) {
             summaryCard(title: "연속 학습", value: "7", suffix: "일", icon: "flame.fill", color: Color(red: 245 / 255, green: 96 / 255, blue: 72 / 255))
-            summaryCard(title: "실버", value: "Lv.12", suffix: "", icon: "chart.bar.fill", color: Color(red: 85 / 255, green: 179 / 255, blue: 158 / 255))
-            summaryCard(title: "오늘 XP", value: "86", suffix: "/500", icon: "sparkles", color: Color(red: 244 / 255, green: 184 / 255, blue: 54 / 255))
+            summaryCard(title: "실버", value: "Lv.12", suffix: "", icon: nil, color: Color(red: 85 / 255, green: 179 / 255, blue: 158 / 255))
+            summaryCard(title: "오늘 XP", value: "86", suffix: "/500", icon: nil, color: Color(red: 244 / 255, green: 184 / 255, blue: 54 / 255))
         }
     }
 
-    private func summaryCard(title: String, value: String, suffix: String, icon: String, color: Color) -> some View {
+    private func summaryCard(title: String, value: String, suffix: String, icon: String?, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 5) {
-                Image(systemName: icon)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(color)
-                    .accessibilityHidden(true)
+                if let icon {
+                    Image(systemName: icon)
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(color)
+                        .accessibilityHidden(true)
+                } else if title == "실버" {
+                    silverRankMark
+                        .accessibilityHidden(true)
+                }
                 Text(title)
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(StudentMainPalette.muted)
@@ -126,6 +137,12 @@ struct StudentMainView: View {
         .accessibilityElement(children: .combine)
     }
 
+    private var silverRankMark: some View {
+        Image("SilverRankIcon")
+            .resizable()
+            .frame(width: 14, height: 14)
+    }
+
     private func actionLabel(_ title: String, prominent: Bool) -> some View {
         HStack(spacing: 8) {
             Spacer(minLength: 0)
@@ -149,7 +166,7 @@ struct StudentMainView: View {
 enum StudentMainPalette {
     static let ink = Color(red: 20 / 255, green: 22 / 255, blue: 26 / 255)
     static let muted = Color(red: 111 / 255, green: 118 / 255, blue: 128 / 255)
-    static let lime = Color(red: 184 / 255, green: 228 / 255, blue: 36 / 255)
+    static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
     static let card = Color(red: 247 / 255, green: 248 / 255, blue: 250 / 255)
     static let heroStart = Color(red: 184 / 255, green: 231 / 255, blue: 38 / 255)
     static let heroEnd = Color(red: 82 / 255, green: 220 / 255, blue: 188 / 255)
