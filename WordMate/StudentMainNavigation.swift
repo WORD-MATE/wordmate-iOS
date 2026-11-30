@@ -2,14 +2,15 @@ import SwiftUI
 
 struct StudentMainBottomBar: View {
     let onAction: (String) -> Void
+    var selectedTab = "홈"
 
     var body: some View {
         HStack(spacing: 0) {
-            tabItem("홈", systemIcon: "house.fill", selected: true)
-            tabItem("단어팩", asset: "WordPackTabIcon", selected: false)
-            tabItem("대결", asset: "DuelTabIcon", selected: false)
-            tabItem("랭킹", systemIcon: "trophy.fill", selected: false)
-            tabItem("마이", systemIcon: "person.fill", selected: false)
+            tabItem("홈", systemIcon: "house.fill")
+            tabItem("단어팩", asset: "WordPackTabIcon")
+            tabItem("대결", asset: "DuelTabIcon")
+            tabItem("랭킹", systemIcon: "trophy.fill")
+            tabItem("마이", systemIcon: "person.fill")
         }
         .frame(height: 64)
         .background(.white)
@@ -20,23 +21,25 @@ struct StudentMainBottomBar: View {
         }
     }
 
-    private func tabItem(_ title: String, asset: String, selected: Bool) -> some View {
-        tabItem(title, selected: selected) {
+    private func tabItem(_ title: String, asset: String) -> some View {
+        tabItem(title) {
             Image(asset)
                 .resizable()
                 .renderingMode(.template)
         }
     }
 
-    private func tabItem(_ title: String, systemIcon: String, selected: Bool) -> some View {
-        tabItem(title, selected: selected) {
+    private func tabItem(_ title: String, systemIcon: String) -> some View {
+        tabItem(title) {
             Image(systemName: systemIcon)
-                .font(.system(size: 18, weight: selected ? .semibold : .regular))
+                .font(.system(size: 18, weight: selectedTab == title ? .semibold : .regular))
         }
     }
 
-    private func tabItem<Icon: View>(_ title: String, selected: Bool, @ViewBuilder icon: () -> Icon) -> some View {
-        StudentMainNoticeButton(title: title, onAction: onAction) {
+    private func tabItem<Icon: View>(_ title: String, @ViewBuilder icon: () -> Icon) -> some View {
+        let selected = selectedTab == title
+
+        return StudentMainNoticeButton(title: title, onAction: onAction) {
             VStack(spacing: 4) {
                 icon()
                     .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
