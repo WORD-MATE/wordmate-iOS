@@ -143,33 +143,29 @@ struct StudentWordPackView: View {
 
     private var searchField: some View {
         StudentMainNoticeButton(title: "검색", onAction: showNotice) {
-            HStack(spacing: 10) {
+            HStack(spacing: 12) {
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: 15, weight: .regular))
-                    .foregroundStyle(StudentMainPalette.muted)
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(WordPackPalette.placeholder)
                     .accessibilityHidden(true)
 
                 Text("단어팩 이름으로 검색")
-                    .font(.system(size: 13, weight: .regular))
-                    .foregroundStyle(StudentMainPalette.muted)
+                    .font(.system(size: 15, weight: .regular))
+                    .foregroundStyle(WordPackPalette.placeholder)
 
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.white, in: RoundedRectangle(cornerRadius: 8))
-            .overlay {
-                RoundedRectangle(cornerRadius: 8)
-                    .strokeBorder(Color(red: 229 / 255, green: 232 / 255, blue: 236 / 255), lineWidth: 1)
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 8))
+            .padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
+            .contentShape(RoundedRectangle(cornerRadius: 6))
         }
         .accessibilityHint("검색 기능 안내를 표시합니다.")
     }
 
     private var filterOptions: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(filters, id: \.self) { filter in
                     filterChip(filter, selected: filter == "전체")
                 }
@@ -183,17 +179,17 @@ struct StudentWordPackView: View {
         StudentMainNoticeButton(title: title, onAction: showNotice) {
             ZStack {
                 Text(title)
-                    .font(.system(size: 12, weight: selected ? .semibold : .medium))
-                    .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
-                    .padding(.horizontal, 13)
-                    .frame(height: 32)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(selected ? .white : WordPackPalette.filterText)
+                    .padding(.horizontal, 12)
+                    .frame(height: 34)
                     .background(
-                        selected ? StudentMainPalette.lime : StudentMainPalette.card,
-                        in: Capsule()
+                        selected ? WordPackPalette.selectedFilter : WordPackPalette.controlBackground,
+                        in: RoundedRectangle(cornerRadius: 4)
                     )
             }
             .frame(minHeight: 44)
-            .contentShape(Rectangle())
+            .contentShape(RoundedRectangle(cornerRadius: 4))
         }
     }
 
@@ -269,6 +265,13 @@ struct StudentWordPackView: View {
         noticeTitle = title
         showsNotice = true
     }
+}
+
+private enum WordPackPalette {
+    static let controlBackground = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
+    static let placeholder = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
+    static let filterText = Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255)
+    static let selectedFilter = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
 }
 
 private struct WordPackSample: Identifiable {
