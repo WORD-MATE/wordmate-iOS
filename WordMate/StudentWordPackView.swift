@@ -58,7 +58,7 @@ struct StudentWordPackView: View {
                 }
                 .scrollIndicators(.hidden)
 
-                StudentMainBottomBar(onAction: showNotice)
+                StudentMainBottomBar(onAction: showNotice, selectedTab: "단어팩")
             }
 
             if showsNotifications {
