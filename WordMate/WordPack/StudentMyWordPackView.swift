@@ -101,8 +101,8 @@ struct StudentMyWordPackView: View {
                             .fill(MyWordPackPalette.unread)
                             .frame(width: 8, height: 8)
                             .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .padding(.top, 4)
-                            .padding(.trailing, 4)
+                            .padding(.top, 8)
+                            .padding(.trailing, 9)
                     }
             }
             .buttonStyle(.plain)
