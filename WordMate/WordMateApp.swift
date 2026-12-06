@@ -4,10 +4,27 @@ import SwiftUI
 struct WordMateApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                StudentLoginView()
-            }
-            .tint(Color(red: 182 / 255, green: 227 / 255, blue: 35 / 255))
+            rootView
         }
+    }
+
+    @ViewBuilder
+    private var rootView: some View {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-show-my-wordpack-preview") {
+            StudentMyWordPackView()
+        } else {
+            loginView
+        }
+        #else
+        loginView
+        #endif
+    }
+
+    private var loginView: some View {
+        NavigationStack {
+            StudentLoginView()
+        }
+        .tint(Color(red: 182 / 255, green: 227 / 255, blue: 35 / 255))
     }
 }
