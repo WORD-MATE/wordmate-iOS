@@ -3,9 +3,35 @@ import SwiftUI
 struct StudentMultipleChoiceQuestionView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedOption: Int?
+    @State private var showsCorrectFeedback = false
     @State private var showsNotice = false
 
+    @ViewBuilder
     var body: some View {
+        Group {
+            if showsCorrectFeedback {
+                StudentQuizCorrectFeedbackView {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        showsCorrectFeedback = false
+                    }
+                }
+                .transition(.opacity)
+            } else {
+                questionContent
+                    .transition(.opacity)
+            }
+        }
+        .foregroundStyle(QuizQuestionPalette.ink)
+        .background(Color.white.ignoresSafeArea())
+        .preferredColorScheme(.light)
+        .alert("발음 듣기", isPresented: $showsNotice) {
+            Button("확인", role: .cancel) { }
+        } message: {
+            Text("발음 재생 기능은 아직 연결되지 않았어요.")
+        }
+    }
+
+    private var questionContent: some View {
         VStack(spacing: 0) {
             StudentQuizProgressHeader(onClose: { dismiss() })
 
@@ -27,7 +53,7 @@ struct StudentMultipleChoiceQuestionView: View {
                                 index: index,
                                 text: choice,
                                 isSelected: selectedOption == index,
-                                onSelect: { selectedOption = index }
+                                onSelect: { selectAnswer(at: index) }
                             )
                         }
                     }
@@ -40,13 +66,16 @@ struct StudentMultipleChoiceQuestionView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .foregroundStyle(QuizQuestionPalette.ink)
-        .background(Color.white.ignoresSafeArea())
-        .preferredColorScheme(.light)
-        .alert("발음 듣기", isPresented: $showsNotice) {
-            Button("확인", role: .cancel) { }
-        } message: {
-            Text("발음 재생 기능은 아직 연결되지 않았어요.")
+    }
+
+    private func selectAnswer(at index: Int) {
+        guard index == QuizQuestionContent.correctChoiceIndex else {
+            selectedOption = index
+            return
+        }
+
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showsCorrectFeedback = true
         }
     }
 }

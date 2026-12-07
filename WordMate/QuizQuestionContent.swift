@@ -4,4 +4,6 @@ enum QuizQuestionContent {
     static let word = "adapt"
     static let derivatives = "파생어 adaptation · adaptive"
     static let choices = ["적응하다", "나타나다", "감소하다", "일관된"]
+    static let correctChoiceIndex = 0
+    static let correctExample = "Animals adapt to their environment."
 }
