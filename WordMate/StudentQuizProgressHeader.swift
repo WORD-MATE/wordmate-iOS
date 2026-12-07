@@ -2,6 +2,13 @@ import SwiftUI
 
 struct StudentQuizProgressHeader: View {
     let onClose: () -> Void
+    var currentQuestion = 1
+    var totalQuestions = 10
+
+    private var progressFraction: CGFloat {
+        guard totalQuestions > 0 else { return 0 }
+        return min(max(CGFloat(currentQuestion) / CGFloat(totalQuestions), 0), 1)
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -20,7 +27,7 @@ struct StudentQuizProgressHeader: View {
                     Capsule().fill(QuizQuestionPalette.progressTrack)
                     Capsule()
                         .fill(QuizQuestionPalette.lime)
-                        .frame(width: geometry.size.width * 0.1)
+                        .frame(width: geometry.size.width * progressFraction)
                 }
                 .frame(height: 4)
                 .frame(maxHeight: .infinity)
@@ -28,14 +35,14 @@ struct StudentQuizProgressHeader: View {
             .frame(height: 40)
             .accessibilityElement()
             .accessibilityLabel("학습 진행률")
-            .accessibilityValue("10문항 중 1번")
+            .accessibilityValue("총 \(totalQuestions)문항 중 \(currentQuestion)번")
 
-            Text("1/10")
+            Text("\(currentQuestion)/\(totalQuestions)")
                 .font(.system(size: 13, weight: .semibold))
                 .tracking(-0.15)
                 .foregroundStyle(QuizQuestionPalette.muted)
                 .frame(minWidth: 44, alignment: .trailing)
-                .accessibilityLabel("10문항 중 1번")
+                .accessibilityLabel("총 \(totalQuestions)문항 중 \(currentQuestion)번")
         }
         .padding(.horizontal, 12)
         .frame(height: 56)
