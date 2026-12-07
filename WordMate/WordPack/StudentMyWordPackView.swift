@@ -7,6 +7,7 @@ struct StudentMyWordPackView: View {
     @State private var noticeTitle = ""
     @State private var showsNotice = false
     @State private var showsNotifications = false
+    @State private var showsWordPackAdd = false
 
     private let wordPacks = [
         MyWordPackSample(
@@ -70,6 +71,9 @@ struct StudentMyWordPackView: View {
         .foregroundStyle(MyWordPackPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(isPresented: $showsWordPackAdd) {
+            StudentWordPackAddView()
+        }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
