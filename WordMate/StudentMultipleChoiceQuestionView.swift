@@ -5,12 +5,14 @@ struct StudentMultipleChoiceQuestionView: View {
     @State private var selectedOption: Int?
     @State private var showsCorrectFeedback = false
     @State private var showsWrongFeedback = false
+    @State private var showsExitSheet: Bool
     @State private var showsNotice = false
 
     private let exitPreview: Bool
 
-    init(exitPreview: Bool = false) {
+    init(exitPreview: Bool = false, initiallyShowsExitSheet: Bool = false) {
         self.exitPreview = exitPreview
+        _showsExitSheet = State(initialValue: initiallyShowsExitSheet)
     }
 
     private var questionWord: String {
@@ -55,6 +57,25 @@ struct StudentMultipleChoiceQuestionView: View {
         .foregroundStyle(QuizQuestionPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .overlay {
+            if showsExitSheet {
+                ZStack(alignment: .bottom) {
+                    Color.black.opacity(0.45)
+                        .ignoresSafeArea()
+                        .accessibilityHidden(true)
+
+                    StudentLearningExitSheet(
+                        onContinue: continueLearning,
+                        onQuit: { dismiss() }
+                    )
+                    .frame(maxWidth: .infinity, alignment: .bottom)
+                }
+                .ignoresSafeArea(edges: .bottom)
+                .transition(.opacity)
+                .zIndex(1)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: showsExitSheet)
         .alert("발음 듣기", isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
@@ -64,7 +85,10 @@ struct StudentMultipleChoiceQuestionView: View {
 
     private var questionContent: some View {
         VStack(spacing: 0) {
-            StudentQuizProgressHeader(onClose: { dismiss() }, currentQuestion: questionNumber)
+            StudentQuizProgressHeader(
+                onClose: showExitConfirmation,
+                currentQuestion: questionNumber
+            )
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -101,6 +125,7 @@ struct StudentMultipleChoiceQuestionView: View {
             }
             .scrollIndicators(.hidden)
         }
+        .accessibilityHidden(showsExitSheet)
     }
 
     private func selectAnswer(at index: Int) {
@@ -111,6 +136,18 @@ struct StudentMultipleChoiceQuestionView: View {
                 selectedOption = index
                 showsWrongFeedback = true
             }
+        }
+    }
+
+    private func showExitConfirmation() {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showsExitSheet = true
+        }
+    }
+
+    private func continueLearning() {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showsExitSheet = false
         }
     }
 }
