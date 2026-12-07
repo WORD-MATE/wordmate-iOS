@@ -13,6 +13,8 @@ struct WordMateApp: App {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-show-my-wordpack-preview") {
             StudentMyWordPackView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-correct-preview") {
+            StudentQuizCorrectFeedbackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-question-preview") {
             StudentMultipleChoiceQuestionView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
