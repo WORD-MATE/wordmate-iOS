@@ -4,6 +4,7 @@ struct StudentMultipleChoiceQuestionView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedOption: Int?
     @State private var showsCorrectFeedback = false
+    @State private var showsWrongFeedback = false
     @State private var showsNotice = false
 
     @ViewBuilder
@@ -13,6 +14,14 @@ struct StudentMultipleChoiceQuestionView: View {
                 StudentQuizCorrectFeedbackView {
                     withAnimation(.easeInOut(duration: 0.2)) {
                         showsCorrectFeedback = false
+                    }
+                }
+                .transition(.opacity)
+            } else if showsWrongFeedback {
+                StudentQuizWrongFeedbackView {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        showsWrongFeedback = false
+                        selectedOption = nil
                     }
                 }
                 .transition(.opacity)
@@ -69,13 +78,13 @@ struct StudentMultipleChoiceQuestionView: View {
     }
 
     private func selectAnswer(at index: Int) {
-        guard index == QuizQuestionContent.correctChoiceIndex else {
-            selectedOption = index
-            return
-        }
-
         withAnimation(.easeInOut(duration: 0.2)) {
-            showsCorrectFeedback = true
+            if index == QuizQuestionContent.correctChoiceIndex {
+                showsCorrectFeedback = true
+            } else {
+                selectedOption = index
+                showsWrongFeedback = true
+            }
         }
     }
 }
