@@ -170,7 +170,9 @@ struct StudentMyWordPackView: View {
     }
 
     private var newWordPackButton: some View {
-        StudentMainNoticeButton(title: "새 단어팩", onAction: showNotice) {
+        Button {
+            showsWordPackAdd = true
+        } label: {
             HStack(spacing: 8) {
                 Image("MyWordPackPlusIcon")
                     .resizable()
@@ -186,6 +188,9 @@ struct StudentMyWordPackView: View {
             .background(MyWordPackPalette.lime, in: RoundedRectangle(cornerRadius: 4))
             .contentShape(RoundedRectangle(cornerRadius: 4))
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel("새 단어팩")
+        .accessibilityHint("단어 추가 화면을 엽니다.")
     }
 
     private func wordPackCard(_ pack: MyWordPackSample) -> some View {
