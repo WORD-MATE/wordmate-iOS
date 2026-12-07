@@ -8,6 +8,7 @@ struct StudentMyWordPackView: View {
     @State private var showsNotice = false
     @State private var showsNotifications = false
     @State private var showsWordPackAdd = false
+    @State private var showsWordPackDetail = false
 
     private let wordPacks = [
         MyWordPackSample(
@@ -73,6 +74,9 @@ struct StudentMyWordPackView: View {
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsWordPackAdd) {
             StudentWordPackAddView()
+        }
+        .fullScreenCover(isPresented: $showsWordPackDetail) {
+            StudentWordPackDetailView()
         }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
@@ -194,7 +198,13 @@ struct StudentMyWordPackView: View {
     }
 
     private func wordPackCard(_ pack: MyWordPackSample) -> some View {
-        StudentMainNoticeButton(title: pack.title, onAction: showNotice) {
+        Button {
+            if pack.title == "중간고사 대비" {
+                showsWordPackDetail = true
+            } else {
+                showNotice(pack.title)
+            }
+        } label: {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 4) {
                     badge("\(pack.wordCount)단어", background: MyWordPackPalette.badgeBackground, foreground: MyWordPackPalette.badgeText)
@@ -250,7 +260,9 @@ struct StudentMyWordPackView: View {
             .background(MyWordPackPalette.card, in: RoundedRectangle(cornerRadius: 8))
             .contentShape(RoundedRectangle(cornerRadius: 8))
         }
-        .accessibilityHint("단어팩 기능 안내를 표시합니다.")
+        .buttonStyle(.plain)
+        .accessibilityLabel(pack.title)
+        .accessibilityHint(pack.title == "중간고사 대비" ? "단어 목록 화면을 엽니다." : "단어팩 기능 안내를 표시합니다.")
     }
 
     private func badge(_ title: String, background: Color, foreground: Color) -> some View {
