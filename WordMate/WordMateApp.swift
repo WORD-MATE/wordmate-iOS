@@ -17,6 +17,8 @@ struct WordMateApp: App {
             StudentQuizWrongFeedbackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-correct-preview") {
             StudentQuizCorrectFeedbackView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-exit-preview") {
+            StudentMultipleChoiceQuestionView(exitPreview: true, initiallyShowsExitSheet: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-question-preview") {
             StudentMultipleChoiceQuestionView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
