@@ -53,7 +53,7 @@ struct StudentMultipleChoiceQuestionView: View {
                                 index: index,
                                 text: choice,
                                 isSelected: selectedOption == index,
-                                onSelect: { selectedOption = index }
+                                onSelect: { selectAnswer(at: index) }
                             )
                         }
                     }
@@ -68,7 +68,16 @@ struct StudentMultipleChoiceQuestionView: View {
         }
     }
 
+    private func selectAnswer(at index: Int) {
+        guard index == QuizQuestionContent.correctChoiceIndex else {
+            selectedOption = index
+            return
+        }
 
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showsCorrectFeedback = true
+        }
+    }
 }
 
 #Preview("4지선다") {
