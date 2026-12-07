@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct StudentMultipleChoiceQuestionView: View {
-    @Environment(\\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
     @State private var selectedOption: Int?
     @State private var showsCorrectFeedback = false
     @State private var showsWrongFeedback = false
@@ -29,6 +29,10 @@ struct StudentMultipleChoiceQuestionView: View {
 
     private var questionNumber: Int {
         exitPreview ? 3 : 1
+    }
+
+    private var savedQuestionCount: Int {
+        max(questionNumber - 1, 0)
     }
 
     @ViewBuilder
@@ -66,7 +70,8 @@ struct StudentMultipleChoiceQuestionView: View {
 
                     StudentLearningExitSheet(
                         onContinue: continueLearning,
-                        onQuit: { dismiss() }
+                        onQuit: { dismiss() },
+                        savedQuestionCount: savedQuestionCount
                     )
                     .frame(maxWidth: .infinity, alignment: .bottom)
                 }
@@ -107,7 +112,7 @@ struct StudentMultipleChoiceQuestionView: View {
                     .padding(.bottom, 16)
 
                     VStack(spacing: 8) {
-                        ForEach(Array(questionChoices.enumerated()), id: \\.offset) { index, choice in
+                        ForEach(Array(questionChoices.enumerated()), id: \.offset) { index, choice in
                             StudentQuizAnswerChoice(
                                 index: index,
                                 text: choice,
