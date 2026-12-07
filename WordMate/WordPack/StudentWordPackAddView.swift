@@ -36,7 +36,6 @@ struct StudentWordPackAddView: View {
                             .padding(.top, 48)
                     }
                     .padding(.horizontal, 20)
-                    .padding(.bottom, 96)
                 }
                 .scrollIndicators(.hidden)
                 .scrollDismissesKeyboard(.interactively)
