@@ -13,6 +13,8 @@ struct WordMateApp: App {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-show-my-wordpack-preview") {
             StudentMyWordPackView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
+            StudentLearningSetupFlowView()
         } else {
             loginView
         }
