@@ -1,11 +1,33 @@
 import SwiftUI
 
 struct StudentMultipleChoiceQuestionView: View {
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\\.dismiss) private var dismiss
     @State private var selectedOption: Int?
     @State private var showsCorrectFeedback = false
     @State private var showsWrongFeedback = false
     @State private var showsNotice = false
+
+    private let exitPreview: Bool
+
+    init(exitPreview: Bool = false) {
+        self.exitPreview = exitPreview
+    }
+
+    private var questionWord: String {
+        exitPreview ? "flexible" : QuizQuestionContent.word
+    }
+
+    private var questionDerivatives: String {
+        exitPreview ? "파생어 flexibility" : QuizQuestionContent.derivatives
+    }
+
+    private var questionChoices: [String] {
+        exitPreview ? ["유연한", "감소하다", "구별하다", "결과"] : QuizQuestionContent.choices
+    }
+
+    private var questionNumber: Int {
+        exitPreview ? 3 : 1
+    }
 
     @ViewBuilder
     var body: some View {
@@ -42,7 +64,7 @@ struct StudentMultipleChoiceQuestionView: View {
 
     private var questionContent: some View {
         VStack(spacing: 0) {
-            StudentQuizProgressHeader(onClose: { dismiss() })
+            StudentQuizProgressHeader(onClose: { dismiss() }, currentQuestion: questionNumber)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -53,11 +75,15 @@ struct StudentMultipleChoiceQuestionView: View {
                         .frame(maxWidth: .infinity, alignment: .topLeading)
                         .frame(height: 44, alignment: .topLeading)
 
-                    StudentQuizQuestionCard(onSpeakerTap: { showsNotice = true })
-                        .padding(.bottom, 16)
+                    StudentQuizQuestionCard(
+                        onSpeakerTap: { showsNotice = true },
+                        word: questionWord,
+                        derivatives: questionDerivatives
+                    )
+                    .padding(.bottom, 16)
 
                     VStack(spacing: 8) {
-                        ForEach(Array(QuizQuestionContent.choices.enumerated()), id: \.offset) { index, choice in
+                        ForEach(Array(questionChoices.enumerated()), id: \\.offset) { index, choice in
                             StudentQuizAnswerChoice(
                                 index: index,
                                 text: choice,
