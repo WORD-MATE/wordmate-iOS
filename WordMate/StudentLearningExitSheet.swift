@@ -3,6 +3,7 @@ import SwiftUI
 struct StudentLearningExitSheet: View {
     let onContinue: () -> Void
     let onQuit: () -> Void
+    var savedQuestionCount = 2
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -12,7 +13,7 @@ struct StudentLearningExitSheet: View {
                 .foregroundStyle(QuizQuestionPalette.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text("지금까지 푼 2문항은 저장돼요.\n홈의 이어서 학습에서 다시 시작할 수 있어요.")
+            Text("지금까지 푼 \(savedQuestionCount)문항은 저장돼요.\n홈의 이어서 학습에서 다시 시작할 수 있어요.")
                 .font(.system(size: 15, weight: .regular))
                 .tracking(-0.15)
                 .lineSpacing(0)
