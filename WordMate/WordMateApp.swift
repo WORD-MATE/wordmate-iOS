@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct WordMateApp: App {
+    @State private var showsHomeAfterQuizExit = false
+
     var body: some Scene {
         WindowGroup {
             rootView
@@ -18,7 +20,15 @@ struct WordMateApp: App {
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-correct-preview") {
             StudentQuizCorrectFeedbackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-exit-preview") {
-            StudentMultipleChoiceQuestionView(exitPreview: true, initiallyShowsExitSheet: true)
+            if showsHomeAfterQuizExit {
+                StudentMainView()
+            } else {
+                StudentMultipleChoiceQuestionView(
+                    exitPreview: true,
+                    initiallyShowsExitSheet: true,
+                    onQuit: { showsHomeAfterQuizExit = true }
+                )
+            }
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-question-preview") {
             StudentMultipleChoiceQuestionView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {

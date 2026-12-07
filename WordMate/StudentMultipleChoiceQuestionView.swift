@@ -9,9 +9,15 @@ struct StudentMultipleChoiceQuestionView: View {
     @State private var showsNotice = false
 
     private let exitPreview: Bool
+    private let onQuit: (() -> Void)?
 
-    init(exitPreview: Bool = false, initiallyShowsExitSheet: Bool = false) {
+    init(
+        exitPreview: Bool = false,
+        initiallyShowsExitSheet: Bool = false,
+        onQuit: (() -> Void)? = nil
+    ) {
         self.exitPreview = exitPreview
+        self.onQuit = onQuit
         _showsExitSheet = State(initialValue: initiallyShowsExitSheet)
     }
 
@@ -70,7 +76,7 @@ struct StudentMultipleChoiceQuestionView: View {
 
                     StudentLearningExitSheet(
                         onContinue: continueLearning,
-                        onQuit: { dismiss() },
+                        onQuit: quitLearning,
                         savedQuestionCount: savedQuestionCount
                     )
                     .frame(maxWidth: .infinity, alignment: .bottom)
@@ -153,6 +159,14 @@ struct StudentMultipleChoiceQuestionView: View {
     private func continueLearning() {
         withAnimation(.easeInOut(duration: 0.2)) {
             showsExitSheet = false
+        }
+    }
+
+    private func quitLearning() {
+        if let onQuit {
+            onQuit()
+        } else {
+            dismiss()
         }
     }
 }
