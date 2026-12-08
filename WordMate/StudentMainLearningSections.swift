@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentMainLearningSections: View {
     let onAction: (String) -> Void
+    let onWrongNote: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -176,42 +177,55 @@ struct StudentMainLearningSections: View {
             .accessibilityAddTraits(.isHeader)
     }
 
+    @ViewBuilder
     private func taskCard(title: String, count: String, icon: String, tint: Color, wrongNote: Bool = false) -> some View {
-        StudentMainNoticeButton(title: title, onAction: onAction) {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Group {
-                        if wrongNote {
-                            Image("WrongAnswersIcon")
-                                .resizable()
-                                .frame(width: 24, height: 24)
-                                .frame(width: 28, height: 28)
-                                .background(Color(red: 231 / 255, green: 234 / 255, blue: 238 / 255), in: RoundedRectangle(cornerRadius: 6))
-                        } else {
-                            Image(systemName: icon)
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(tint)
-                                .frame(width: 28, height: 28)
-                                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
-                        }
-                    }
-                    .frame(width: 28, height: 28)
-                    .accessibilityHidden(true)
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(StudentMainPalette.muted)
-                }
-                Text(title)
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundStyle(StudentMainPalette.muted)
-                Text("\(count) 단어")
-                    .font(.system(size: 14, weight: .heavy))
+        if wrongNote {
+            Button(action: onWrongNote) {
+                taskCardContent(title: title, count: count, icon: icon, tint: tint, wrongNote: true)
             }
-            .frame(maxWidth: .infinity, minHeight: 90, alignment: .leading)
-            .padding(12)
-            .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
+            .buttonStyle(.plain)
+            .accessibilityHint("오답노트를 엽니다.")
+        } else {
+            StudentMainNoticeButton(title: title, onAction: onAction) {
+                taskCardContent(title: title, count: count, icon: icon, tint: tint)
+            }
         }
+    }
+
+    private func taskCardContent(title: String, count: String, icon: String, tint: Color, wrongNote: Bool = false) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Group {
+                    if wrongNote {
+                        Image("WrongAnswersIcon")
+                            .resizable()
+                            .frame(width: 24, height: 24)
+                            .frame(width: 28, height: 28)
+                            .background(Color(red: 231 / 255, green: 234 / 255, blue: 238 / 255), in: RoundedRectangle(cornerRadius: 6))
+                    } else {
+                        Image(systemName: icon)
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(tint)
+                            .frame(width: 28, height: 28)
+                            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                    }
+                }
+                .frame(width: 28, height: 28)
+                .accessibilityHidden(true)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(StudentMainPalette.muted)
+            }
+            Text(title)
+                .font(.system(size: 9, weight: .medium))
+                .foregroundStyle(StudentMainPalette.muted)
+            Text("\(count) 단어")
+                .font(.system(size: 14, weight: .heavy))
+        }
+        .frame(maxWidth: .infinity, minHeight: 90, alignment: .leading)
+        .padding(12)
+        .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
     }
 
     private func missionRow(title: String, progress: String, reward: String, isComplete: Bool) -> some View {
