@@ -2,10 +2,13 @@ import SwiftUI
 
 struct StudentQuizQuestionCard: View {
     let onSpeakerTap: () -> Void
+    var word = QuizQuestionContent.word
+    var derivatives = QuizQuestionContent.derivatives
+    var instruction = QuizQuestionContent.instruction
 
     var body: some View {
         VStack(spacing: 10) {
-            Text(QuizQuestionContent.instruction)
+            Text(instruction)
                 .font(.system(size: 13, weight: .semibold))
                 .tracking(-0.15)
                 .foregroundStyle(QuizQuestionPalette.muted)
@@ -13,7 +16,7 @@ struct StudentQuizQuestionCard: View {
                 .frame(maxWidth: .infinity)
 
             HStack(spacing: 4) {
-                Text(QuizQuestionContent.word)
+                Text(word)
                     .font(.system(size: 40, weight: .heavy))
                     .tracking(-1.4)
                     .foregroundStyle(QuizQuestionPalette.ink)
@@ -27,12 +30,12 @@ struct StudentQuizQuestionCard: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("adapt 발음 듣기")
+                .accessibilityLabel("\(word) 발음 듣기")
                 .accessibilityHint("발음 기능 안내를 표시합니다.")
             }
             .padding(.leading, 40)
 
-            Text(QuizQuestionContent.derivatives)
+            Text(derivatives)
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(QuizQuestionPalette.muted)
