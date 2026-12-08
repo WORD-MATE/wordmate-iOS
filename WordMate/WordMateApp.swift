@@ -17,6 +17,8 @@ struct WordMateApp: App {
             StudentMyWordPackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-wrong-preview") {
             StudentQuizWrongFeedbackView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-result-preview") {
+            StudentQuizResultView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-correct-preview") {
             StudentQuizCorrectFeedbackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-exit-preview") {
