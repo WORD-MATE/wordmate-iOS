@@ -10,27 +10,36 @@ struct StudentMultipleChoiceQuestionView: View {
 
     private let exitPreview: Bool
     private let onQuit: (() -> Void)?
+    private let resultRetry: ResultRetry?
 
     init(
         exitPreview: Bool = false,
         initiallyShowsExitSheet: Bool = false,
+        resultRetry: ResultRetry? = nil,
         onQuit: (() -> Void)? = nil
     ) {
         self.exitPreview = exitPreview
+        self.resultRetry = resultRetry
         self.onQuit = onQuit
         _showsExitSheet = State(initialValue: initiallyShowsExitSheet)
     }
 
     private var questionWord: String {
-        exitPreview ? "flexible" : QuizQuestionContent.word
+        if exitPreview { return "flexible" }
+        if resultRetry == .wrongOnly { return QuizWrongAnswerContent.word }
+        return QuizQuestionContent.word
     }
 
     private var questionDerivatives: String {
-        exitPreview ? "파생어 flexibility" : QuizQuestionContent.derivatives
+        if exitPreview { return "파생어 flexibility" }
+        if resultRetry == .wrongOnly { return "파생어 attempted · attempting" }
+        return QuizQuestionContent.derivatives
     }
 
     private var questionChoices: [String] {
-        exitPreview ? ["유연한", "감소하다", "구별하다", "결과"] : QuizQuestionContent.choices
+        if exitPreview { return ["유연한", "감소하다", "구별하다", "결과"] }
+        if resultRetry == .wrongOnly { return QuizWrongAnswerContent.choices }
+        return QuizQuestionContent.choices
     }
 
     private var questionNumber: Int {
@@ -141,7 +150,10 @@ struct StudentMultipleChoiceQuestionView: View {
 
     private func selectAnswer(at index: Int) {
         withAnimation(.easeInOut(duration: 0.2)) {
-            if index == QuizQuestionContent.correctChoiceIndex {
+            let correctChoiceIndex = resultRetry == .wrongOnly
+                ? QuizWrongAnswerContent.correctChoiceIndex
+                : QuizQuestionContent.correctChoiceIndex
+            if index == correctChoiceIndex {
                 showsCorrectFeedback = true
             } else {
                 selectedOption = index
@@ -169,6 +181,11 @@ struct StudentMultipleChoiceQuestionView: View {
             dismiss()
         }
     }
+}
+
+enum ResultRetry {
+    case wrongOnly
+    case all
 }
 
 #Preview("4지선다") {
