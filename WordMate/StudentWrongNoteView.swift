@@ -133,12 +133,12 @@ struct StudentWrongNoteView: View {
                     .frame(width: 22, height: 22)
                     .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
-                    .overlay(alignment: .topTrailing) {
+                    .overlay(alignment: .topLeading) {
                         Circle()
                             .fill(WrongNotePalette.notificationRed)
                             .frame(width: 8, height: 8)
                             .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .offset(x: -4, y: 4)
+                            .offset(x: 23, y: 8)
                     }
             }
             .buttonStyle(.plain)
