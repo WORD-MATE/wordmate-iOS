@@ -4,33 +4,46 @@ struct StudentMainView: View {
     @State private var noticeTitle = ""
     @State private var showsNotice = false
     @State private var showsNotifications = false
+    @State private var showsWrongNote = false
 
     var body: some View {
-        ZStack(alignment: .top) {
-            VStack(spacing: 0) {
-                header
+        Group {
+            if showsWrongNote {
+                StudentWrongNoteView(
+                    onBack: { showsWrongNote = false },
+                    onAction: showNotice
+                )
+            } else {
+                ZStack(alignment: .top) {
+                    VStack(spacing: 0) {
+                        header
 
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-                        welcomeCard
-                        summaryCards
-                        StudentMainLearningSections(onAction: showNotice)
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 24) {
+                                welcomeCard
+                                summaryCards
+                                StudentMainLearningSections(
+                                    onAction: showNotice,
+                                    onWrongNote: { showsWrongNote = true }
+                                )
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.top, 8)
+                            .padding(.bottom, 20)
+                        }
+                        .scrollIndicators(.hidden)
+
+                        StudentMainBottomBar(onAction: showNotice)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 8)
-                    .padding(.bottom, 20)
+
+                    if showsNotifications {
+                        StudentNotificationOverlay(onAction: showNotice)
+                            .padding(.horizontal, 20)
+                            .padding(.top, 52)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                            .zIndex(1)
+                    }
                 }
-                .scrollIndicators(.hidden)
-
-                StudentMainBottomBar(onAction: showNotice)
-            }
-
-            if showsNotifications {
-                StudentNotificationOverlay(onAction: showNotice)
-                    .padding(.horizontal, 20)
-                    .padding(.top, 52)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
-                    .zIndex(1)
             }
         }
         .foregroundStyle(StudentMainPalette.ink)

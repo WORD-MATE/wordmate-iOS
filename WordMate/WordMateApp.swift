@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct WordMateApp: App {
     @State private var showsHomeAfterQuizExit = false
+    @State private var showsHomeAfterWrongNote = false
 
     var body: some Scene {
         WindowGroup {
@@ -15,6 +16,12 @@ struct WordMateApp: App {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-show-my-wordpack-preview") {
             StudentMyWordPackView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-wrong-note-preview") {
+            if showsHomeAfterWrongNote {
+                StudentMainView()
+            } else {
+                StudentWrongNoteView(onBack: { showsHomeAfterWrongNote = true })
+            }
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-wrong-preview") {
             StudentQuizWrongFeedbackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-result-preview") {
