@@ -3,6 +3,11 @@ import SwiftUI
 struct StudentFriendProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
+    @State private var showsBlockSheet: Bool
+
+    init(showsBlockSheet: Bool = false) {
+        _showsBlockSheet = State(initialValue: showsBlockSheet)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
