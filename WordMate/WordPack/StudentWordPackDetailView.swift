@@ -5,6 +5,7 @@ struct StudentWordPackDetailView: View {
     @State private var noticeTitle = ""
     @State private var showsNotice = false
     @State private var showsReport: Bool
+    @State private var showsDelete: Bool
     @State private var hidesMeanings: Bool
     @State private var revealedWordIDs = Set<String>()
 
@@ -17,6 +18,7 @@ struct StudentWordPackDetailView: View {
         kind: WordPackDetailKind = .mine,
         initiallyHidesMeanings: Bool = false,
         initiallyShowsReport: Bool = false,
+        initiallyShowsDelete: Bool = false,
         initialReportReason: WordPackReportReason? = nil,
         initialReportDetail: String = ""
     ) {
@@ -25,6 +27,7 @@ struct StudentWordPackDetailView: View {
         self.initialReportDetail = initialReportDetail
         _hidesMeanings = State(initialValue: initiallyHidesMeanings)
         _showsReport = State(initialValue: initiallyShowsReport)
+        _showsDelete = State(initialValue: initiallyShowsDelete)
     }
 
     var body: some View {
@@ -69,6 +72,21 @@ struct StudentWordPackDetailView: View {
                     showGuide("신고하기")
                 },
                 onCancel: { showsReport = false }
+            )
+        }
+        .studentBottomSheetOverlay(isPresented: showsDelete) {
+            StudentConfirmSheet(
+                title: "'\(kind.title)'을 삭제할까요?",
+                messages: [
+                    "단어 \(words.count)개가 함께 삭제되고 복구할 수 없어요.",
+                    "공유 중이었다면 공유 링크도 더는 열리지 않아요."
+                ],
+                confirmTitle: "삭제",
+                onConfirm: {
+                    showsDelete = false
+                    showGuide("단어팩 삭제")
+                },
+                onCancel: { showsDelete = false }
             )
         }
         .alert(noticeTitle, isPresented: $showsNotice) {
