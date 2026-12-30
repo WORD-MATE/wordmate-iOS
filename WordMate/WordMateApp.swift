@@ -19,6 +19,7 @@ struct WordMateApp: App {
         } else if ProcessInfo.processInfo.arguments.contains("-show-wordpack-report-enabled-preview") {
             StudentWordPackDetailView(
                 kind: .basic,
+                initiallyHidesMeanings: true,
                 initiallyShowsReport: true,
                 initialReportReason: .other,
                 initialReportDetail: "이유"
