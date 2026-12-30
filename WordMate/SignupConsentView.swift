@@ -155,17 +155,17 @@ private struct ConsentMark: View {
 
     var body: some View {
         ZStack {
-            Circle()
-                .fill(isSelected ? color : .clear)
-            Circle()
-                .strokeBorder(isSelected ? color : Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255), lineWidth: 1.5)
             if isSelected {
-                Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255))
+                Circle().fill(color)
+                Image("LearningCheckIcon")
+                    .resizable()
+                    .frame(width: 14, height: 14)
+            } else {
+                Circle()
+                    .strokeBorder(Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255), lineWidth: 1.5)
             }
         }
-        .frame(width: 24, height: 24)
+        .frame(width: 22, height: 22)
         .accessibilityHidden(true)
     }
 }
