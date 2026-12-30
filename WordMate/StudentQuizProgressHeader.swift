@@ -4,10 +4,11 @@ struct StudentQuizProgressHeader: View {
     let onClose: () -> Void
     var currentQuestion = 1
     var totalQuestions = 10
+    var completedQuestions: Int?
 
     private var progressFraction: CGFloat {
         guard totalQuestions > 0 else { return 0 }
-        return min(max(CGFloat(currentQuestion) / CGFloat(totalQuestions), 0), 1)
+        return min(max(CGFloat(completedQuestions ?? currentQuestion) / CGFloat(totalQuestions), 0), 1)
     }
 
     var body: some View {

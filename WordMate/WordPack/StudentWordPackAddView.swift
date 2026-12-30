@@ -2,13 +2,18 @@ import SwiftUI
 
 struct StudentWordPackAddView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var inputText = "영어 / 뜻\n영어1/ 뜻1"
+    @State private var inputText: String
     @State private var addedEntries: [WordPackEntry] = []
-    @State private var showsExamples = false
+    @State private var showsExamples: Bool
     @State private var showsNotifications = false
     @State private var showsAlert = false
     @State private var alertTitle = ""
     @State private var alertMessage = ""
+
+    init(initialText: String = "", initiallyShowsExamples: Bool = false) {
+        _inputText = State(initialValue: initialText)
+        _showsExamples = State(initialValue: initiallyShowsExamples)
+    }
 
     private var previewEntries: [WordPackEntry] {
         WordPackEntryParser.parse(inputText)
@@ -67,9 +72,9 @@ struct StudentWordPackAddView: View {
             Button {
                 dismiss()
             } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(WordPackAddPalette.ink)
+                Image("WordPackDetailBackIcon")
+                    .resizable()
+                    .frame(width: 22, height: 22)
                     .frame(width: 32, height: 40)
                     .contentShape(Rectangle())
             }
@@ -88,19 +93,7 @@ struct StudentWordPackAddView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image("MyWordPackBellIcon")
-                    .resizable()
-                    .frame(width: 22, height: 22)
-                    .frame(width: 40, height: 40)
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .topTrailing) {
-                        Circle()
-                            .fill(WordPackAddPalette.unread)
-                            .frame(width: 8, height: 8)
-                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .padding(.top, 8)
-                            .padding(.trailing, 9)
-                    }
+                StudentNotificationBell()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("알림")
@@ -114,17 +107,21 @@ struct StudentWordPackAddView: View {
     private var bulkInput: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 7) {
-                (
-                    Text("한 줄에 한 단어씩, 영어와 뜻 사이를 ")
-                    + Text("/").bold()
-                    + Text(" 나 ")
-                    + Text(",").bold()
-                    + Text(" 로 나눠 주세요.")
-                )
+                Group {
+                    if inputText.isEmpty {
+                        Text("한 줄에 한 단어씩, \n영어와 뜻 사이를 / 나 , 로 나눠 주세요.")
+                    } else {
+                        Text("한 줄에 한 단어씩, 영어와 뜻 사이를 ")
+                            + Text("/").bold()
+                            + Text(" 나 ")
+                            + Text(",").bold()
+                            + Text(" 로 나눠 주세요.")
+                    }
+                }
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(WordPackAddPalette.description)
-                .lineSpacing(0)
+                .lineSpacing(4.3)
                 .frame(width: 255, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -137,9 +134,10 @@ struct StudentWordPackAddView: View {
                         Text("예시 보기")
                             .font(.system(size: 13, weight: .bold))
                             .tracking(-0.15)
-                        Image(systemName: "chevron.down")
-                            .font(.system(size: 10, weight: .semibold))
-                            .rotationEffect(.degrees(showsExamples ? 180 : 0))
+                        Image("WordPackAddExampleChevronIcon")
+                            .resizable()
+                            .frame(width: 16, height: 16)
+                            .scaleEffect(y: showsExamples ? -1 : 1)
                     }
                     .foregroundStyle(WordPackAddPalette.description)
                     .frame(width: 100, height: 36)
@@ -170,16 +168,19 @@ struct StudentWordPackAddView: View {
     }
 
     private var examplePanel: some View {
-        Text("apple / 사과, 등급\ntake off / 이륙하다, 벗다\nhabit, 습관")
-            .font(.system(size: 14, weight: .regular))
-            .tracking(-0.15)
-            .foregroundStyle(WordPackAddPalette.description)
-            .lineSpacing(0)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14)
-            .frame(height: 104, alignment: .center)
-            .background(WordPackAddPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
-            .accessibilityLabel("입력 예시: apple 슬래시 사과, 등급; take off 슬래시 이륙하다, 벗다; habit 쉼표 습관")
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(["apple / 사과, 능금", "take off / 이륙하다, 벗다", "habit, 습관"], id: \.self) { example in
+                Text(example)
+                    .frame(height: 25.2)
+            }
+        }
+        .font(.system(size: 14, weight: .regular))
+        .tracking(-0.15)
+        .foregroundStyle(WordPackAddPalette.description)
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(WordPackAddPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
+        .accessibilityLabel("입력 예시: apple 슬래시 사과, 능금; take off 슬래시 이륙하다, 벗다; habit 쉼표 습관")
     }
 
     private var inputEditor: some View {
@@ -190,10 +191,23 @@ struct StudentWordPackAddView: View {
             TextEditor(text: $inputText)
                 .font(.system(size: 15, weight: .regular))
                 .foregroundStyle(WordPackAddPalette.ink)
-                .lineSpacing(0)
+                .lineSpacing(7.5)
                 .scrollContentBackground(.hidden)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 10)
+                .padding(.top, 10.5)
+                .padding(.bottom, 8)
+                .overlay(alignment: .topLeading) {
+                    if inputText.isEmpty {
+                        Text("영어 / 뜻")
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(WordPackAddPalette.muted)
+                            .frame(height: 25.5)
+                            .padding(.leading, 15)
+                            .padding(.top, 15)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .accessibilityLabel("영어 단어와 뜻 입력")
                 .accessibilityHint("한 줄에 한 단어씩 입력하고 영어와 뜻을 슬래시 또는 쉼표로 구분합니다.")
         }
@@ -216,32 +230,44 @@ struct StudentWordPackAddView: View {
                     .font(.system(size: 13, weight: .bold))
                     .tracking(-0.15)
                     .foregroundStyle(WordPackAddPalette.description)
+                    .frame(height: 19.5)
 
                 HStack(spacing: 8) {
-                    importButton(title: "CSV·엑셀 파일", iconAsset: "WordPackImportFileIcon")
-                    importButton(title: "단어장 사진", iconAsset: "WordPackImportPhotoIcon")
+                    importButton(
+                        title: "CSV·엑셀 파일",
+                        iconAsset: "WordPackImportFileIcon",
+                        iconFrame: CGRect(x: 0.1, y: 2.03, width: 14.01, height: 12.24)
+                    )
+                    importButton(
+                        title: "단어장 사진",
+                        iconAsset: "WordPackImportPhotoIcon",
+                        iconFrame: CGRect(x: 0.91, y: 1.22, width: 14.17, height: 13.3)
+                    )
                 }
 
                 Text("첫 칸은 영어, 다음 칸부터 뜻. 사진은 영어와 뜻이 한 줄씩 보이게 찍어 주세요. 5MB·300개까지.")
                     .font(.system(size: 12, weight: .regular))
                     .tracking(-0.15)
                     .foregroundStyle(WordPackAddPalette.muted)
+                    .lineSpacing(3.7)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
             }
             .padding(.top, 16)
         }
         .padding(.top, 8)
     }
 
-    private func importButton(title: String, iconAsset: String) -> some View {
+    private func importButton(title: String, iconAsset: String, iconFrame: CGRect) -> some View {
         Button {
             showGuide(title)
         } label: {
             HStack(spacing: 8) {
                 Image(iconAsset)
                     .resizable()
-                    .frame(width: 16, height: 16)
+                    .frame(width: iconFrame.width, height: iconFrame.height)
+                    .offset(x: iconFrame.minX, y: iconFrame.minY)
+                    .frame(width: 16, height: 16, alignment: .topLeading)
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.system(size: 13, weight: .bold))
@@ -278,28 +304,39 @@ struct StudentWordPackAddView: View {
             }
             .frame(height: 24)
 
-            ScrollView(.vertical) {
-                LazyVStack(spacing: 0) {
-                    ForEach(Array(previewEntries.enumerated()), id: \.element.id) { index, entry in
-                        previewRow(entry)
-                            .overlay(alignment: .bottom) {
-                                if index < previewEntries.count - 1 {
-                                    Rectangle()
-                                        .fill(WordPackAddPalette.border)
-                                        .frame(height: 1)
+            if previewEntries.isEmpty {
+                Text("입력하면 여기에서 나뉜 결과를 확인할 수 있어요.")
+                    .font(.system(size: 14, weight: .regular))
+                    .tracking(-0.15)
+                    .foregroundStyle(WordPackAddPalette.muted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                    .frame(height: 21)
+                    .padding(.vertical, 20)
+            } else {
+                ScrollView(.vertical) {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(previewEntries.enumerated()), id: \.element.id) { index, entry in
+                            previewRow(entry)
+                                .overlay(alignment: .bottom) {
+                                    if index < previewEntries.count - 1 {
+                                        Rectangle()
+                                            .fill(WordPackAddPalette.border)
+                                            .frame(height: 1)
+                                    }
                                 }
-                            }
+                        }
                     }
                 }
+                .frame(height: 141)
+                .scrollIndicators(.hidden)
+                .accessibilityLabel("입력 단어 미리보기")
             }
-            .frame(height: 141)
-            .scrollIndicators(.hidden)
-            .accessibilityLabel("입력 단어 미리보기")
 
             Button(action: addEntries) {
-                Text("\(previewEntries.count)개 추가하기")
+                Text(previewEntries.isEmpty ? "추가하기" : "\(previewEntries.count)개 추가하기")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(WordPackAddPalette.buttonInk)
+                    .foregroundStyle(previewEntries.isEmpty ? WordPackAddPalette.muted : WordPackAddPalette.buttonInk)
                     .frame(maxWidth: .infinity)
                     .frame(height: 56)
                     .background(
@@ -309,7 +346,7 @@ struct StudentWordPackAddView: View {
                     .contentShape(RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
-            .disabled(previewEntries.isEmpty)
+            .allowsHitTesting(!previewEntries.isEmpty)
             .accessibilityHint(previewEntries.isEmpty ? "입력한 단어가 없습니다." : "단어를 화면 안에 추가합니다.")
 
             if invalidLineCount > 0 {
@@ -376,11 +413,14 @@ private enum WordPackAddPalette {
     static let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     static let controlBackground = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let border = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
-    static let disabled = Color(red: 232 / 255, green: 235 / 255, blue: 238 / 255)
+    static let disabled = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
     static let error = Color(red: 206 / 255, green: 58 / 255, blue: 58 / 255)
-    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
 }
 
 #Preview("단어 추가 · 601:5108") {
+    StudentWordPackAddView(initialText: "영어 / 뜻\n영어1/ 뜻1")
+}
+
+#Preview("단어 추가 · 601:8727") {
     StudentWordPackAddView()
 }

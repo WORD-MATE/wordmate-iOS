@@ -2,13 +2,15 @@ import SwiftUI
 
 struct StudentWrongNoteView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var selectedTab: WrongNoteTab = .wrong
+    @State private var selectedTab: WrongNoteTab
     @State private var selectedCategory: WrongNoteCategory?
     @State private var selectedWordPack = "모든 단어팩"
     @State private var selectedPeriod = "전체 기간"
     @State private var selectedSource = "모든 출처"
     @State private var sortOrder: WrongNoteSortOrder = .recent
-    @State private var selectedWordIDs = Set<String>()
+    @State private var selectedWordIDs: Set<String>
+    @State private var wrongWords = WrongNoteWord.samples
+    @State private var graduatedWords = WrongNoteWord.graduatedSamples
     @State private var showsNotifications = false
     @State private var showsRetryNotice = false
     @State private var retryNotice = ""
@@ -16,13 +18,20 @@ struct StudentWrongNoteView: View {
     let onBack: (() -> Void)?
     let onAction: (String) -> Void
 
-    init(onBack: (() -> Void)? = nil, onAction: @escaping (String) -> Void = { _ in }) {
+    init(
+        initiallyShowsGraduated: Bool = false,
+        initiallySelectedWordIDs: Set<String> = [],
+        onBack: (() -> Void)? = nil,
+        onAction: @escaping (String) -> Void = { _ in }
+    ) {
+        _selectedTab = State(initialValue: initiallyShowsGraduated ? .graduated : .wrong)
+        _selectedWordIDs = State(initialValue: initiallySelectedWordIDs)
         self.onBack = onBack
         self.onAction = onAction
     }
 
     private var tabWords: [WrongNoteWord] {
-        selectedTab == .wrong ? WrongNoteWord.samples : WrongNoteWord.graduatedSamples
+        wrongWords
     }
 
     private var visibleWords: [WrongNoteWord] {
@@ -58,22 +67,41 @@ struct StudentWrongNoteView: View {
                     tabs
                         .padding(.top, 16)
 
-                    filters
-                        .padding(.top, 12)
+                    if selectedTab == .wrong {
+                        filters
+                            .padding(.top, 12)
 
-                    categoryChips
-                        .padding(.top, 16)
+                        categoryChips
+                            .padding(.top, 16)
 
-                    listActions
-                        .padding(.top, 12)
+                        listActions
+                            .padding(.top, 12)
 
-                    wordGrid
-                        .padding(.top, 20)
+                        wordGrid
+                            .padding(.top, 20)
+                    } else {
+                        graduatedDescription
+                            .padding(.top, 16)
+
+                        graduatedGrid
+                            .padding(.top, 12)
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
             }
             .scrollIndicators(.hidden)
+            .overlay(alignment: .bottom) {
+                if selectedTab == .wrong, selectedVisibleCount > 0 {
+                    StudentWrongNoteSelectionToolbar(
+                        selectedCount: selectedVisibleCount,
+                        onGraduate: graduateSelectedWords,
+                        onDelete: deleteSelectedWords
+                    )
+                    .padding(.bottom, 16)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                }
+            }
 
             StudentMainBottomBar(onAction: onAction, selectedTab: "")
         }
@@ -115,6 +143,7 @@ struct StudentWrongNoteView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("뒤로")
+            .padding(.leading, -8)
 
             Text("오답노트")
                 .font(.system(size: 17, weight: .bold))
@@ -153,9 +182,9 @@ struct StudentWrongNoteView: View {
 
     private var description: some View {
         Text("틀린 단어는 문제 방식별로 따로 보관돼요. 외운 단어는 졸업시켜 정리하세요.")
-            .font(.system(size: 13, weight: .regular))
+            .font(.system(size: 14, weight: .regular))
             .tracking(-0.15)
-            .lineSpacing(2)
+            .lineSpacing(4)
             .foregroundStyle(WrongNotePalette.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("wrong-note-description")
@@ -163,8 +192,8 @@ struct StudentWrongNoteView: View {
 
     private var tabs: some View {
         HStack(spacing: 2) {
-            tabButton(.wrong, title: "오답", count: WrongNoteWord.samples.count)
-            tabButton(.graduated, title: "졸업", count: WrongNoteWord.graduatedSamples.count)
+            tabButton(.wrong, title: "오답", count: wrongWords.count)
+            tabButton(.graduated, title: "졸업", count: graduatedWords.count)
         }
         .padding(3)
         .frame(height: 38)
@@ -338,7 +367,7 @@ struct StudentWrongNoteView: View {
     }
 
     private var retryButtonTitle: String {
-        selectedVisibleCount == 0 ? "전체 다시 풀기" : "선택한 \(selectedVisibleCount)개 다시 풀기"
+        selectedVisibleCount == 0 ? "전체 다시 풀기" : "\(selectedVisibleCount)개 다시 풀기"
     }
 
     private func sortButton(_ order: WrongNoteSortOrder, title: String) -> some View {
@@ -386,6 +415,28 @@ struct StudentWrongNoteView: View {
         }
     }
 
+    private var graduatedDescription: some View {
+        Text("졸업한 단어를 다시 틀리면 오답 목록으로 돌아와요.")
+            .font(.system(size: 13, weight: .regular))
+            .tracking(-0.15)
+            .foregroundStyle(WrongNotePalette.muted)
+            .frame(height: 20, alignment: .top)
+    }
+
+    private var graduatedGrid: some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+            ForEach(graduatedWords) { word in
+                StudentWrongNoteGraduatedCard(
+                    category: word.category.title,
+                    word: word.word,
+                    meaning: word.meaning,
+                    wrongCount: word.wrongCount,
+                    graduatedDate: word.dateText
+                )
+            }
+        }
+    }
+
     private func wordCard(_ word: WrongNoteWord) -> some View {
         let isSelected = selectedWordIDs.contains(word.id)
         return Button {
@@ -407,7 +458,7 @@ struct StudentWrongNoteView: View {
                         .foregroundStyle(WrongNotePalette.secondaryText)
                         .padding(.horizontal, 7)
                         .frame(height: 22)
-                        .background(WrongNotePalette.badge, in: RoundedRectangle(cornerRadius: 2))
+                        .background(isSelected ? WrongNotePalette.selectedBadge : WrongNotePalette.badge, in: RoundedRectangle(cornerRadius: 2))
 
                     Spacer(minLength: 0)
 
@@ -456,7 +507,7 @@ struct StudentWrongNoteView: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 169)
-            .background(WrongNotePalette.card, in: RoundedRectangle(cornerRadius: 8))
+            .background(isSelected ? WrongNotePalette.selectedCard : WrongNotePalette.card, in: RoundedRectangle(cornerRadius: 8))
             .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
@@ -473,9 +524,9 @@ struct StudentWrongNoteView: View {
             Circle()
                 .strokeBorder(isSelected ? WrongNotePalette.lime : WrongNotePalette.selectionBorder, lineWidth: 1.5)
             if isSelected {
-                Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(WrongNotePalette.ink)
+                Image("WrongNoteCheckIcon")
+                    .resizable()
+                    .frame(width: 14, height: 14)
             }
         }
         .frame(width: 22, height: 22)
@@ -491,6 +542,27 @@ struct StudentWrongNoteView: View {
         let target = selectedVisibleCount > 0 ? "선택한 단어" : "현재 목록의 단어"
         retryNotice = "\(target) \(retryScopeCount)개를 다시 풀 목록으로 준비했어요."
         showsRetryNotice = true
+    }
+
+    private func graduateSelectedWords() {
+        let words = visibleWords.filter { selectedWordIDs.contains($0.id) }
+        withAnimation(.easeInOut(duration: 0.18)) {
+            graduatedWords.insert(contentsOf: words, at: 0)
+            removeFromWrongWords(words)
+        }
+    }
+
+    private func deleteSelectedWords() {
+        let words = visibleWords.filter { selectedWordIDs.contains($0.id) }
+        withAnimation(.easeInOut(duration: 0.18)) {
+            removeFromWrongWords(words)
+        }
+    }
+
+    private func removeFromWrongWords(_ words: [WrongNoteWord]) {
+        let ids = Set(words.map(\.id))
+        wrongWords.removeAll { ids.contains($0.id) }
+        selectedWordIDs.subtract(ids)
     }
 
     private func categoryCount(_ category: WrongNoteCategory) -> Int {
@@ -561,8 +633,8 @@ private struct WrongNoteWord: Identifiable {
     ]
 
     static let graduatedSamples = [
-        WrongNoteWord(id: "achieve", word: "achieve", meaning: "이루다, 성취하다", category: .englishMultipleChoice, wrongCount: 2, source: "학습", dateText: "11.01", daysAgo: 7, wordPack: "수능 필수 영단어 Day 12"),
-        WrongNoteWord(id: "benefit", word: "benefit", meaning: "이익, 혜택", category: .koreanMultipleChoice, wrongCount: 1, source: "대결", dateText: "10.28", daysAgo: 11, wordPack: "교과서 2학년 3단원")
+        WrongNoteWord(id: "achieve", word: "achieve", meaning: "성취하다, 이루다", category: .koreanMultipleChoice, wrongCount: 2, source: "학습", dateText: "11.06", daysAgo: 2, wordPack: "수능 필수 영단어 Day 12"),
+        WrongNoteWord(id: "capable", word: "capable", meaning: "~할 수 있는, 유능한", category: .koreanToEnglish, wrongCount: 3, source: "학습", dateText: "11.02", daysAgo: 6, wordPack: "수능 필수 영단어 Day 12")
     ]
 }
 
@@ -573,6 +645,8 @@ private enum WrongNotePalette {
     static let controlFill = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     static let badge = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
+    static let selectedCard = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
+    static let selectedBadge = Color(red: 209 / 255, green: 211 / 255, blue: 214 / 255)
     static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
     static let selectionBorder = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let wrongRed = Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255)
@@ -581,4 +655,12 @@ private enum WrongNotePalette {
 
 #Preview("오답노트") {
     StudentWrongNoteView()
+}
+
+#Preview("오답노트 졸업") {
+    StudentWrongNoteView(initiallyShowsGraduated: true)
+}
+
+#Preview("오답노트 선택") {
+    StudentWrongNoteView(initiallySelectedWordIDs: ["anticipate"])
 }

@@ -1,0 +1,25 @@
+import SwiftUI
+
+struct StudentMySupportView: View {
+    @State private var notice: String?
+
+    var body: some View {
+        StudentMySubpage(title: "고객센터", notice: $notice) {
+            StudentMenuLink(title: "공지사항", icon: .init(name: "MenuBellIcon"), value: "새 공지") {
+                notice = "공지사항"
+            }
+            StudentMenuLink(title: "FAQ · 1:1 문의", icon: .init(name: "MenuInfoIcon")) {
+                notice = "FAQ · 1:1 문의"
+            }
+            StudentMenuLink(
+                title: "약관 · 개인정보처리방침", icon: .init(name: "MenuBookIcon", x: 0.917, y: 3.368), showsDivider: false
+            ) {
+                notice = "약관 · 개인정보처리방침"
+            }
+        }
+    }
+}
+
+#Preview("고객센터 · 830:18253") {
+    StudentMySupportView()
+}

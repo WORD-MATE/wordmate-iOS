@@ -1,9 +1,11 @@
 import SwiftUI
 
 struct StudentWordPackView: View {
+    @State private var searchText: String
     @State private var noticeTitle = ""
     @State private var showsNotice = false
     @State private var showsNotifications = false
+    @State private var showsWordPackDetail = false
 
     private let filters = ["전체", "수능", "교과서", "IT", "토익"]
     private let wordPacks = [
@@ -34,6 +36,16 @@ struct StudentWordPackView: View {
         )
     ]
 
+    init(initialSearchText: String = "") {
+        _searchText = State(initialValue: initialSearchText)
+    }
+
+    private var visibleWordPacks: [WordPackSample] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return wordPacks }
+        return wordPacks.filter { $0.title.localizedCaseInsensitiveContains(query) }
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
@@ -42,18 +54,23 @@ struct StudentWordPackView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         segments
+                            .padding(.bottom, 8)
                         searchField
                         filterOptions
 
-                        VStack(spacing: 14) {
-                            ForEach(wordPacks) { pack in
-                                packCard(pack)
+                        if visibleWordPacks.isEmpty {
+                            emptySearchResult
+                        } else {
+                            VStack(spacing: 14) {
+                                ForEach(visibleWordPacks) { pack in
+                                    packCard(pack)
+                                }
                             }
+                            .padding(.top, 2)
                         }
-                        .padding(.top, 2)
                     }
                     .padding(.horizontal, 20)
-                    .padding(.top, 8)
+                    .padding(.top, 16)
                     .padding(.bottom, 20)
                 }
                 .scrollIndicators(.hidden)
@@ -69,9 +86,13 @@ struct StudentWordPackView: View {
                     .zIndex(1)
             }
         }
+        .ignoresSafeArea(.container, edges: .bottom)
         .foregroundStyle(StudentMainPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(isPresented: $showsWordPackDetail) {
+            StudentWordPackDetailView(kind: .basic)
+        }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
@@ -82,8 +103,8 @@ struct StudentWordPackView: View {
     private var header: some View {
         HStack {
             Text("단어팩")
-                .font(.system(size: 20, weight: .bold))
-                .tracking(-0.4)
+                .font(.system(size: 17, weight: .bold))
+                .tracking(-0.15)
                 .accessibilityAddTraits(.isHeader)
 
             Spacer()
@@ -93,16 +114,18 @@ struct StudentWordPackView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image(systemName: "bell")
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(StudentMainPalette.muted)
-                    .frame(width: 44, height: 44)
+                Image("MyWordPackBellIcon")
+                    .resizable()
+                    .frame(width: 22, height: 22)
+                    .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
                     .overlay(alignment: .topTrailing) {
                         Circle()
-                            .fill(Color(red: 239 / 255, green: 68 / 255, blue: 68 / 255))
-                            .frame(width: 6, height: 6)
-                            .offset(x: 1, y: -1)
+                            .fill(WordPackPalette.unread)
+                            .frame(width: 8, height: 8)
+                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                            .padding(.top, 8)
+                            .padding(.trailing, 9)
                     }
             }
             .buttonStyle(.plain)
@@ -111,30 +134,31 @@ struct StudentWordPackView: View {
             .accessibilityHint("알림 오버레이를 표시하거나 닫습니다.")
         }
         .padding(.horizontal, 20)
-        .frame(height: 52)
+        .frame(height: 56)
         .background(Color.white)
     }
 
     private var segments: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 2) {
             segment("기본 단어팩", selected: true)
             segment("내 단어팩", selected: false)
         }
-        .padding(4)
-        .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
+        .padding(3)
+        .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
     }
 
     private func segment(_ title: String, selected: Bool) -> some View {
         StudentMainNoticeButton(title: title, onAction: showNotice) {
             Text(title)
-                .font(.system(size: 13, weight: selected ? .bold : .medium))
-                .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(selected ? WordPackPalette.selectedFilter : WordPackPalette.placeholder)
+                .frame(maxWidth: .infinity)
+                .frame(height: 32)
                 .background {
                     if selected {
-                        RoundedRectangle(cornerRadius: 6)
+                        RoundedRectangle(cornerRadius: 4)
                             .fill(Color.white)
-                            .shadow(color: .black.opacity(0.06), radius: 2, x: 0, y: 1)
+                            .shadow(color: .black.opacity(0.25), radius: 1, x: 0, y: 1)
                     }
                 }
                 .contentShape(Rectangle())
@@ -142,25 +166,28 @@ struct StudentWordPackView: View {
     }
 
     private var searchField: some View {
-        StudentMainNoticeButton(title: "검색", onAction: showNotice) {
-            HStack(spacing: 12) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 16, weight: .regular))
-                    .foregroundStyle(WordPackPalette.placeholder)
-                    .accessibilityHidden(true)
+        HStack(spacing: 12) {
+            Image("MyWordPackSearchIcon")
+                .resizable()
+                .frame(width: 15.14, height: 15.134)
+                .frame(width: 18, height: 18)
+                .accessibilityHidden(true)
 
-                Text("단어팩 이름으로 검색")
-                    .font(.system(size: 15, weight: .regular))
-                    .foregroundStyle(WordPackPalette.placeholder)
-
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 14)
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
-            .contentShape(RoundedRectangle(cornerRadius: 6))
+            TextField(
+                "",
+                text: $searchText,
+                prompt: Text("단어팩 이름으로 검색").foregroundStyle(WordPackPalette.placeholder)
+            )
+            .font(.system(size: 15, weight: .regular))
+            .foregroundStyle(WordPackPalette.selectedFilter)
+            .submitLabel(.search)
+            .autocorrectionDisabled()
+            .accessibilityLabel("단어팩 이름으로 검색")
+            .accessibilityIdentifier("wordpack-search-field")
         }
-        .accessibilityHint("검색 기능 안내를 표시합니다.")
+        .padding(.horizontal, 15)
+        .frame(height: 50)
+        .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
     }
 
     private var filterOptions: some View {
@@ -188,13 +215,38 @@ struct StudentWordPackView: View {
                         in: RoundedRectangle(cornerRadius: 4)
                     )
             }
-            .frame(minHeight: 44)
             .contentShape(RoundedRectangle(cornerRadius: 4))
         }
     }
 
+    private var emptySearchResult: some View {
+        VStack(spacing: 12) {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(WordPackPalette.selectedFilter.opacity(0.07))
+                .frame(width: 56, height: 56)
+                .overlay {
+                    Image("WordPackEmptySearchIcon")
+                        .resizable()
+                        .frame(width: 19.833, height: 22.306)
+                        .offset(y: -0.28)
+                }
+                .accessibilityHidden(true)
+
+            Text("검색 결과가 없어요")
+                .font(.system(size: 15, weight: .regular))
+                .tracking(-0.15)
+                .foregroundStyle(WordPackPalette.filterText)
+                .frame(height: 22.5)
+        }
+        .padding(.top, 56)
+        .padding(.bottom, 48)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("wordpack-empty-search")
+    }
+
     private func packCard(_ pack: WordPackSample) -> some View {
-        StudentMainNoticeButton(title: pack.title, onAction: showNotice) {
+        StudentMainNoticeButton(title: pack.title, onAction: openWordPack) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 6) {
                     Text("\(pack.wordCount)단어")
@@ -242,14 +294,14 @@ struct StudentWordPackView: View {
                         }
                         .frame(height: 4)
 
-                        Text("\(Int(progress * 100))%")
+                        Text("\(Int((progress * 100).rounded()))%")
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(StudentMainPalette.muted)
                             .monospacedDigit()
                     }
                     .padding(.top, 6)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("학습 진행률 \(Int(progress * 100))퍼센트")
+                    .accessibilityLabel("학습 진행률 \(Int((progress * 100).rounded()))퍼센트")
                 }
             }
             .padding(.horizontal, 16)
@@ -259,6 +311,14 @@ struct StudentWordPackView: View {
             .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .accessibilityHint("단어팩 기능 안내를 표시합니다.")
+    }
+
+    private func openWordPack(_ title: String) {
+        if title == WordPackDetailKind.basic.title {
+            showsWordPackDetail = true
+        } else {
+            showNotice(title)
+        }
     }
 
     private func showNotice(_ title: String) {
@@ -271,6 +331,7 @@ private enum WordPackPalette {
     static let controlBackground = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let placeholder = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     static let filterText = Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255)
+    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
     static let selectedFilter = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
 }
 
@@ -285,4 +346,8 @@ private struct WordPackSample: Identifiable {
 
 #Preview("단어팩 기본 단어팩") {
     StudentWordPackView()
+}
+
+#Preview("검색 결과 없음") {
+    StudentWordPackView(initialSearchText: "없음")
 }

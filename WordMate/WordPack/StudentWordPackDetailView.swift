@@ -4,14 +4,43 @@ struct StudentWordPackDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var noticeTitle = ""
     @State private var showsNotice = false
+    @State private var showsReport: Bool
+    @State private var showsDelete: Bool
+    @State private var showsWordAdd = false
+    @State private var editingWord: WordPackDetailWord?
+    @State private var hidesMeanings: Bool
+    @State private var revealedWordIDs = Set<UUID>()
 
-    private let words = WordPackDetailWord.samples
+    private let kind: WordPackDetailKind
+    private let initialReportReason: WordPackReportReason?
+    private let initialReportDetail: String
+    @State private var words: [WordPackDetailWord]
+
+    init(
+        kind: WordPackDetailKind = .mine,
+        initiallyHidesMeanings: Bool = false,
+        initiallyShowsReport: Bool = false,
+        initiallyShowsDelete: Bool = false,
+        initiallyEditsFirstWord: Bool = false,
+        initialReportReason: WordPackReportReason? = nil,
+        initialReportDetail: String = ""
+    ) {
+        self.kind = kind
+        self.initialReportReason = initialReportReason
+        self.initialReportDetail = initialReportDetail
+        _hidesMeanings = State(initialValue: initiallyHidesMeanings)
+        _showsReport = State(initialValue: initiallyShowsReport)
+        _showsDelete = State(initialValue: initiallyShowsDelete)
+        let samples = WordPackDetailWord.samples
+        _words = State(initialValue: samples)
+        _editingWord = State(initialValue: initiallyEditsFirstWord ? samples.first : nil)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
 
-            Text("내 단어팩 · 24단어 · 수행평가 전에 다시 볼 것")
+            Text(kind.summary)
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(WordPackDetailPalette.description)
@@ -39,6 +68,50 @@ struct StudentWordPackDetailView: View {
         .foregroundStyle(WordPackDetailPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: showsReport) {
+            StudentReportSheet(
+                title: "'\(kind.title)' 단어팩을 신고할까요?",
+                reasons: WordPackReportReason.allCases.map(\.title),
+                initialReason: initialReportReason?.title,
+                initialDetail: initialReportDetail,
+                onSubmit: {
+                    showsReport = false
+                    showGuide("신고하기")
+                },
+                onCancel: { showsReport = false }
+            )
+        }
+        .studentBottomSheetOverlay(isPresented: showsDelete) {
+            StudentConfirmSheet(
+                title: "'\(kind.title)'을 삭제할까요?",
+                messages: [
+                    "단어 \(words.count)개가 함께 삭제되고 복구할 수 없어요.",
+                    "공유 중이었다면 공유 링크도 더는 열리지 않아요."
+                ],
+                confirmTitle: "삭제",
+                onConfirm: {
+                    showsDelete = false
+                    showGuide("단어팩 삭제")
+                },
+                onCancel: { showsDelete = false }
+            )
+        }
+        .studentBottomSheetOverlay(isPresented: editingWord != nil) {
+            if let editingWord {
+                StudentWordEditSheet(
+                    english: editingWord.english,
+                    meaning: editingWord.meaning,
+                    onSave: { english, meaning in
+                        update(editingWord, english: english, meaning: meaning)
+                        self.editingWord = nil
+                    },
+                    onCancel: { self.editingWord = nil }
+                )
+            }
+        }
+        .fullScreenCover(isPresented: $showsWordAdd) {
+            StudentWordPackAddView()
+        }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
@@ -60,7 +133,7 @@ struct StudentWordPackDetailView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("뒤로")
 
-            Text("중간고사 대비")
+            Text(kind.title)
                 .font(.system(size: 17, weight: .bold))
                 .tracking(-0.15)
                 .lineLimit(1)
@@ -69,26 +142,23 @@ struct StudentWordPackDetailView: View {
             Spacer(minLength: 0)
 
             HStack(spacing: 4) {
-                headerAction("공유", icon: "WordPackDetailShareIcon")
-                headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
-                headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon")
+                switch kind {
+                case .basic:
+                    headerAction("단어팩 신고", icon: "WordPackDetailReportIcon", iconSize: CGSize(width: 19.327, height: 19.282)) {
+                        showsReport = true
+                    }
+                case .mine:
+                    headerAction("공유", icon: "WordPackDetailShareIcon", iconSize: CGSize(width: 17.398, height: 18.148))
+                    headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
+                    headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon") {
+                        showsDelete = true
+                    }
+                }
 
                 Button {
                     showGuide("알림")
                 } label: {
-                    Image("WordPackDetailBellIcon")
-                        .resizable()
-                        .frame(width: 22, height: 22)
-                        .frame(width: 40, height: 40)
-                        .contentShape(Rectangle())
-                        .overlay(alignment: .topTrailing) {
-                            Circle()
-                                .fill(WordPackDetailPalette.unread)
-                                .frame(width: 8, height: 8)
-                                .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                                .padding(.top, 8)
-                                .padding(.trailing, 9)
-                        }
+                    StudentNotificationBell()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("알림")
@@ -100,13 +170,22 @@ struct StudentWordPackDetailView: View {
         .background(Color.white.opacity(0.88))
     }
 
-    private func headerAction(_ title: String, icon: String) -> some View {
+    private func headerAction(
+        _ title: String,
+        icon: String,
+        iconSize: CGSize = CGSize(width: 22, height: 22),
+        action: (() -> Void)? = nil
+    ) -> some View {
         Button {
-            showGuide(title)
+            if let action {
+                action()
+            } else {
+                showGuide(title)
+            }
         } label: {
             Image(icon)
                 .resizable()
-                .frame(width: 22, height: 22)
+                .frame(width: iconSize.width, height: iconSize.height)
                 .frame(width: 40, height: 40)
                 .contentShape(Rectangle())
         }
@@ -124,7 +203,6 @@ struct StudentWordPackDetailView: View {
             }
         }
         .scrollIndicators(.hidden)
-        .scrollClipDisabled()
     }
 
     private func filterChip(_ filter: WordPackDetailFilter) -> some View {
@@ -221,7 +299,10 @@ struct StudentWordPackDetailView: View {
             .accessibilityHint("검색 기능 안내를 표시합니다.")
 
             Button {
-                showGuide("뜻 가리기")
+                withAnimation(.easeInOut(duration: 0.18)) {
+                    hidesMeanings.toggle()
+                    revealedWordIDs.removeAll()
+                }
             } label: {
                 HStack(spacing: 10) {
                     Text("뜻 가리기")
@@ -230,22 +311,14 @@ struct StudentWordPackDetailView: View {
                         .foregroundStyle(WordPackDetailPalette.description)
                         .lineLimit(1)
 
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(WordPackDetailPalette.switchTrack)
-                        Circle()
-                            .fill(Color.white)
-                            .frame(width: 20, height: 20)
-                            .padding(.leading, 3)
-                    }
-                    .frame(width: 44, height: 26)
+                    StudentSwitch(isOn: hidesMeanings)
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("뜻 가리기")
-            .accessibilityValue("끔")
-            .accessibilityHint("뜻 가리기 기능 안내를 표시합니다.")
+            .accessibilityValue(hidesMeanings ? "켬" : "끔")
+            .accessibilityHint("단어 목록의 뜻을 가리거나 표시합니다.")
         }
         .frame(width: 320, height: 38)
         .padding(.top, 8)
@@ -261,7 +334,11 @@ struct StudentWordPackDetailView: View {
                 .accessibilityHidden(true)
 
             Button {
-                showGuide(word.english)
+                if isMeaningHidden(word) {
+                    revealedWordIDs.insert(word.id)
+                } else {
+                    showGuide(word.english)
+                }
             } label: {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(word.english)
@@ -269,22 +346,25 @@ struct StudentWordPackDetailView: View {
                         .tracking(-0.17)
                         .foregroundStyle(WordPackDetailPalette.ink)
                         .lineLimit(1)
-                        .frame(maxWidth: .infinity, minHeight: 26, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 25.5, maxHeight: 25.5, alignment: .leading)
 
-                    Text(word.meaning)
-                        .font(.system(size: 14, weight: .regular))
-                        .tracking(-0.15)
-                        .foregroundStyle(WordPackDetailPalette.description)
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity, minHeight: 23, alignment: .leading)
-                        .padding(.top, 2)
+                    if isMeaningHidden(word) {
+                        hiddenMeaningLabel
+                    } else {
+                        Text(word.meaning)
+                            .font(.system(size: 14, weight: .regular))
+                            .tracking(-0.15)
+                            .foregroundStyle(WordPackDetailPalette.description)
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 21, maxHeight: 21, alignment: .leading)
+                            .padding(.top, 2)
+                    }
                 }
-                .frame(width: 134, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(word.english), \(word.meaning)")
-            .accessibilityHint("단어 기능 안내를 표시합니다.")
+            .accessibilityLabel(isMeaningHidden(word) ? "\(word.english), 뜻 가려짐" : "\(word.english), \(word.meaning)")
+            .accessibilityHint(isMeaningHidden(word) ? "뜻을 표시합니다." : "단어 기능 안내를 표시합니다.")
 
             HStack(spacing: 2) {
                 rowAction("\(word.english) 발음 듣기") {
@@ -292,21 +372,50 @@ struct StudentWordPackDetailView: View {
                 }
                 rowAction(
                     "\(word.english) 즐겨찾기",
-                    image: word.isFavorite ? "WordPackDetailFavoriteSelectedIcon" : "WordPackDetailFavoriteIcon"
+                    image: word.isFavorite ? kind.selectedFavoriteIcon : "WordPackDetailFavoriteIcon"
                 )
-                rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon")
-                rowAction("\(word.english) 삭제", image: "WordPackDetailRowDeleteIcon")
+                if kind == .mine {
+                    rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon") {
+                        editingWord = word
+                    }
+                    rowAction("\(word.english) 삭제", image: "WordPackDetailRowDeleteIcon")
+                }
             }
-            .frame(width: 150, height: 36)
+            .frame(height: 36)
         }
-        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(height: isMeaningHidden(word) ? 80.5 : 78)
         .accessibilityElement(children: .contain)
     }
 
-    private func rowAction<Icon: View>(_ title: String, @ViewBuilder icon: () -> Icon) -> some View {
+    private var hiddenMeaningLabel: some View {
+        Text("눌러서 뜻 보기")
+            .font(.system(size: 13, weight: .regular))
+            .foregroundStyle(WordPackDetailPalette.muted)
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.horizontal, 8)
+            .frame(height: 23.5)
+            .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 4))
+            .padding(.leading, -8)
+            .padding(.top, 2)
+    }
+
+    private func isMeaningHidden(_ word: WordPackDetailWord) -> Bool {
+        hidesMeanings && !revealedWordIDs.contains(word.id)
+    }
+
+    private func rowAction<Icon: View>(
+        _ title: String,
+        action: (() -> Void)? = nil,
+        @ViewBuilder icon: () -> Icon
+    ) -> some View {
         Button {
-            showGuide(title)
+            if let action {
+                action()
+            } else {
+                showGuide(title)
+            }
         } label: {
             icon()
                 .frame(width: 36, height: 36)
@@ -317,8 +426,8 @@ struct StudentWordPackDetailView: View {
         .accessibilityHint("기능 안내를 표시합니다.")
     }
 
-    private func rowAction(_ title: String, image: String) -> some View {
-        rowAction(title) {
+    private func rowAction(_ title: String, image: String, action: (() -> Void)? = nil) -> some View {
+        rowAction(title, action: action) {
             Image(image)
                 .resizable()
                 .frame(width: 18, height: 18)
@@ -335,41 +444,56 @@ struct StudentWordPackDetailView: View {
                     .tracking(-0.15)
                     .foregroundStyle(WordPackDetailPalette.buttonInk)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 49)
+                    .frame(height: 48)
                     .background(WordPackDetailPalette.lime, in: RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
             .accessibilityHint("학습 기능 안내를 표시합니다.")
 
-            Button {
-                showGuide("단어 추가")
-            } label: {
-                HStack(spacing: 8) {
-                    Image("WordPackDetailAddIcon")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                        .accessibilityHidden(true)
-
-                    Text("단어 추가")
-                        .font(.system(size: 15, weight: .bold))
-                        .tracking(-0.15)
-                        .foregroundStyle(WordPackDetailPalette.ink)
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 49)
-                .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 6))
+            if kind == .mine {
+                addWordButton
             }
-            .buttonStyle(.plain)
-            .accessibilityHint("단어 추가 기능 안내를 표시합니다.")
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(.top, 13)
+        .padding(.bottom, 12)
         .background(Color.white)
         .overlay(alignment: .top) {
-            Rectangle()
-                .fill(WordPackDetailPalette.border)
-                .frame(height: 1)
+            if kind == .mine {
+                Rectangle()
+                    .fill(WordPackDetailPalette.border)
+                    .frame(height: 1)
+            }
         }
+    }
+
+    private var addWordButton: some View {
+        Button {
+            showsWordAdd = true
+        } label: {
+            HStack(spacing: 8) {
+                Image("WordPackDetailAddIcon")
+                    .resizable()
+                    .frame(width: 18, height: 18)
+                    .accessibilityHidden(true)
+
+                Text("단어 추가")
+                    .font(.system(size: 15, weight: .bold))
+                    .tracking(-0.15)
+                    .foregroundStyle(WordPackDetailPalette.ink)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("단어 추가 화면을 엽니다.")
+    }
+
+    private func update(_ word: WordPackDetailWord, english: String, meaning: String) {
+        guard let index = words.firstIndex(where: { $0.id == word.id }) else { return }
+        words[index].english = english
+        words[index].meaning = meaning
     }
 
     private func showGuide(_ title: String) {
@@ -388,10 +512,10 @@ private struct WordPackDetailSpeakerIcon: View {
 
             Image("WordPackDetailSpeakerWaveIcon")
                 .resizable()
-                .frame(width: 3.34, height: 8.25)
-                .offset(x: 13.33, y: 4.91)
+                .frame(width: 4.845, height: 9.75)
+                .offset(x: 12.58, y: 4.16)
         }
-        .frame(width: 18, height: 18)
+        .frame(width: 18, height: 18, alignment: .topLeading)
     }
 }
 
@@ -440,12 +564,11 @@ private enum WordPackDetailStatus: String {
 }
 
 private struct WordPackDetailWord: Identifiable {
-    let english: String
-    let meaning: String
+    let id = UUID()
+    var english: String
+    var meaning: String
     let status: WordPackDetailStatus
     var isFavorite = false
-
-    var id: String { english }
 
     static let samples: [WordPackDetailWord] = [
         .init(english: "abandon", meaning: "버리다, 포기하다", status: .mastered),
@@ -483,11 +606,9 @@ private enum WordPackDetailPalette {
     static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
     static let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     static let control = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
-    static let switchTrack = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
     static let border = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
     static let new = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let learning = Color(red: 212 / 255, green: 133 / 255, blue: 0)
-    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
 }
 
 #Preview("단어팩 조회") {

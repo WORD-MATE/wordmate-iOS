@@ -4,13 +4,22 @@ struct StudentMainBottomBar: View {
     let onAction: (String) -> Void
     var selectedTab = "홈"
 
+    private static let activeColor = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
+    private static let inactiveColor = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
+
     var body: some View {
         HStack(spacing: 0) {
-            tabItem("홈", systemIcon: "house.fill")
-            tabItem("단어팩", asset: "WordPackTabIcon")
+            tabItem("홈", asset: "HomeTabIcon")
+            tabItem("단어팩") {
+                Image("WordPackTabIcon")
+                    .renderingMode(.template)
+                    .resizable()
+                    .frame(width: 21.083, height: 16.917)
+                    .offset(y: 0.48)
+            }
             tabItem("대결", asset: "DuelTabIcon")
-            tabItem("랭킹", systemIcon: "trophy.fill")
-            tabItem("마이", systemIcon: "person.fill")
+            tabItem("랭킹", asset: "RankingTabIcon")
+            tabItem("마이", asset: "MyPageTabIcon")
         }
         .frame(height: 64)
         .background(.white)
@@ -29,25 +38,20 @@ struct StudentMainBottomBar: View {
         }
     }
 
-    private func tabItem(_ title: String, systemIcon: String) -> some View {
-        tabItem(title) {
-            Image(systemName: systemIcon)
-                .font(.system(size: 18, weight: selectedTab == title ? .semibold : .regular))
-        }
-    }
-
     private func tabItem<Icon: View>(_ title: String, @ViewBuilder icon: () -> Icon) -> some View {
         let selected = selectedTab == title
 
         return StudentMainNoticeButton(title: title, onAction: onAction) {
-            VStack(spacing: 4) {
+            VStack(spacing: 3) {
                 icon()
-                    .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
+                    .foregroundStyle(selected ? Self.activeColor : Self.inactiveColor)
                     .frame(width: 23, height: 23)
                     .accessibilityHidden(true)
                 Text(title)
-                    .font(.system(size: 10, weight: selected ? .bold : .regular))
-                    .foregroundStyle(selected ? Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255) : StudentMainPalette.muted)
+                    .font(.system(size: 11, weight: .semibold))
+                    .tracking(-0.15)
+                    .frame(height: 16.5)
+                    .foregroundStyle(selected ? Self.activeColor : Self.inactiveColor)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
