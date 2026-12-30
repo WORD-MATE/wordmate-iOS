@@ -3,6 +3,7 @@ import SwiftUI
 struct StudentBottomCTA: View {
     let title: String
     var isEnabled = true
+    var height: CGFloat = 49
     let action: () -> Void
 
     var body: some View {
@@ -12,7 +13,7 @@ struct StudentBottomCTA: View {
                 .tracking(-0.15)
                 .foregroundStyle(isEnabled ? StudentPalette.accentInk : StudentPalette.muted)
                 .frame(maxWidth: .infinity)
-                .frame(height: 49)
+                .frame(height: height)
                 .background(
                     isEnabled ? StudentPalette.lime : StudentPalette.selected,
                     in: RoundedRectangle(cornerRadius: 6)
