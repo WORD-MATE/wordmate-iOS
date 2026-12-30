@@ -6,19 +6,21 @@ struct StudentWordPackDetailView: View {
     @State private var showsNotice = false
     @State private var showsReport: Bool
     @State private var showsDelete: Bool
+    @State private var editingWord: WordPackDetailWord?
     @State private var hidesMeanings: Bool
     @State private var revealedWordIDs = Set<UUID>()
 
     private let kind: WordPackDetailKind
     private let initialReportReason: WordPackReportReason?
     private let initialReportDetail: String
-    @State private var words = WordPackDetailWord.samples
+    @State private var words: [WordPackDetailWord]
 
     init(
         kind: WordPackDetailKind = .mine,
         initiallyHidesMeanings: Bool = false,
         initiallyShowsReport: Bool = false,
         initiallyShowsDelete: Bool = false,
+        initiallyEditsFirstWord: Bool = false,
         initialReportReason: WordPackReportReason? = nil,
         initialReportDetail: String = ""
     ) {
@@ -28,6 +30,9 @@ struct StudentWordPackDetailView: View {
         _hidesMeanings = State(initialValue: initiallyHidesMeanings)
         _showsReport = State(initialValue: initiallyShowsReport)
         _showsDelete = State(initialValue: initiallyShowsDelete)
+        let samples = WordPackDetailWord.samples
+        _words = State(initialValue: samples)
+        _editingWord = State(initialValue: initiallyEditsFirstWord ? samples.first : nil)
     }
 
     var body: some View {
@@ -88,6 +93,19 @@ struct StudentWordPackDetailView: View {
                 },
                 onCancel: { showsDelete = false }
             )
+        }
+        .studentBottomSheetOverlay(isPresented: editingWord != nil) {
+            if let editingWord {
+                StudentWordEditSheet(
+                    english: editingWord.english,
+                    meaning: editingWord.meaning,
+                    onSave: { english, meaning in
+                        update(editingWord, english: english, meaning: meaning)
+                        self.editingWord = nil
+                    },
+                    onCancel: { self.editingWord = nil }
+                )
+            }
         }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
@@ -475,6 +493,12 @@ struct StudentWordPackDetailView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint("단어 추가 기능 안내를 표시합니다.")
+    }
+
+    private func update(_ word: WordPackDetailWord, english: String, meaning: String) {
+        guard let index = words.firstIndex(where: { $0.id == word.id }) else { return }
+        words[index].english = english
+        words[index].meaning = meaning
     }
 
     private func showGuide(_ title: String) {
