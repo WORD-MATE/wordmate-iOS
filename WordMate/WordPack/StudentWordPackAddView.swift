@@ -332,9 +332,9 @@ struct StudentWordPackAddView: View {
             }
 
             Button(action: addEntries) {
-                Text("\(previewEntries.count)개 추가하기")
+                Text(previewEntries.isEmpty ? "추가하기" : "\(previewEntries.count)개 추가하기")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(WordPackAddPalette.buttonInk)
+                    .foregroundStyle(previewEntries.isEmpty ? WordPackAddPalette.muted : WordPackAddPalette.buttonInk)
                     .frame(maxWidth: .infinity)
                     .frame(height: 56)
                     .background(
@@ -344,7 +344,7 @@ struct StudentWordPackAddView: View {
                     .contentShape(RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
-            .disabled(previewEntries.isEmpty)
+            .allowsHitTesting(!previewEntries.isEmpty)
             .accessibilityHint(previewEntries.isEmpty ? "입력한 단어가 없습니다." : "단어를 화면 안에 추가합니다.")
 
             if invalidLineCount > 0 {
@@ -411,7 +411,7 @@ private enum WordPackAddPalette {
     static let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     static let controlBackground = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let border = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
-    static let disabled = Color(red: 232 / 255, green: 235 / 255, blue: 238 / 255)
+    static let disabled = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
     static let error = Color(red: 206 / 255, green: 58 / 255, blue: 58 / 255)
 }
 
