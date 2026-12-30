@@ -20,7 +20,7 @@ struct StudentMyAccountView: View {
                 showsDevices = true
             }
             actionRow("로그아웃", icon: .init(name: "MenuLogoutIcon", x: 1.008, y: 2.31)) {
-                notice = "로그아웃"
+                sheet = .logout
             }
             actionRow("회원 탈퇴", icon: .init(name: "MenuLeaveIcon", x: 0.915, y: 2.519), showsDivider: false) {
                 sheet = .withdraw
