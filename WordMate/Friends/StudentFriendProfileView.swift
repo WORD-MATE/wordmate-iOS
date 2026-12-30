@@ -25,6 +25,16 @@ struct StudentFriendProfileView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: showsBlockSheet) {
+            FriendBlockSheet(
+                name: "한국",
+                onBlock: {
+                    showsBlockSheet = false
+                    notice = "차단"
+                },
+                onCancel: { showsBlockSheet = false }
+            )
+        }
         .studentNotice($notice)
     }
 
