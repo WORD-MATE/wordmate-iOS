@@ -10,12 +10,10 @@ struct StudentWordPackAddView: View {
     @State private var alertTitle = ""
     @State private var alertMessage = ""
 
-    init(initialText: String = Self.sampleText, initiallyShowsExamples: Bool = false) {
+    init(initialText: String = "", initiallyShowsExamples: Bool = false) {
         _inputText = State(initialValue: initialText)
         _showsExamples = State(initialValue: initiallyShowsExamples)
     }
-
-    static let sampleText = "영어 / 뜻\n영어1/ 뜻1"
 
     private var previewEntries: [WordPackEntry] {
         WordPackEntryParser.parse(inputText)
@@ -420,5 +418,9 @@ private enum WordPackAddPalette {
 }
 
 #Preview("단어 추가 · 601:5108") {
+    StudentWordPackAddView(initialText: "영어 / 뜻\n영어1/ 뜻1")
+}
+
+#Preview("단어 추가 · 601:8727") {
     StudentWordPackAddView()
 }
