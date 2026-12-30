@@ -34,7 +34,7 @@ struct TeacherClassSelectView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isHeader)
 
-                    TeacherClassPicker(selection: selection, onToggle: { _ in }, onSelectAll: { })
+                    TeacherClassPicker(selection: selection, onToggle: toggle, onSelectAll: { })
 
                     TeacherClassSaveButton(count: selection.count, action: onSave)
                 }
@@ -45,6 +45,14 @@ struct TeacherClassSelectView: View {
         .padding(.horizontal, 20)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+    }
+
+    private func toggle(_ teacherClass: TeacherClass) {
+        if selection.contains(teacherClass) {
+            selection.remove(teacherClass)
+        } else {
+            selection.insert(teacherClass)
+        }
     }
 }
 
