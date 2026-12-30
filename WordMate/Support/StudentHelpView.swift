@@ -9,7 +9,10 @@ struct StudentHelpView: View {
     @State private var draft = InquiryDraft()
     @State private var notice: String?
 
-    init(startsInquiry: Bool = false) {
+    private let showsCategories: Bool
+
+    init(startsInquiry: Bool = false, showsCategories: Bool = false) {
+        self.showsCategories = showsCategories
         _tab = State(initialValue: startsInquiry ? Self.inquiryTab : Self.faqTab)
     }
 
@@ -33,6 +36,7 @@ struct StudentHelpView: View {
                     } else {
                         InquiryForm(
                             draft: $draft,
+                            showsCategories: showsCategories,
                             onCancel: {
                                 draft = InquiryDraft()
                                 tab = Self.faqTab
@@ -61,4 +65,8 @@ struct StudentHelpView: View {
 
 #Preview("문의 작성 · 635:14706") {
     StudentHelpView(startsInquiry: true)
+}
+
+#Preview("문의 유형 · 635:14866") {
+    StudentHelpView(startsInquiry: true, showsCategories: true)
 }
