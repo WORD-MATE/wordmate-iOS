@@ -1,0 +1,68 @@
+import SwiftUI
+
+struct StudentBattleLobbyView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var notice: String?
+
+    private let room = BattleRoom.hosting
+
+    var body: some View {
+        VStack(spacing: 0) {
+            StudentPlainHeader(title: "대기실", closeLabel: "나가기", onClose: { dismiss() })
+
+            ScrollView {
+                VStack(spacing: 32) {
+                    BattleInvitePanel(
+                        room: room,
+                        onCopy: { notice = "코드 복사" },
+                        onShare: { notice = "링크 공유" }
+                    )
+
+                    BattleParticipantSection(
+                        room: room,
+                        guide: "참가자의 ✕를 눌러 내보낼 수 있어요",
+                        onKick: { notice = "\($0.name) 내보내기" }
+                    )
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 108)
+            }
+            .scrollIndicators(.hidden)
+            .overlay(alignment: .bottom) { startButton }
+        }
+        .ignoresSafeArea(.container, edges: .bottom)
+        .background(Color.white.ignoresSafeArea())
+        .preferredColorScheme(.light)
+        .studentNotice($notice)
+    }
+
+    private var startButton: some View {
+        Button {
+            notice = "대결 시작"
+        } label: {
+            Text("\(room.participants.count)명으로 시작하기")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(StudentPalette.accentInk)
+                .frame(maxWidth: .infinity)
+                .frame(height: 56)
+                .background(StudentPalette.lime, in: RoundedRectangle(cornerRadius: 6))
+                .contentShape(RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 4)
+        .padding(.bottom, 20)
+        .padding(.horizontal, 20)
+        .background {
+            LinearGradient(
+                stops: [.init(color: .white.opacity(0), location: 0), .init(color: .white, location: 0.3)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        }
+    }
+}
+
+#Preview("대기실 · 789:20521") {
+    StudentBattleLobbyView()
+}

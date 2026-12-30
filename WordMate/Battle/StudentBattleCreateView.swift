@@ -7,6 +7,7 @@ struct StudentBattleCreateView: View {
     @State private var settings = BattleSettings()
     @State private var showsSettings: Bool
     @State private var showsPackPicker: Bool
+    @State private var showsLobby = false
 
     private var visiblePacks: [BattlePack] {
         let packs = Array(BattlePack.samples.prefix(4))
@@ -53,6 +54,9 @@ struct StudentBattleCreateView: View {
                 showsPackPicker = false
             }
         }
+        .fullScreenCover(isPresented: $showsLobby) {
+            StudentBattleLobbyView()
+        }
         .studentNotice($notice)
     }
 
@@ -66,7 +70,7 @@ struct StudentBattleCreateView: View {
 
     private func goNext() {
         if showsSettings {
-            notice = "방 만들기"
+            showsLobby = true
         } else {
             showsSettings = true
         }
