@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentStudyRecordView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var showsSolvedWords = false
     @State private var notice: String?
 
     var body: some View {
@@ -25,6 +26,9 @@ struct StudentStudyRecordView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(isPresented: $showsSolvedWords) {
+            StudentSolvedWordsView()
+        }
         .studentNotice($notice)
     }
 
@@ -39,7 +43,13 @@ struct StudentStudyRecordView: View {
                 .accessibilityAddTraits(.isHeader)
 
             ForEach(StudyRecord.samples) { record in
-                StudyRecordCard(record: record) { notice = record.title }
+                StudyRecordCard(record: record) {
+                    if record.id == 0 {
+                        showsSolvedWords = true
+                    } else {
+                        notice = record.title
+                    }
+                }
             }
         }
     }
