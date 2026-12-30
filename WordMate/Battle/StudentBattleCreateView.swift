@@ -63,3 +63,7 @@ struct StudentBattleCreateView: View {
 #Preview("만들기 · 789:20759") {
     StudentBattleCreateView()
 }
+
+#Preview("대결 설정 · 789:20845") {
+    StudentBattleCreateView(initiallyShowsSettings: true)
+}
