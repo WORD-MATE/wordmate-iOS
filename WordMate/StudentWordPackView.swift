@@ -118,25 +118,26 @@ struct StudentWordPackView: View {
     }
 
     private var segments: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 2) {
             segment("기본 단어팩", selected: true)
             segment("내 단어팩", selected: false)
         }
-        .padding(4)
-        .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
+        .padding(3)
+        .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
     }
 
     private func segment(_ title: String, selected: Bool) -> some View {
         StudentMainNoticeButton(title: title, onAction: showNotice) {
             Text(title)
-                .font(.system(size: 13, weight: selected ? .bold : .medium))
-                .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(selected ? WordPackPalette.selectedFilter : WordPackPalette.placeholder)
+                .frame(maxWidth: .infinity)
+                .frame(height: 32)
                 .background {
                     if selected {
-                        RoundedRectangle(cornerRadius: 6)
+                        RoundedRectangle(cornerRadius: 4)
                             .fill(Color.white)
-                            .shadow(color: .black.opacity(0.06), radius: 2, x: 0, y: 1)
+                            .shadow(color: .black.opacity(0.25), radius: 1, x: 0, y: 1)
                     }
                 }
                 .contentShape(Rectangle())
