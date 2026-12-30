@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentQuizWrongFeedbackPanel: View {
     let onNext: () -> Void
+    var example = QuizWrongAnswerContent.example
 
     var body: some View {
         VStack(spacing: 0) {
@@ -25,7 +26,7 @@ struct StudentQuizWrongFeedbackPanel: View {
                         .minimumScaleFactor(0.85)
                         .frame(height: 22, alignment: .topLeading)
 
-                    Text(QuizWrongAnswerContent.example)
+                    Text(example)
                         .font(.system(size: 14, weight: .regular))
                         .tracking(-0.15)
                         .foregroundStyle(Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255))
