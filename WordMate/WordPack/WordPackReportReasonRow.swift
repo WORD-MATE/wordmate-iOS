@@ -2,15 +2,13 @@ import SwiftUI
 
 struct WordPackReportReasonRow: View {
     let reason: WordPackReportReason
+    let isSelected: Bool
     let onSelect: () -> Void
 
     var body: some View {
         Button(action: onSelect) {
             HStack(spacing: 12) {
-                Circle()
-                    .strokeBorder(Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255), lineWidth: 1.5)
-                    .frame(width: 22, height: 22)
-                    .accessibilityHidden(true)
+                selectionMark
 
                 Text(reason.title)
                     .font(.system(size: 14, weight: .semibold))
@@ -25,5 +23,23 @@ struct WordPackReportReasonRow: View {
             .contentShape(RoundedRectangle(cornerRadius: 6))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var selectionMark: some View {
+        ZStack {
+            if isSelected {
+                Circle()
+                    .fill(Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255))
+                Image("WrongNoteCheckIcon")
+                    .resizable()
+                    .frame(width: 14, height: 14)
+            } else {
+                Circle()
+                    .strokeBorder(Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255), lineWidth: 1.5)
+            }
+        }
+        .frame(width: 22, height: 22)
+        .accessibilityHidden(true)
     }
 }

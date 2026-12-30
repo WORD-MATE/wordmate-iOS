@@ -38,7 +38,7 @@ struct StudentWordPackReportSheet: View {
 
             VStack(spacing: 6) {
                 ForEach(WordPackReportReason.allCases) { reason in
-                    WordPackReportReasonRow(reason: reason) {
+                    WordPackReportReasonRow(reason: reason, isSelected: selectedReason == reason) {
                         selectedReason = reason
                     }
                 }
