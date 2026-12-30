@@ -39,13 +39,15 @@ struct StudentMainBottomBar: View {
         let selected = selectedTab == title
 
         return StudentMainNoticeButton(title: title, onAction: onAction) {
-            VStack(spacing: 4) {
+            VStack(spacing: 3) {
                 icon()
                     .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
                     .frame(width: 23, height: 23)
                     .accessibilityHidden(true)
                 Text(title)
-                    .font(.system(size: 10, weight: selected ? .bold : .regular))
+                    .font(.system(size: 11, weight: .semibold))
+                    .tracking(-0.15)
+                    .frame(height: 16.5)
                     .foregroundStyle(selected ? Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255) : StudentMainPalette.muted)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
