@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-friends-sent-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-friends-blocked-preview") {
+            StudentFriendsView(initialTab: 3)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-friends-sent-preview") {
             StudentFriendsView(initialTab: 2)
         } else if ProcessInfo.processInfo.arguments.contains("-show-friends-received-preview") {
             StudentFriendsView(initialTab: 1)
