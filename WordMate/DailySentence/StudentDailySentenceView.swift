@@ -49,7 +49,7 @@ struct StudentDailySentenceView: View {
         .preferredColorScheme(.light)
         .studentNotice($notice)
         .fullScreenCover(isPresented: $showsQuiz) {
-            StudentDailyQuizView()
+            StudentDailyQuizView(onHome: { dismiss() })
         }
     }
 }

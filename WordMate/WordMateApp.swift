@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-daily-quiz-wrong-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-daily-complete-preview") {
+            StudentDailyCompleteView(onClose: { }, onHome: { }, onReview: { })
+        } else if ProcessInfo.processInfo.arguments.contains("-show-daily-quiz-wrong-preview") {
             StudentDailyQuizView(initialWrongIndex: 0)
         } else if ProcessInfo.processInfo.arguments.contains("-show-daily-quiz-preview") {
             StudentDailyQuizView()
