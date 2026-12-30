@@ -16,7 +16,7 @@ struct StudentMainBottomBar: View {
             }
             tabItem("대결", asset: "DuelTabIcon")
             tabItem("랭킹", asset: "RankingTabIcon")
-            tabItem("마이", systemIcon: "person.fill")
+            tabItem("마이", asset: "MyPageTabIcon")
         }
         .frame(height: 64)
         .background(.white)
@@ -32,13 +32,6 @@ struct StudentMainBottomBar: View {
             Image(asset)
                 .resizable()
                 .renderingMode(.template)
-        }
-    }
-
-    private func tabItem(_ title: String, systemIcon: String) -> some View {
-        tabItem(title) {
-            Image(systemName: systemIcon)
-                .font(.system(size: 18, weight: selectedTab == title ? .semibold : .regular))
         }
     }
 
