@@ -6,12 +6,13 @@ struct StudentHelpView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var tab: String
-    @State private var draft = InquiryDraft()
+    @State private var draft: InquiryDraft
     @State private var notice: String?
 
     private let showsCategories: Bool
 
-    init(startsInquiry: Bool = false, showsCategories: Bool = false) {
+    init(startsInquiry: Bool = false, showsCategories: Bool = false, draft: InquiryDraft = InquiryDraft()) {
+        _draft = State(initialValue: draft)
         self.showsCategories = showsCategories
         _tab = State(initialValue: startsInquiry ? Self.inquiryTab : Self.faqTab)
     }
