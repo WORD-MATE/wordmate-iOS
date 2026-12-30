@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentAnnouncementsView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var openedAnnouncement: Announcement?
     @State private var notice: String?
 
     var body: some View {
@@ -11,7 +12,7 @@ struct StudentAnnouncementsView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     ForEach(Announcement.samples) { announcement in
-                        AnnouncementRow(announcement: announcement) { notice = "공지 상세" }
+                        AnnouncementRow(announcement: announcement) { open(announcement) }
                     }
                 }
                 .padding(.horizontal, 21)
@@ -28,6 +29,17 @@ struct StudentAnnouncementsView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+        .fullScreenCover(item: $openedAnnouncement) { announcement in
+            StudentAnnouncementDetailView(announcement: announcement)
+        }
+    }
+
+    private func open(_ announcement: Announcement) {
+        if announcement.body == nil {
+            notice = "공지 상세"
+        } else {
+            openedAnnouncement = announcement
+        }
     }
 }
 
