@@ -4,6 +4,8 @@ struct StudentMySettingsView: View {
     @State private var showsInRanking = true
     @State private var displayMode = "라이트"
     @State private var textSize = "보통"
+    @State private var playsSound = true
+    @State private var vibrates = true
     @State private var notice: String?
 
     var body: some View {
@@ -22,6 +24,27 @@ struct StudentMySettingsView: View {
                 StudentMenuIcon(name: "MenuTextIcon")
             } trailing: {
                 StudentSegmentedTabs(options: ["작게", "보통", "크게"], selection: $textSize)
+            }
+
+            StudentMenuLink(title: "알림 설정", icon: .init(name: "MenuBellIcon"), value: "리마인더 20:00") {
+                notice = "알림 설정"
+            }
+
+            StudentMenuToggle(title: "효과음", subtitle: "대결 중 정답·오답 소리", isOn: $playsSound) {
+                ZStack {
+                    StudentMenuIcon(name: "MenuSpeakerIcon", x: 0.715, y: 2.286)
+                    StudentMenuIcon(name: "MenuSoundWaveIcon", x: 15.372, y: 5.089)
+                }
+            }
+
+            StudentMenuToggle(title: "진동", subtitle: "대결 중 정답·오답 진동", isOn: $vibrates) {
+                StudentMenuIcon(name: "MenuPhoneIcon", x: 3.656, y: 1.819)
+            }
+
+            StudentMenuRow(title: "앱 버전", subtitle: "1.4.0 · 최신 버전이에요", showsDivider: false) {
+                StudentMenuIcon(name: "MenuInfoIcon")
+            } trailing: {
+                EmptyView()
             }
         }
     }
