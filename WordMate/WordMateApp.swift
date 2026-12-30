@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-notification-settings-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-login-devices-preview") {
+            StudentLoginDevicesView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-notification-settings-preview") {
             StudentNotificationSettingsView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-achievements-preview") {
             StudentAchievementsView()
