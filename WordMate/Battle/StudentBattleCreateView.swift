@@ -4,24 +4,36 @@ struct StudentBattleCreateView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
     @State private var selectedPack = BattlePack.samples[0]
+    @State private var settings = BattleSettings()
+    @State private var showsSettings: Bool
+
+    init(initiallyShowsSettings: Bool = false) {
+        _showsSettings = State(initialValue: initiallyShowsSettings)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            StudentTopBar(title: "대결방 만들기", onBack: { dismiss() }, onNotification: { notice = "알림" })
+            StudentTopBar(title: "대결방 만들기", onBack: goBack, onNotification: { notice = "알림" })
 
             ScrollView {
-                BattlePackSelection(
-                    packs: Array(BattlePack.samples.prefix(4)),
-                    totalCount: BattlePack.samples.count,
-                    selected: $selectedPack,
-                    onBrowse: { notice = "다른 단어팩 고르기" }
-                )
+                Group {
+                    if showsSettings {
+                        BattleSettingsForm(pack: selectedPack, settings: $settings)
+                    } else {
+                        BattlePackSelection(
+                            packs: Array(BattlePack.samples.prefix(4)),
+                            totalCount: BattlePack.samples.count,
+                            selected: $selectedPack,
+                            onBrowse: { notice = "다른 단어팩 고르기" }
+                        )
+                    }
+                }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
 
-            StudentBottomCTA(title: "다음", height: 48) { notice = "대결 설정" }
+            StudentBottomCTA(title: showsSettings ? "방 만들기" : "다음", height: 48, action: goNext)
 
             StudentMainBottomBar(onAction: { notice = $0 }, selectedTab: "대결")
         }
@@ -29,6 +41,22 @@ struct StudentBattleCreateView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+    }
+
+    private func goBack() {
+        if showsSettings {
+            showsSettings = false
+        } else {
+            dismiss()
+        }
+    }
+
+    private func goNext() {
+        if showsSettings {
+            notice = "방 만들기"
+        } else {
+            showsSettings = true
+        }
     }
 }
 
