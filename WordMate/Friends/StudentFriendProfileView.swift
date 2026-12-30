@@ -32,7 +32,7 @@ struct StudentFriendProfileView: View {
                 name: "한국",
                 onBlock: {
                     showsBlockSheet = false
-                    notice = "차단"
+                    isBlocked = true
                 },
                 onCancel: { showsBlockSheet = false }
             )
