@@ -5,13 +5,18 @@ struct StudentWordPackDetailView: View {
     @State private var noticeTitle = ""
     @State private var showsNotice = false
 
+    private let kind: WordPackDetailKind
     private let words = WordPackDetailWord.samples
+
+    init(kind: WordPackDetailKind = .mine) {
+        self.kind = kind
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
 
-            Text("내 단어팩 · 24단어 · 수행평가 전에 다시 볼 것")
+            Text(kind.summary)
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(WordPackDetailPalette.description)
@@ -60,7 +65,7 @@ struct StudentWordPackDetailView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("뒤로")
 
-            Text("중간고사 대비")
+            Text(kind.title)
                 .font(.system(size: 17, weight: .bold))
                 .tracking(-0.15)
                 .lineLimit(1)
