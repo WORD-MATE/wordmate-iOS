@@ -1,0 +1,45 @@
+import SwiftUI
+
+struct StudentFriendProfileView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var notice: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            StudentTopBar(title: "프로필", onBack: { dismiss() }, onNotification: { notice = "알림" })
+
+            ScrollView {
+                content
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 32)
+            }
+            .scrollIndicators(.hidden)
+
+            StudentMainBottomBar(onAction: { notice = $0 }, selectedTab: "")
+        }
+        .ignoresSafeArea(.container, edges: .bottom)
+        .background(Color.white.ignoresSafeArea())
+        .preferredColorScheme(.light)
+        .studentNotice($notice)
+    }
+
+    private var content: some View {
+        VStack(spacing: 0) {
+            FriendProfileCard(
+                onUnfriend: { notice = "친구 끊기" },
+                onBlock: { notice = "차단" },
+                onReport: { notice = "신고" }
+            )
+
+            FriendAchievements()
+                .padding(.top, 32)
+
+            FriendWeeklyRanking()
+                .padding(.top, 24)
+        }
+    }
+}
+
+#Preview("프로필 조회 · 634:8977") {
+    StudentFriendProfileView()
+}
