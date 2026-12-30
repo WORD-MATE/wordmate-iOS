@@ -5,7 +5,7 @@ struct StudentMyPageView: View {
     @State private var notice: String?
 
     private enum MyPage: String, Identifiable {
-        case study, activity, settings, account, support
+        case study, activity, settings, account, support, badges
 
         var id: String { rawValue }
     }
@@ -37,6 +37,7 @@ struct StudentMyPageView: View {
             case .settings: StudentMySettingsView()
             case .account: StudentMyAccountView()
             case .support: StudentMySupportView()
+            case .badges: StudentRankBadgesView()
             }
         }
         .studentNotice($notice)
@@ -63,7 +64,7 @@ struct StudentMyPageView: View {
 
                 Spacer(minLength: 8)
 
-                StudentMoreLink(title: "전체 보기") { notice = "랭킹 배지" }
+                StudentMoreLink(title: "전체 보기") { page = .badges }
             }
             .padding(.horizontal, 4)
 
