@@ -290,14 +290,14 @@ struct StudentWordPackView: View {
                         }
                         .frame(height: 4)
 
-                        Text("\(Int(progress * 100))%")
+                        Text("\(Int((progress * 100).rounded()))%")
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(StudentMainPalette.muted)
                             .monospacedDigit()
                     }
                     .padding(.top, 6)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("학습 진행률 \(Int(progress * 100))퍼센트")
+                    .accessibilityLabel("학습 진행률 \(Int((progress * 100).rounded()))퍼센트")
                 }
             }
             .padding(.horizontal, 16)
