@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct WordPackReportReasonRow: View {
-    let reason: WordPackReportReason
+struct StudentReportReasonRow: View {
+    let title: String
     let isSelected: Bool
     let onSelect: () -> Void
 
@@ -10,7 +10,7 @@ struct WordPackReportReasonRow: View {
             HStack(spacing: 12) {
                 selectionMark
 
-                Text(reason.title)
+                Text(title)
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255))
                     .lineLimit(1)

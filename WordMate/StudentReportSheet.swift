@@ -1,16 +1,18 @@
 import SwiftUI
 
-struct StudentWordPackReportSheet: View {
-    @State private var selectedReason: WordPackReportReason?
+struct StudentReportSheet: View {
+    @State private var selectedReason: String?
     @State private var detail: String
 
     let title: String
+    let reasons: [String]
     let onSubmit: () -> Void
     let onCancel: () -> Void
 
     init(
         title: String,
-        initialReason: WordPackReportReason? = nil,
+        reasons: [String],
+        initialReason: String? = nil,
         initialDetail: String = "",
         onSubmit: @escaping () -> Void,
         onCancel: @escaping () -> Void
@@ -18,13 +20,14 @@ struct StudentWordPackReportSheet: View {
         _selectedReason = State(initialValue: initialReason)
         _detail = State(initialValue: initialDetail)
         self.title = title
+        self.reasons = reasons
         self.onSubmit = onSubmit
         self.onCancel = onCancel
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StudentSheetTitle("'\(title)' 단어팩을 신고할까요?")
+            StudentSheetTitle(title)
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("신고 사유를 골라 주세요.")
@@ -38,15 +41,15 @@ struct StudentWordPackReportSheet: View {
             .padding(.top, 6)
 
             VStack(spacing: 6) {
-                ForEach(WordPackReportReason.allCases) { reason in
-                    WordPackReportReasonRow(reason: reason, isSelected: selectedReason == reason) {
+                ForEach(reasons, id: \.self) { reason in
+                    StudentReportReasonRow(title: reason, isSelected: selectedReason == reason) {
                         selectedReason = reason
                     }
                 }
             }
             .padding(.top, 12)
 
-            WordPackReportDetailField(text: $detail)
+            StudentReportDetailField(text: $detail)
                 .padding(.top, 12)
 
             VStack(spacing: 8) {
@@ -69,16 +72,11 @@ struct StudentWordPackReportSheet: View {
     }
 }
 
-#Preview("신고하기 버튼 활성화") {
-    StudentWordPackReportSheet(
-        title: "수능 필수 영단어 Day 12",
-        initialReason: .other,
-        initialDetail: "이유",
+#Preview("단어팩 신고") {
+    StudentReportSheet(
+        title: "'수능 필수 영단어 Day 12' 단어팩을 신고할까요?",
+        reasons: WordPackReportReason.allCases.map(\.title),
         onSubmit: { },
         onCancel: { }
     )
-}
-
-#Preview("단어팩 신고") {
-    StudentWordPackReportSheet(title: "수능 필수 영단어 Day 12", onSubmit: { }, onCancel: { })
 }

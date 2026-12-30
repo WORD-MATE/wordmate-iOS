@@ -69,9 +69,10 @@ struct StudentWordPackDetailView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentBottomSheetOverlay(isPresented: showsReport) {
-            StudentWordPackReportSheet(
-                title: kind.title,
-                initialReason: initialReportReason,
+            StudentReportSheet(
+                title: "'\(kind.title)' 단어팩을 신고할까요?",
+                reasons: WordPackReportReason.allCases.map(\.title),
+                initialReason: initialReportReason?.title,
                 initialDetail: initialReportDetail,
                 onSubmit: {
                     showsReport = false

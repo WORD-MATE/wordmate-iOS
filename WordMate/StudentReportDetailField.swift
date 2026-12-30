@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct WordPackReportDetailField: View {
+struct StudentReportDetailField: View {
     @Binding var text: String
 
     var body: some View {
