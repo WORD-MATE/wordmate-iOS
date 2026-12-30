@@ -68,3 +68,7 @@ struct TeacherClassSelectView: View {
 #Preview("반 선택 전 · 932:21833") {
     TeacherClassSelectView { }
 }
+
+#Preview("반 선택 · 932:21988") {
+    TeacherClassSelectView(selection: Set(TeacherClass.assigned)) { }
+}
