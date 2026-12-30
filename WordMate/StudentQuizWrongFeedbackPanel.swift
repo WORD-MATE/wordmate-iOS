@@ -31,14 +31,14 @@ struct StudentQuizWrongFeedbackPanel: View {
                         .tracking(-0.15)
                         .foregroundStyle(Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255))
                         .lineLimit(1)
-                        .frame(height: 23, alignment: .topLeading)
+                        .frame(height: 21, alignment: .topLeading)
                         .padding(.top, 2)
                 }
 
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: 59, alignment: .topLeading)
+            .frame(height: 45, alignment: .topLeading)
             .padding(.bottom, 14)
 
             Button(action: onNext) {
