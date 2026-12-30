@@ -237,7 +237,10 @@ struct StudentWordPackDetailView: View {
             .accessibilityHint("검색 기능 안내를 표시합니다.")
 
             Button {
-                showGuide("뜻 가리기")
+                withAnimation(.easeInOut(duration: 0.18)) {
+                    hidesMeanings.toggle()
+                    revealedWordIDs.removeAll()
+                }
             } label: {
                 HStack(spacing: 10) {
                     Text("뜻 가리기")
@@ -260,8 +263,8 @@ struct StudentWordPackDetailView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("뜻 가리기")
-            .accessibilityValue("끔")
-            .accessibilityHint("뜻 가리기 기능 안내를 표시합니다.")
+            .accessibilityValue(hidesMeanings ? "켬" : "끔")
+            .accessibilityHint("단어 목록의 뜻을 가리거나 표시합니다.")
         }
         .frame(width: 320, height: 38)
         .padding(.top, 8)
