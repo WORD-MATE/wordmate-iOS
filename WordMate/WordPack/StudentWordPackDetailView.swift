@@ -74,9 +74,14 @@ struct StudentWordPackDetailView: View {
             Spacer(minLength: 0)
 
             HStack(spacing: 4) {
-                headerAction("공유", icon: "WordPackDetailShareIcon")
-                headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
-                headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon")
+                switch kind {
+                case .basic:
+                    headerAction("단어팩 신고", icon: "WordPackDetailReportIcon", iconSize: CGSize(width: 19.327, height: 19.282))
+                case .mine:
+                    headerAction("공유", icon: "WordPackDetailShareIcon")
+                    headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
+                    headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon")
+                }
 
                 Button {
                     showGuide("알림")
@@ -105,13 +110,17 @@ struct StudentWordPackDetailView: View {
         .background(Color.white.opacity(0.88))
     }
 
-    private func headerAction(_ title: String, icon: String) -> some View {
+    private func headerAction(
+        _ title: String,
+        icon: String,
+        iconSize: CGSize = CGSize(width: 22, height: 22)
+    ) -> some View {
         Button {
             showGuide(title)
         } label: {
             Image(icon)
                 .resizable()
-                .frame(width: 22, height: 22)
+                .frame(width: iconSize.width, height: iconSize.height)
                 .frame(width: 40, height: 40)
                 .contentShape(Rectangle())
         }
