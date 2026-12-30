@@ -53,18 +53,23 @@ struct StudentWordPackView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         segments
+                            .padding(.bottom, 8)
                         searchField
                         filterOptions
 
-                        VStack(spacing: 14) {
-                            ForEach(visibleWordPacks) { pack in
-                                packCard(pack)
+                        if visibleWordPacks.isEmpty {
+                            emptySearchResult
+                        } else {
+                            VStack(spacing: 14) {
+                                ForEach(visibleWordPacks) { pack in
+                                    packCard(pack)
+                                }
                             }
+                            .padding(.top, 2)
                         }
-                        .padding(.top, 2)
                     }
                     .padding(.horizontal, 20)
-                    .padding(.top, 8)
+                    .padding(.top, 16)
                     .padding(.bottom, 20)
                 }
                 .scrollIndicators(.hidden)
@@ -205,9 +210,34 @@ struct StudentWordPackView: View {
                         in: RoundedRectangle(cornerRadius: 4)
                     )
             }
-            .frame(minHeight: 44)
             .contentShape(RoundedRectangle(cornerRadius: 4))
         }
+    }
+
+    private var emptySearchResult: some View {
+        VStack(spacing: 12) {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(WordPackPalette.selectedFilter.opacity(0.07))
+                .frame(width: 56, height: 56)
+                .overlay {
+                    Image("WordPackEmptySearchIcon")
+                        .resizable()
+                        .frame(width: 19.833, height: 22.306)
+                        .offset(y: -0.28)
+                }
+                .accessibilityHidden(true)
+
+            Text("검색 결과가 없어요")
+                .font(.system(size: 15, weight: .regular))
+                .tracking(-0.15)
+                .foregroundStyle(WordPackPalette.filterText)
+                .frame(height: 22.5)
+        }
+        .padding(.top, 56)
+        .padding(.bottom, 48)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("wordpack-empty-search")
     }
 
     private func packCard(_ pack: WordPackSample) -> some View {
