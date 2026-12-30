@@ -4,6 +4,7 @@ struct StudentDailySentenceView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var wordIndex: Int
     @State private var notice: String?
+    @State private var showsQuiz = false
 
     private let words = DailyWord.samples
 
@@ -23,12 +24,12 @@ struct StudentDailySentenceView: View {
                         words: words,
                         index: $wordIndex,
                         onNotice: { notice = $0 },
-                        onStartQuiz: { notice = "오늘의 퀴즈" }
+                        onStartQuiz: { showsQuiz = true }
                     )
                     .padding(.top, 32)
 
                     DailyQuizCard(
-                        onStart: { notice = "오늘의 퀴즈" },
+                        onStart: { showsQuiz = true },
                         onSave: { notice = "핵심 어휘 저장" }
                     )
                     .padding(.top, 24)
@@ -47,6 +48,9 @@ struct StudentDailySentenceView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+        .fullScreenCover(isPresented: $showsQuiz) {
+            StudentDailyQuizView()
+        }
     }
 }
 
