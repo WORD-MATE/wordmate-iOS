@@ -17,6 +17,7 @@ struct SignupConsentView: View {
     @State private var showsNextStepNotice = false
 
     @ScaledMetric(relativeTo: .body) private var termsTextSize = 15.0
+    @State private var showsMarketing = false
     @State private var notice: String?
 
     private let ink = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
@@ -101,6 +102,9 @@ struct SignupConsentView: View {
         .toolbar(.hidden, for: .navigationBar)
         .preferredColorScheme(.light)
         .studentNotice($notice)
+        .fullScreenCover(isPresented: $showsMarketing) {
+            MarketingConsentView { selectedConsents.insert(.marketing) }
+        }
     }
 
     private func consentRow(_ kind: ConsentKind) -> some View {
@@ -128,7 +132,11 @@ struct SignupConsentView: View {
             .accessibilityHint("두 번 탭하여 동의 여부를 변경합니다.")
 
             Button {
-                notice = "\(kind.rawValue) 전문"
+                if kind == .marketing {
+                    showsMarketing = true
+                } else {
+                    notice = "\(kind.rawValue) 전문"
+                }
             } label: {
                 Image("SupportChevronIcon")
                     .frame(width: 40, height: 40)
