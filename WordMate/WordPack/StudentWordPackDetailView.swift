@@ -4,15 +4,21 @@ struct StudentWordPackDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var noticeTitle = ""
     @State private var showsNotice = false
+    @State private var showsReport: Bool
     @State private var hidesMeanings: Bool
     @State private var revealedWordIDs = Set<String>()
 
     private let kind: WordPackDetailKind
     private let words = WordPackDetailWord.samples
 
-    init(kind: WordPackDetailKind = .mine, initiallyHidesMeanings: Bool = false) {
+    init(
+        kind: WordPackDetailKind = .mine,
+        initiallyHidesMeanings: Bool = false,
+        initiallyShowsReport: Bool = false
+    ) {
         self.kind = kind
         _hidesMeanings = State(initialValue: initiallyHidesMeanings)
+        _showsReport = State(initialValue: initiallyShowsReport)
     }
 
     var body: some View {
@@ -47,6 +53,16 @@ struct StudentWordPackDetailView: View {
         .foregroundStyle(WordPackDetailPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: showsReport) {
+            StudentWordPackReportSheet(
+                title: kind.title,
+                onSubmit: {
+                    showsReport = false
+                    showGuide("신고하기")
+                },
+                onCancel: { showsReport = false }
+            )
+        }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
@@ -79,7 +95,9 @@ struct StudentWordPackDetailView: View {
             HStack(spacing: 4) {
                 switch kind {
                 case .basic:
-                    headerAction("단어팩 신고", icon: "WordPackDetailReportIcon", iconSize: CGSize(width: 19.327, height: 19.282))
+                    headerAction("단어팩 신고", icon: "WordPackDetailReportIcon", iconSize: CGSize(width: 19.327, height: 19.282)) {
+                        showsReport = true
+                    }
                 case .mine:
                     headerAction("공유", icon: "WordPackDetailShareIcon")
                     headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
@@ -116,10 +134,15 @@ struct StudentWordPackDetailView: View {
     private func headerAction(
         _ title: String,
         icon: String,
-        iconSize: CGSize = CGSize(width: 22, height: 22)
+        iconSize: CGSize = CGSize(width: 22, height: 22),
+        action: (() -> Void)? = nil
     ) -> some View {
         Button {
-            showGuide(title)
+            if let action {
+                action()
+            } else {
+                showGuide(title)
+            }
         } label: {
             Image(icon)
                 .resizable()
