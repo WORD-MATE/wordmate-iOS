@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-xp-history-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-achievements-preview") {
+            StudentAchievementsView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-xp-history-preview") {
             StudentXPHistoryView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-blocked-profile-preview") {
             StudentFriendProfileView(isBlocked: true)

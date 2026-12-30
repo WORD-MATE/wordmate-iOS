@@ -3,6 +3,7 @@ import SwiftUI
 struct StudentMyActivityView: View {
     @State private var notice: String?
     @State private var showsFriends = false
+    @State private var showsAchievements = false
     @State private var showsXPHistory = false
 
     var body: some View {
@@ -11,7 +12,7 @@ struct StudentMyActivityView: View {
                 showsFriends = true
             }
             StudentMenuLink(title: "업적", icon: .init(name: "MenuStarIcon"), value: "6/11") {
-                notice = "업적"
+                showsAchievements = true
             }
             StudentMenuLink(title: "XP 적립 내역", icon: .init(name: "MenuBoltIcon"), showsDivider: false) {
                 showsXPHistory = true
@@ -19,6 +20,9 @@ struct StudentMyActivityView: View {
         }
         .fullScreenCover(isPresented: $showsXPHistory) {
             StudentXPHistoryView()
+        }
+        .fullScreenCover(isPresented: $showsAchievements) {
+            StudentAchievementsView()
         }
         .fullScreenCover(isPresented: $showsFriends) {
             StudentFriendsView()
