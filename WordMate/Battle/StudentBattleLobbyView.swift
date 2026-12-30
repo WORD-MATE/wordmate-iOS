@@ -31,8 +31,8 @@ struct StudentBattleLobbyView: View {
 
                     BattleParticipantSection(
                         room: room,
-                        guide: "참가자의 ✕를 눌러 내보낼 수 있어요",
-                        onKick: { notice = "\($0.name) 내보내기" }
+                        guide: role == .host ? "참가자의 ✕를 눌러 내보낼 수 있어요" : "방장이 시작하면 바로 시작돼요",
+                        onKick: role == .host ? { notice = "\($0.name) 내보내기" } : nil
                     )
                 }
                 .padding(.horizontal, 20)
