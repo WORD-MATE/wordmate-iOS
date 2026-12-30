@@ -19,8 +19,13 @@ struct StudentDailySentenceView: View {
                 VStack(spacing: 0) {
                     DailySentenceCard { notice = "문장 듣기" }
 
-                    DailyWordSection(words: words, index: $wordIndex, onNotice: { notice = $0 })
-                        .padding(.top, 32)
+                    DailyWordSection(
+                        words: words,
+                        index: $wordIndex,
+                        onNotice: { notice = $0 },
+                        onStartQuiz: { notice = "오늘의 퀴즈" }
+                    )
+                    .padding(.top, 32)
 
                     DailyQuizCard(
                         onStart: { notice = "오늘의 퀴즈" },

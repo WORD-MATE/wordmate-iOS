@@ -4,6 +4,7 @@ struct DailyWordSection: View {
     let words: [DailyWord]
     @Binding var index: Int
     let onNotice: (String) -> Void
+    let onStartQuiz: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -51,8 +52,16 @@ struct DailyWordSection: View {
 
             Spacer(minLength: 8)
 
-            DailyWordPageButton(title: "다음", trailingIcon: "DailyNextIcon") { index += 1 }
-                .disabled(index == words.count - 1)
+            if index == words.count - 1 {
+                DailyWordPageButton(
+                    title: "퀴즈 풀기",
+                    trailingIcon: "DailyQuizNextIcon",
+                    isAccent: true,
+                    action: onStartQuiz
+                )
+            } else {
+                DailyWordPageButton(title: "다음", trailingIcon: "DailyNextIcon") { index += 1 }
+            }
         }
         .animation(.easeInOut(duration: 0.18), value: index)
     }
