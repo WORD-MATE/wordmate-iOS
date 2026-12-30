@@ -1,0 +1,53 @@
+import SwiftUI
+
+struct StudentConfirmSheet: View {
+    let title: String
+    let messages: [String]
+    let confirmTitle: String
+    var confirmStyle: StudentSheetActionLabel.Style = .destructive
+    let onConfirm: () -> Void
+    let onCancel: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            StudentSheetTitle(title)
+
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(messages, id: \.self) { message in
+                    Text(message)
+                        .frame(height: 22.5)
+                }
+            }
+            .font(.system(size: 15, weight: .regular))
+            .tracking(-0.15)
+            .foregroundStyle(Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.top, 6)
+
+            VStack(spacing: 8) {
+                Button(action: onConfirm) {
+                    StudentSheetActionLabel(confirmTitle, style: confirmStyle)
+                }
+
+                Button(action: onCancel) {
+                    StudentSheetActionLabel("취소", style: .secondary)
+                }
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 24)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .studentSheetSurface()
+    }
+}
+
+#Preview("단어팩 삭제") {
+    StudentConfirmSheet(
+        title: "'중간고사 대비'을 삭제할까요?",
+        messages: ["단어 24개가 함께 삭제되고 복구할 수 없어요.", "공유 중이었다면 공유 링크도 더는 열리지 않아요."],
+        confirmTitle: "삭제",
+        onConfirm: { },
+        onCancel: { }
+    )
+}
