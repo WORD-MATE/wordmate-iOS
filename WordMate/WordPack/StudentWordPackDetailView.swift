@@ -283,17 +283,16 @@ struct StudentWordPackDetailView: View {
                         .tracking(-0.17)
                         .foregroundStyle(WordPackDetailPalette.ink)
                         .lineLimit(1)
-                        .frame(maxWidth: .infinity, minHeight: 26, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 25.5, maxHeight: 25.5, alignment: .leading)
 
                     Text(word.meaning)
                         .font(.system(size: 14, weight: .regular))
                         .tracking(-0.15)
                         .foregroundStyle(WordPackDetailPalette.description)
                         .lineLimit(1)
-                        .frame(maxWidth: .infinity, minHeight: 23, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 21, maxHeight: 21, alignment: .leading)
                         .padding(.top, 2)
                 }
-                .frame(width: 134, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -308,10 +307,12 @@ struct StudentWordPackDetailView: View {
                     "\(word.english) 즐겨찾기",
                     image: word.isFavorite ? "WordPackDetailFavoriteSelectedIcon" : "WordPackDetailFavoriteIcon"
                 )
-                rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon")
-                rowAction("\(word.english) 삭제", image: "WordPackDetailRowDeleteIcon")
+                if kind == .mine {
+                    rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon")
+                    rowAction("\(word.english) 삭제", image: "WordPackDetailRowDeleteIcon")
+                }
             }
-            .frame(width: 150, height: 36)
+            .frame(height: 36)
         }
         .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
