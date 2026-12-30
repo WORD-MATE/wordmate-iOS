@@ -46,7 +46,14 @@ struct StudentDailyQuizView: View {
             }
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
+
+            if isAnswered {
+                DailyActionButton(title: "다음") { notice = "퀴즈 완료" }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 32)
+            }
         }
+        .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
