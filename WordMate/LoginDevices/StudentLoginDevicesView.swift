@@ -6,10 +6,14 @@ struct StudentLoginDevicesView: View {
 
     @State private var devices = LoginDevice.samples
     @State private var deviceToLogOut: LoginDevice?
+    @State private var showsLogoutOthers: Bool
 
-    init(deviceToLogOut: LoginDevice? = nil) {
+    init(deviceToLogOut: LoginDevice? = nil, showsLogoutOthers: Bool = false) {
         _deviceToLogOut = State(initialValue: deviceToLogOut)
+        _showsLogoutOthers = State(initialValue: showsLogoutOthers)
     }
+
+    private var otherDeviceCount: Int { devices.filter { !$0.isCurrent }.count }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -52,6 +56,16 @@ struct StudentLoginDevicesView: View {
                     onCancel: { deviceToLogOut = nil }
                 )
             }
+        }
+        .studentBottomSheetOverlay(isPresented: showsLogoutOthers) {
+            OtherDevicesLogoutSheet(
+                deviceCount: otherDeviceCount,
+                onLogout: {
+                    devices.removeAll { !$0.isCurrent }
+                    showsLogoutOthers = false
+                },
+                onCancel: { showsLogoutOthers = false }
+            )
         }
         .studentNotice($notice)
     }
