@@ -31,7 +31,7 @@ struct StudentBattleCreateView: View {
                             packs: visiblePacks,
                             totalCount: BattlePack.samples.count,
                             selected: $selectedPack,
-                            onBrowse: { notice = "다른 단어팩 고르기" }
+                            onBrowse: { showsPackPicker = true }
                         )
                     }
                 }
@@ -47,6 +47,12 @@ struct StudentBattleCreateView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: showsPackPicker) {
+            BattlePackPickerSheet(selected: selectedPack) { pack in
+                selectedPack = pack
+                showsPackPicker = false
+            }
+        }
         .studentNotice($notice)
     }
 
