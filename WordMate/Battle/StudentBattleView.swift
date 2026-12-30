@@ -17,7 +17,7 @@ struct StudentBattleView: View {
                 VStack(alignment: .leading, spacing: 32) {
                     VStack(spacing: 8) {
                         ForEach(BattleMode.allCases) { mode in
-                            BattleModeCard(mode: mode) { notice = mode.title }
+                            BattleModeCard(mode: mode) { open(mode) }
                         }
                     }
 
@@ -41,6 +41,13 @@ struct StudentBattleView: View {
             StudentBattleRecordView()
         }
         .studentNotice($notice)
+    }
+
+    private func open(_ mode: BattleMode) {
+        switch mode {
+        case .quick: showsMatching = true
+        case .create, .join: notice = mode.title
+        }
     }
 
     private var recordCard: some View {
