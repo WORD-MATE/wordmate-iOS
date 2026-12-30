@@ -246,13 +246,13 @@ struct StudentWordPackDetailView: View {
                         .foregroundStyle(WordPackDetailPalette.description)
                         .lineLimit(1)
 
-                    ZStack(alignment: .leading) {
+                    ZStack(alignment: hidesMeanings ? .trailing : .leading) {
                         Capsule()
-                            .fill(WordPackDetailPalette.switchTrack)
+                            .fill(hidesMeanings ? WordPackDetailPalette.lime : WordPackDetailPalette.switchTrack)
                         Circle()
                             .fill(Color.white)
                             .frame(width: 20, height: 20)
-                            .padding(.leading, 3)
+                            .padding(.horizontal, 3)
                     }
                     .frame(width: 44, height: 26)
                 }
