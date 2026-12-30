@@ -4,12 +4,15 @@ struct StudentWordPackDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var noticeTitle = ""
     @State private var showsNotice = false
+    @State private var hidesMeanings: Bool
+    @State private var revealedWordIDs = Set<String>()
 
     private let kind: WordPackDetailKind
     private let words = WordPackDetailWord.samples
 
-    init(kind: WordPackDetailKind = .mine) {
+    init(kind: WordPackDetailKind = .mine, initiallyHidesMeanings: Bool = false) {
         self.kind = kind
+        _hidesMeanings = State(initialValue: initiallyHidesMeanings)
     }
 
     var body: some View {
