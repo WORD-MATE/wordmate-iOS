@@ -82,8 +82,8 @@ struct StudentWordPackView: View {
     private var header: some View {
         HStack {
             Text("단어팩")
-                .font(.system(size: 20, weight: .bold))
-                .tracking(-0.4)
+                .font(.system(size: 17, weight: .bold))
+                .tracking(-0.15)
                 .accessibilityAddTraits(.isHeader)
 
             Spacer()
@@ -93,16 +93,18 @@ struct StudentWordPackView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image(systemName: "bell")
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(StudentMainPalette.muted)
-                    .frame(width: 44, height: 44)
+                Image("MyWordPackBellIcon")
+                    .resizable()
+                    .frame(width: 22, height: 22)
+                    .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
                     .overlay(alignment: .topTrailing) {
                         Circle()
-                            .fill(Color(red: 239 / 255, green: 68 / 255, blue: 68 / 255))
-                            .frame(width: 6, height: 6)
-                            .offset(x: 1, y: -1)
+                            .fill(WordPackPalette.unread)
+                            .frame(width: 8, height: 8)
+                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                            .padding(.top, 8)
+                            .padding(.trailing, 9)
                     }
             }
             .buttonStyle(.plain)
@@ -111,7 +113,7 @@ struct StudentWordPackView: View {
             .accessibilityHint("알림 오버레이를 표시하거나 닫습니다.")
         }
         .padding(.horizontal, 20)
-        .frame(height: 52)
+        .frame(height: 56)
         .background(Color.white)
     }
 
@@ -271,6 +273,7 @@ private enum WordPackPalette {
     static let controlBackground = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let placeholder = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     static let filterText = Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255)
+    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
     static let selectedFilter = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
 }
 
