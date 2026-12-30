@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-rank-badges-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-study-record-preview") {
+            StudentStudyRecordView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-rank-badges-preview") {
             StudentRankBadgesView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-my-support-preview") {
             StudentMySupportView()
