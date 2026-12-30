@@ -15,3 +15,7 @@ struct LogoutSheet: View {
         )
     }
 }
+
+#Preview("로그아웃 · 635:13209") {
+    LogoutSheet(onLogout: { }, onCancel: { })
+}
