@@ -2,9 +2,14 @@ import SwiftUI
 
 struct TeacherClassSelectView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var selection: Set<TeacherClass> = []
+    @State private var selection: Set<TeacherClass>
 
-    let onSave: () -> Void
+    private let onSave: () -> Void
+
+    init(selection: Set<TeacherClass> = [], onSave: @escaping () -> Void) {
+        _selection = State(initialValue: selection)
+        self.onSave = onSave
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
