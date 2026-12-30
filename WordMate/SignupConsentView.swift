@@ -16,6 +16,9 @@ struct SignupConsentView: View {
     @State private var selectedConsents: Set<ConsentKind> = [.service, .privacy]
     @State private var showsNextStepNotice = false
 
+    @ScaledMetric(relativeTo: .body) private var termsTextSize = 15.0
+    @State private var notice: String?
+
     private let ink = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
     private let mutedInk = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     private let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
@@ -72,6 +75,8 @@ struct SignupConsentView: View {
                             consentRow(kind)
                         }
                     }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
                 }
 
                 if showsNextStepNotice {
@@ -106,33 +111,43 @@ struct SignupConsentView: View {
         .background(Color.white.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .preferredColorScheme(.light)
+        .studentNotice($notice)
     }
 
     private func consentRow(_ kind: ConsentKind) -> some View {
         let isSelected = selectedConsents.contains(kind)
-        return Button {
-            toggle(kind)
-        } label: {
-            HStack(spacing: 12) {
-                ConsentMark(isSelected: isSelected, color: lime)
-                Text("\(kind.isRequired ? "[필수]" : "[선택]") \(kind.rawValue)")
-                    .font(.system(size: rowTextSize, weight: .semibold))
-                    .foregroundStyle(ink)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                Spacer(minLength: 4)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(mutedInk)
+        return HStack(spacing: 0) {
+            Button {
+                toggle(kind)
+            } label: {
+                HStack(spacing: 12) {
+                    ConsentMark(isSelected: isSelected, color: lime)
+                    Text("\(kind.isRequired ? "[필수]" : "[선택]") \(kind.rawValue)")
+                        .font(.system(size: termsTextSize, weight: .semibold))
+                        .foregroundStyle(ink)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 4)
+                }
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, minHeight: 50.5)
+                .contentShape(Rectangle())
             }
-            .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(kind.isRequired ? "필수" : "선택") \(kind.rawValue)")
+            .accessibilityValue(isSelected ? "동의함" : "동의 안 함")
+            .accessibilityHint("두 번 탭하여 동의 여부를 변경합니다.")
+
+            Button {
+                notice = "\(kind.rawValue) 전문"
+            } label: {
+                Image("SupportChevronIcon")
+                    .frame(width: 40, height: 40)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(kind.rawValue) 전문 보기")
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(kind.isRequired ? "필수" : "선택") \(kind.rawValue)")
-        .accessibilityValue(isSelected ? "동의함" : "동의 안 함")
-        .accessibilityHint("두 번 탭하여 동의 여부를 변경합니다. 약관 상세 내용은 아직 제공되지 않습니다.")
     }
 
     private func toggleAll() {
