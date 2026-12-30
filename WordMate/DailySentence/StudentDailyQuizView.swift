@@ -78,3 +78,7 @@ struct StudentDailyQuizView: View {
 #Preview("퀴즈 문제 · 633:7679") {
     StudentDailyQuizView()
 }
+
+#Preview("퀴즈 오답 · 633:7712") {
+    StudentDailyQuizView(initialWrongIndex: 0)
+}
