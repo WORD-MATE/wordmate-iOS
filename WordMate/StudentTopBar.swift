@@ -3,7 +3,7 @@ import SwiftUI
 struct StudentTopBar: View {
     let title: String
     var onBack: (() -> Void)?
-    let onNotification: () -> Void
+    var onNotification: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 4) {
@@ -29,12 +29,14 @@ struct StudentTopBar: View {
 
             Spacer(minLength: 0)
 
-            Button(action: onNotification) {
-                StudentNotificationBell()
+            if let onNotification {
+                Button(action: onNotification) {
+                    StudentNotificationBell()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("알림")
+                .accessibilityHint("알림 기능 안내를 표시합니다.")
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("알림")
-            .accessibilityHint("알림 기능 안내를 표시합니다.")
         }
         .padding(.horizontal, 20)
         .frame(height: 56)
