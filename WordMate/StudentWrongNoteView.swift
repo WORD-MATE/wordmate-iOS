@@ -133,6 +133,7 @@ struct StudentWrongNoteView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("뒤로")
+            .padding(.leading, -8)
 
             Text("오답노트")
                 .font(.system(size: 17, weight: .bold))
@@ -171,9 +172,9 @@ struct StudentWrongNoteView: View {
 
     private var description: some View {
         Text("틀린 단어는 문제 방식별로 따로 보관돼요. 외운 단어는 졸업시켜 정리하세요.")
-            .font(.system(size: 13, weight: .regular))
+            .font(.system(size: 14, weight: .regular))
             .tracking(-0.15)
-            .lineSpacing(2)
+            .lineSpacing(4)
             .foregroundStyle(WrongNotePalette.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("wrong-note-description")
