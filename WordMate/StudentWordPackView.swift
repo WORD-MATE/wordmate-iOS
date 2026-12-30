@@ -5,6 +5,7 @@ struct StudentWordPackView: View {
     @State private var noticeTitle = ""
     @State private var showsNotice = false
     @State private var showsNotifications = false
+    @State private var showsWordPackDetail = false
 
     private let filters = ["전체", "수능", "교과서", "IT", "토익"]
     private let wordPacks = [
@@ -89,6 +90,9 @@ struct StudentWordPackView: View {
         .foregroundStyle(StudentMainPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(isPresented: $showsWordPackDetail) {
+            StudentWordPackDetailView(kind: .basic)
+        }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
@@ -242,7 +246,7 @@ struct StudentWordPackView: View {
     }
 
     private func packCard(_ pack: WordPackSample) -> some View {
-        StudentMainNoticeButton(title: pack.title, onAction: showNotice) {
+        StudentMainNoticeButton(title: pack.title, onAction: openWordPack) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 6) {
                     Text("\(pack.wordCount)단어")
@@ -307,6 +311,14 @@ struct StudentWordPackView: View {
             .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .accessibilityHint("단어팩 기능 안내를 표시합니다.")
+    }
+
+    private func openWordPack(_ title: String) {
+        if title == WordPackDetailKind.basic.title {
+            showsWordPackDetail = true
+        } else {
+            showNotice(title)
+        }
     }
 
     private func showNotice(_ title: String) {
