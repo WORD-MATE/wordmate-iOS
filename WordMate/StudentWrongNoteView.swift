@@ -338,7 +338,7 @@ struct StudentWrongNoteView: View {
     }
 
     private var retryButtonTitle: String {
-        selectedVisibleCount == 0 ? "전체 다시 풀기" : "선택한 \(selectedVisibleCount)개 다시 풀기"
+        selectedVisibleCount == 0 ? "전체 다시 풀기" : "\(selectedVisibleCount)개 다시 풀기"
     }
 
     private func sortButton(_ order: WrongNoteSortOrder, title: String) -> some View {
