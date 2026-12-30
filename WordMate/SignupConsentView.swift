@@ -188,3 +188,7 @@ private struct ConsentMark: View {
         .accessibilityHidden(true)
     }
 }
+
+#Preview("회원가입 필수만 · 456:5589") {
+    SignupConsentView()
+}
