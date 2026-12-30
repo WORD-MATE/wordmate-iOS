@@ -2,13 +2,20 @@ import SwiftUI
 
 struct StudentWordPackAddView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var inputText = "영어 / 뜻\n영어1/ 뜻1"
+    @State private var inputText: String
     @State private var addedEntries: [WordPackEntry] = []
-    @State private var showsExamples = false
+    @State private var showsExamples: Bool
     @State private var showsNotifications = false
     @State private var showsAlert = false
     @State private var alertTitle = ""
     @State private var alertMessage = ""
+
+    init(initialText: String = Self.sampleText, initiallyShowsExamples: Bool = false) {
+        _inputText = State(initialValue: initialText)
+        _showsExamples = State(initialValue: initiallyShowsExamples)
+    }
+
+    static let sampleText = "영어 / 뜻\n영어1/ 뜻1"
 
     private var previewEntries: [WordPackEntry] {
         WordPackEntryParser.parse(inputText)
