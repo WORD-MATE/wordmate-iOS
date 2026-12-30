@@ -6,6 +6,7 @@ struct StudentWordPackDetailView: View {
     @State private var showsNotice = false
     @State private var showsReport: Bool
     @State private var showsDelete: Bool
+    @State private var showsWordAdd = false
     @State private var editingWord: WordPackDetailWord?
     @State private var hidesMeanings: Bool
     @State private var revealedWordIDs = Set<UUID>()
@@ -106,6 +107,9 @@ struct StudentWordPackDetailView: View {
                     onCancel: { self.editingWord = nil }
                 )
             }
+        }
+        .fullScreenCover(isPresented: $showsWordAdd) {
+            StudentWordPackAddView()
         }
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
@@ -472,7 +476,7 @@ struct StudentWordPackDetailView: View {
 
     private var addWordButton: some View {
         Button {
-            showGuide("단어 추가")
+            showsWordAdd = true
         } label: {
             HStack(spacing: 8) {
                 Image("WordPackDetailAddIcon")
@@ -490,7 +494,7 @@ struct StudentWordPackDetailView: View {
             .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 6))
         }
         .buttonStyle(.plain)
-        .accessibilityHint("단어 추가 기능 안내를 표시합니다.")
+        .accessibilityHint("단어 추가 화면을 엽니다.")
     }
 
     private func update(_ word: WordPackDetailWord, english: String, meaning: String) {
