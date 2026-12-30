@@ -24,14 +24,7 @@ struct StudentWordPackReportSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("'\(title)' 단어팩을 신고할까요?")
-                .font(.system(size: 19, weight: .heavy))
-                .tracking(-0.15)
-                .foregroundStyle(Self.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(height: 28.5)
-                .accessibilityAddTraits(.isHeader)
+            StudentSheetTitle("'\(title)' 단어팩을 신고할까요?")
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("신고 사유를 골라 주세요.")
@@ -58,7 +51,7 @@ struct StudentWordPackReportSheet: View {
 
             VStack(spacing: 8) {
                 Button(action: onSubmit) {
-                    actionLabel("신고하기", color: .white, fill: Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255))
+                    StudentSheetActionLabel("신고하기", style: .destructive)
                         .compositingGroup()
                         .opacity(selectedReason == nil ? 0.35 : 1)
                 }
@@ -66,35 +59,14 @@ struct StudentWordPackReportSheet: View {
                 .accessibilityHint(selectedReason == nil ? "신고 사유를 고르면 사용할 수 있습니다." : "선택한 사유로 신고합니다.")
 
                 Button(action: onCancel) {
-                    actionLabel("취소", color: Self.ink, fill: Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255))
+                    StudentSheetActionLabel("취소", style: .secondary)
                 }
             }
             .buttonStyle(.plain)
             .padding(.top, 24)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 24)
-        .padding(.bottom, 20)
-        .frame(maxWidth: 480)
-        .background(
-            Color.white,
-            in: UnevenRoundedRectangle(cornerRadii: RectangleCornerRadii(topLeading: 8, topTrailing: 8))
-        )
-        .accessibilityElement(children: .contain)
-        .accessibilityAddTraits(.isModal)
+        .studentSheetSurface()
     }
-
-    private func actionLabel(_ title: String, color: Color, fill: Color) -> some View {
-        Text(title)
-            .font(.system(size: 15, weight: .bold))
-            .foregroundStyle(color)
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(fill, in: RoundedRectangle(cornerRadius: 6))
-            .contentShape(RoundedRectangle(cornerRadius: 6))
-    }
-
-    private static let ink = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
 }
 
 #Preview("신고하기 버튼 활성화") {
