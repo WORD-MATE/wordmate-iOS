@@ -305,7 +305,7 @@ struct StudentWordPackDetailView: View {
                 }
                 rowAction(
                     "\(word.english) 즐겨찾기",
-                    image: word.isFavorite ? "WordPackDetailFavoriteSelectedIcon" : "WordPackDetailFavoriteIcon"
+                    image: word.isFavorite ? kind.selectedFavoriteIcon : "WordPackDetailFavoriteIcon"
                 )
                 if kind == .mine {
                     rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon")

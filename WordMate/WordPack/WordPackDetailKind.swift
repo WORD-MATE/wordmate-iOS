@@ -9,6 +9,13 @@ enum WordPackDetailKind {
         }
     }
 
+    var selectedFavoriteIcon: String {
+        switch self {
+        case .basic: "WordPackDetailFavoriteOutlinedIcon"
+        case .mine: "WordPackDetailFavoriteSelectedIcon"
+        }
+    }
+
     var summary: String {
         switch self {
         case .basic: "기본 단어팩 · 24단어 · 고2 수준 핵심 어휘 24개"
