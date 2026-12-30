@@ -44,6 +44,10 @@ struct WordMateApp: App {
             }
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-question-preview") {
             StudentMultipleChoiceQuestionView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-back-preview") {
+            StudentFlashcardView(initiallyFlipped: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-preview") {
+            StudentFlashcardView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
             StudentLearningSetupFlowView()
         } else {
