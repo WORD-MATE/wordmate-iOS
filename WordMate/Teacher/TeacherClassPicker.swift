@@ -38,7 +38,12 @@ struct TeacherClassPicker: View {
                 ForEach(rows, id: \.self) { row in
                     HStack(spacing: 8) {
                         ForEach(row) { teacherClass in
-                            TeacherClassChip(title: teacherClass.name) { onToggle(teacherClass) }
+                            TeacherClassChip(
+                                title: teacherClass.name,
+                                isSelected: selection.contains(teacherClass)
+                            ) {
+                                onToggle(teacherClass)
+                            }
                         }
                     }
                 }
