@@ -5,6 +5,7 @@ struct StudentConfirmSheet: View {
     let messages: [String]
     let confirmTitle: String
     var confirmStyle: StudentSheetActionLabel.Style = .destructive
+    var cancelStyle: StudentSheetActionLabel.Style = .secondary
     let onConfirm: () -> Void
     let onCancel: () -> Void
 
@@ -31,7 +32,7 @@ struct StudentConfirmSheet: View {
                 }
 
                 Button(action: onCancel) {
-                    StudentSheetActionLabel("취소", style: .secondary)
+                    StudentSheetActionLabel("취소", style: cancelStyle)
                 }
             }
             .buttonStyle(.plain)
