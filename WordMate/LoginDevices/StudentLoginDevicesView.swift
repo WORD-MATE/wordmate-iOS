@@ -32,7 +32,7 @@ struct StudentLoginDevicesView: View {
                     LoginDeviceList(
                         devices: devices,
                         onLogout: { deviceToLogOut = $0 },
-                        onLogoutOthers: { notice = "다른 기기 모두 로그아웃" }
+                        onLogoutOthers: { showsLogoutOthers = true }
                     )
                 }
                 .padding(.horizontal, 20)
