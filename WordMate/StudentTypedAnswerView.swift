@@ -3,6 +3,7 @@ import SwiftUI
 struct StudentTypedAnswerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var answer = ""
+    @State private var submittedWrongAnswer: String?
     @State private var showsExitSheet = false
     @State private var noticeTitle = ""
     @State private var showsNotice = false
@@ -14,6 +15,24 @@ struct StudentTypedAnswerView: View {
     }
 
     var body: some View {
+        Group {
+            if let submittedWrongAnswer {
+                StudentTypedAnswerWrongView(
+                    submittedAnswer: submittedWrongAnswer,
+                    onClose: { showsExitSheet = true }
+                )
+            } else {
+                questionContent
+            }
+        }
+        .studentLearningExitOverlay(
+            isPresented: $showsExitSheet,
+            savedQuestionCount: submittedWrongAnswer == nil ? 0 : 1,
+            onQuit: quit
+        )
+    }
+
+    private var questionContent: some View {
         VStack(spacing: 0) {
             StudentQuizProgressHeader(
                 onClose: { showsExitSheet = true },
@@ -51,7 +70,6 @@ struct StudentTypedAnswerView: View {
         .foregroundStyle(QuizQuestionPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
-        .studentLearningExitOverlay(isPresented: $showsExitSheet, savedQuestionCount: 0, onQuit: quit)
         .alert(noticeTitle, isPresented: $showsNotice) {
             Button("확인", role: .cancel) { }
         } message: {
@@ -61,7 +79,11 @@ struct StudentTypedAnswerView: View {
 
     private func confirm() {
         guard !trimmedAnswer.isEmpty else { return }
-        showNotice("채점")
+        if trimmedAnswer == TypedAnswerContent.answer {
+            showNotice("정답 화면")
+        } else {
+            submittedWrongAnswer = trimmedAnswer
+        }
     }
 
     private func showNotice(_ title: String) {
