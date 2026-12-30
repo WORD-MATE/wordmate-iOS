@@ -38,6 +38,18 @@ struct StudentBattleResultView: View {
         }
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: reportedPlayer != nil) {
+            StudentReportSheet(
+                title: "\(reportedPlayer?.name ?? "")님을 신고할까요?",
+                reasons: BattleReportReason.allCases.map(\.title),
+                initialReason: initialReportReason?.title,
+                onSubmit: {
+                    reportedPlayer = nil
+                    notice = "신고하기"
+                },
+                onCancel: { reportedPlayer = nil }
+            )
+        }
         .fullScreenCover(isPresented: $showsWrongWords) {
             StudentBattleWrongWordsView()
         }
