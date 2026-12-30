@@ -7,7 +7,13 @@ struct StudentMainBottomBar: View {
     var body: some View {
         HStack(spacing: 0) {
             tabItem("홈", asset: "HomeTabIcon")
-            tabItem("단어팩", asset: "WordPackTabIcon")
+            tabItem("단어팩") {
+                Image("WordPackTabIcon")
+                    .renderingMode(.template)
+                    .resizable()
+                    .frame(width: 21.083, height: 16.917)
+                    .offset(y: 0.48)
+            }
             tabItem("대결", asset: "DuelTabIcon")
             tabItem("랭킹", systemIcon: "trophy.fill")
             tabItem("마이", systemIcon: "person.fill")
