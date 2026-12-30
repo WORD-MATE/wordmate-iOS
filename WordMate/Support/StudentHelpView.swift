@@ -33,7 +33,6 @@ struct StudentHelpView: View {
                     } else {
                         InquiryForm(
                             draft: $draft,
-                            onSelectCategory: { notice = "문의 유형" },
                             onCancel: {
                                 draft = InquiryDraft()
                                 tab = Self.faqTab
