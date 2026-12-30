@@ -109,13 +109,17 @@ struct StudentWordPackAddView: View {
     private var bulkInput: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 7) {
-                (
-                    Text("한 줄에 한 단어씩, 영어와 뜻 사이를 ")
-                    + Text("/").bold()
-                    + Text(" 나 ")
-                    + Text(",").bold()
-                    + Text(" 로 나눠 주세요.")
-                )
+                Group {
+                    if inputText.isEmpty {
+                        Text("한 줄에 한 단어씩, \n영어와 뜻 사이를 / 나 , 로 나눠 주세요.")
+                    } else {
+                        Text("한 줄에 한 단어씩, 영어와 뜻 사이를 ")
+                            + Text("/").bold()
+                            + Text(" 나 ")
+                            + Text(",").bold()
+                            + Text(" 로 나눠 주세요.")
+                    }
+                }
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(WordPackAddPalette.description)
