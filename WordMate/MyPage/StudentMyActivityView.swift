@@ -8,6 +8,12 @@ struct StudentMyActivityView: View {
             StudentMenuLink(title: "친구", icon: .init(name: "MenuFriendsIcon", x: 0.458, y: 3.802), value: "받은 요청 2") {
                 notice = "친구"
             }
+            StudentMenuLink(title: "업적", icon: .init(name: "MenuStarIcon"), value: "6/11") {
+                notice = "업적"
+            }
+            StudentMenuLink(title: "XP 적립 내역", icon: .init(name: "MenuBoltIcon"), showsDivider: false) {
+                notice = "XP 적립 내역"
+            }
         }
     }
 }
