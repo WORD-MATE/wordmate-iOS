@@ -19,11 +19,17 @@ struct WordPackReportReasonRow: View {
             }
             .padding(.horizontal, 14)
             .frame(height: 46)
-            .background(Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255), in: RoundedRectangle(cornerRadius: 6))
+            .background(rowBackground, in: RoundedRectangle(cornerRadius: 6))
             .contentShape(RoundedRectangle(cornerRadius: 6))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var rowBackground: Color {
+        isSelected
+            ? Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
+            : Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     }
 
     private var selectionMark: some View {
