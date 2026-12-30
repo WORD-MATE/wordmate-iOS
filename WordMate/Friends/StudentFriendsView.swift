@@ -5,6 +5,7 @@ struct StudentFriendsView: View {
     @State private var query = ""
     @State private var tab: String
     @State private var notice: String?
+    @State private var showsProfile = false
 
     static let tabs = ["친구 5", "받은 요청 2", "보낸 요청 1", "차단 1"]
 
@@ -41,19 +42,22 @@ struct StudentFriendsView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+        .fullScreenCover(isPresented: $showsProfile) {
+            StudentFriendProfileView()
+        }
     }
 
     @ViewBuilder
     private var tabContent: some View {
         switch tab {
         case Self.tabs[1]:
-            ReceivedRequestList(onSelect: { notice = "프로필" }, onAction: { notice = $0 })
+            ReceivedRequestList(onSelect: { showsProfile = true }, onAction: { notice = $0 })
         case Self.tabs[2]:
-            SentRequestList(onSelect: { notice = "프로필" }, onCancel: { notice = "요청 취소" })
+            SentRequestList(onSelect: { showsProfile = true }, onCancel: { notice = "요청 취소" })
         case Self.tabs[3]:
-            BlockedFriendList(onSelect: { notice = "프로필" }, onUnblock: { notice = "차단 해제" })
+            BlockedFriendList(onSelect: { showsProfile = true }, onUnblock: { notice = "차단 해제" })
         default:
-            FriendList(friends: Friend.friends, onSelect: { _ in notice = "프로필" }) { _ in
+            FriendList(friends: Friend.friends, onSelect: { _ in showsProfile = true }) { _ in
                 FriendActionButton(title: "친구", icon: "FriendCheckIcon") { notice = "친구 끊기" }
             }
         }
