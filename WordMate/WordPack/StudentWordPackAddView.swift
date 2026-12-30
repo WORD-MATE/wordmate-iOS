@@ -171,16 +171,19 @@ struct StudentWordPackAddView: View {
     }
 
     private var examplePanel: some View {
-        Text("apple / 사과, 등급\ntake off / 이륙하다, 벗다\nhabit, 습관")
-            .font(.system(size: 14, weight: .regular))
-            .tracking(-0.15)
-            .foregroundStyle(WordPackAddPalette.description)
-            .lineSpacing(0)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14)
-            .frame(height: 104, alignment: .center)
-            .background(WordPackAddPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
-            .accessibilityLabel("입력 예시: apple 슬래시 사과, 등급; take off 슬래시 이륙하다, 벗다; habit 쉼표 습관")
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(["apple / 사과, 능금", "take off / 이륙하다, 벗다", "habit, 습관"], id: \.self) { example in
+                Text(example)
+                    .frame(height: 25.2)
+            }
+        }
+        .font(.system(size: 14, weight: .regular))
+        .tracking(-0.15)
+        .foregroundStyle(WordPackAddPalette.description)
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(WordPackAddPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
+        .accessibilityLabel("입력 예시: apple 슬래시 사과, 능금; take off 슬래시 이륙하다, 벗다; habit 쉼표 습관")
     }
 
     private var inputEditor: some View {
