@@ -7,12 +7,12 @@ struct StudentWordPackDetailView: View {
     @State private var showsReport: Bool
     @State private var showsDelete: Bool
     @State private var hidesMeanings: Bool
-    @State private var revealedWordIDs = Set<String>()
+    @State private var revealedWordIDs = Set<UUID>()
 
     private let kind: WordPackDetailKind
     private let initialReportReason: WordPackReportReason?
     private let initialReportDetail: String
-    private let words = WordPackDetailWord.samples
+    @State private var words = WordPackDetailWord.samples
 
     init(
         kind: WordPackDetailKind = .mine,
@@ -545,12 +545,11 @@ private enum WordPackDetailStatus: String {
 }
 
 private struct WordPackDetailWord: Identifiable {
-    let english: String
-    let meaning: String
+    let id = UUID()
+    var english: String
+    var meaning: String
     let status: WordPackDetailStatus
     var isFavorite = false
-
-    var id: String { english }
 
     static let samples: [WordPackDetailWord] = [
         .init(english: "abandon", meaning: "버리다, 포기하다", status: .mastered),
