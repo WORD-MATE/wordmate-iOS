@@ -601,8 +601,8 @@ private struct WrongNoteWord: Identifiable {
     ]
 
     static let graduatedSamples = [
-        WrongNoteWord(id: "achieve", word: "achieve", meaning: "이루다, 성취하다", category: .englishMultipleChoice, wrongCount: 2, source: "학습", dateText: "11.01", daysAgo: 7, wordPack: "수능 필수 영단어 Day 12"),
-        WrongNoteWord(id: "benefit", word: "benefit", meaning: "이익, 혜택", category: .koreanMultipleChoice, wrongCount: 1, source: "대결", dateText: "10.28", daysAgo: 11, wordPack: "교과서 2학년 3단원")
+        WrongNoteWord(id: "achieve", word: "achieve", meaning: "성취하다, 이루다", category: .koreanMultipleChoice, wrongCount: 2, source: "학습", dateText: "11.06", daysAgo: 2, wordPack: "수능 필수 영단어 Day 12"),
+        WrongNoteWord(id: "capable", word: "capable", meaning: "~할 수 있는, 유능한", category: .koreanToEnglish, wrongCount: 3, source: "학습", dateText: "11.02", daysAgo: 6, wordPack: "수능 필수 영단어 Day 12")
     ]
 }
 
