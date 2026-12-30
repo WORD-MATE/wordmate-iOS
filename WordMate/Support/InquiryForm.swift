@@ -3,11 +3,18 @@ import SwiftUI
 struct InquiryForm: View {
     @Binding var draft: InquiryDraft
     @State private var showsCategories: Bool
+    let onSend: () -> Void
     let onCancel: () -> Void
 
-    init(draft: Binding<InquiryDraft>, showsCategories: Bool = false, onCancel: @escaping () -> Void) {
+    init(
+        draft: Binding<InquiryDraft>,
+        showsCategories: Bool = false,
+        onSend: @escaping () -> Void,
+        onCancel: @escaping () -> Void
+    ) {
         _draft = draft
         _showsCategories = State(initialValue: showsCategories)
+        self.onSend = onSend
         self.onCancel = onCancel
     }
 
@@ -33,9 +40,7 @@ struct InquiryForm: View {
                 Button("취소", action: onCancel)
                     .buttonStyle(InquiryButtonStyle(textColor: StudentPalette.description))
 
-                Button("보내기") { }
-                    .buttonStyle(InquiryButtonStyle(textColor: StudentPalette.muted, fillColor: StudentPalette.selected))
-                    .disabled(true)
+                InquirySendButton(isEnabled: draft.canSend, action: onSend)
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
         }

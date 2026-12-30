@@ -37,6 +37,7 @@ struct StudentHelpView: View {
                         InquiryForm(
                             draft: $draft,
                             showsCategories: showsCategories,
+                            onSend: { notice = "문의 보내기" },
                             onCancel: {
                                 draft = InquiryDraft()
                                 tab = Self.faqTab
