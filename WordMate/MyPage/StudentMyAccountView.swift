@@ -2,7 +2,12 @@ import SwiftUI
 
 struct StudentMyAccountView: View {
     @State private var showsDevices = false
+    @State private var showsWithdraw: Bool
     @State private var notice: String?
+
+    init(showsWithdraw: Bool = false) {
+        _showsWithdraw = State(initialValue: showsWithdraw)
+    }
 
     var body: some View {
         StudentMySubpage(title: "계정", notice: $notice) {
@@ -13,8 +18,17 @@ struct StudentMyAccountView: View {
                 notice = "로그아웃"
             }
             actionRow("회원 탈퇴", icon: .init(name: "MenuLeaveIcon", x: 0.915, y: 2.519), showsDivider: false) {
-                notice = "회원 탈퇴"
+                showsWithdraw = true
             }
+        }
+        .studentBottomSheetOverlay(isPresented: showsWithdraw) {
+            WithdrawSheet(
+                onWithdraw: {
+                    showsWithdraw = false
+                    notice = "회원 탈퇴"
+                },
+                onCancel: { showsWithdraw = false }
+            )
         }
         .fullScreenCover(isPresented: $showsDevices) {
             StudentLoginDevicesView()
