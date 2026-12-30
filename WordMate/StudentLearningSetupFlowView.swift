@@ -19,6 +19,8 @@ struct StudentLearningSetupFlowView: View {
         switch activeMode {
         case .flashcards:
             StudentFlashcardView(onQuit: { activeMode = nil })
+        case .typedAnswer:
+            StudentTypedAnswerView(onQuit: { activeMode = nil })
         default:
             setupContent
         }
@@ -375,9 +377,9 @@ struct StudentLearningSetupFlowView: View {
 
     private func startLearning() {
         switch selectedMode {
-        case .flashcards:
+        case .flashcards, .typedAnswer:
             activeMode = selectedMode
-        case .multipleChoice, .typedAnswer:
+        case .multipleChoice:
             showNotice("학습 시작")
         }
     }
