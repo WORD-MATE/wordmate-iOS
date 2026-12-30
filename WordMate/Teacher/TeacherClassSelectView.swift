@@ -47,3 +47,7 @@ struct TeacherClassSelectView: View {
         .preferredColorScheme(.light)
     }
 }
+
+#Preview("반 선택 전 · 932:21833") {
+    TeacherClassSelectView { }
+}
