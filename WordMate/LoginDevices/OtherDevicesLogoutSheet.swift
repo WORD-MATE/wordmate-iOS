@@ -17,3 +17,7 @@ struct OtherDevicesLogoutSheet: View {
         )
     }
 }
+
+#Preview("다른 기기 모두 로그아웃 · 635:12064") {
+    OtherDevicesLogoutSheet(deviceCount: 1, onLogout: { }, onCancel: { })
+}
