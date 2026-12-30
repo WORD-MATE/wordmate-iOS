@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentTopBar: View {
     let title: String
+    var titleFont = Font.system(size: 17, weight: .bold)
     var onBack: (() -> Void)?
     var onNotification: (() -> Void)?
 
@@ -21,7 +22,7 @@ struct StudentTopBar: View {
             }
 
             Text(title)
-                .font(.system(size: 17, weight: .bold))
+                .font(titleFont)
                 .tracking(-0.15)
                 .foregroundStyle(StudentPalette.ink)
                 .lineLimit(1)
