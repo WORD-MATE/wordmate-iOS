@@ -49,17 +49,17 @@ struct SignupConsentView: View {
                     .padding(.bottom, 29.4)
                     .accessibilityAddTraits(.isHeader)
 
-                VStack(spacing: 8) {
+                VStack(spacing: 0) {
                     Button(action: toggleAll) {
                         HStack(spacing: 12) {
                             ConsentMark(isSelected: isAllSelected, color: lime)
                             Text("전체 동의하기")
-                                .font(.system(size: rowTextSize, weight: .bold))
+                                .font(.system(size: rowTextSize, weight: .heavy))
                                 .foregroundStyle(ink)
                             Spacer(minLength: 0)
                         }
                         .padding(.horizontal, 16)
-                        .frame(maxWidth: .infinity, minHeight: 64)
+                        .frame(maxWidth: .infinity, minHeight: 60)
                         .background(card, in: RoundedRectangle(cornerRadius: 8))
                         .contentShape(RoundedRectangle(cornerRadius: 8))
                     }
