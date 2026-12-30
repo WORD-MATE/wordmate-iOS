@@ -46,6 +46,8 @@ struct StudentFriendsView: View {
     @ViewBuilder
     private var tabContent: some View {
         switch tab {
+        case Self.tabs[1]:
+            ReceivedRequestList(onSelect: { notice = "프로필" }, onAction: { notice = $0 })
         default:
             FriendList(friends: Friend.friends, onSelect: { _ in notice = "프로필" }) { _ in
                 FriendActionButton(title: "친구", icon: "FriendCheckIcon") { notice = "친구 끊기" }
