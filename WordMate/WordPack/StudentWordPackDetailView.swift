@@ -290,13 +290,17 @@ struct StudentWordPackDetailView: View {
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, minHeight: 25.5, maxHeight: 25.5, alignment: .leading)
 
-                    Text(word.meaning)
-                        .font(.system(size: 14, weight: .regular))
-                        .tracking(-0.15)
-                        .foregroundStyle(WordPackDetailPalette.description)
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity, minHeight: 21, maxHeight: 21, alignment: .leading)
-                        .padding(.top, 2)
+                    if isMeaningHidden(word) {
+                        hiddenMeaningLabel
+                    } else {
+                        Text(word.meaning)
+                            .font(.system(size: 14, weight: .regular))
+                            .tracking(-0.15)
+                            .foregroundStyle(WordPackDetailPalette.description)
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, minHeight: 21, maxHeight: 21, alignment: .leading)
+                            .padding(.top, 2)
+                    }
                 }
                 .contentShape(Rectangle())
             }
@@ -322,6 +326,23 @@ struct StudentWordPackDetailView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: 78)
         .accessibilityElement(children: .contain)
+    }
+
+    private var hiddenMeaningLabel: some View {
+        Text("눌러서 뜻 보기")
+            .font(.system(size: 13, weight: .regular))
+            .foregroundStyle(WordPackDetailPalette.muted)
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.horizontal, 8)
+            .frame(height: 23.5)
+            .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 4))
+            .padding(.leading, -8)
+            .padding(.top, 2)
+    }
+
+    private func isMeaningHidden(_ word: WordPackDetailWord) -> Bool {
+        hidesMeanings && !revealedWordIDs.contains(word.id)
     }
 
     private func rowAction<Icon: View>(_ title: String, @ViewBuilder icon: () -> Icon) -> some View {
