@@ -40,12 +40,30 @@ struct StudentBattleLobbyView: View {
                 .padding(.bottom, 108)
             }
             .scrollIndicators(.hidden)
-            .overlay(alignment: .bottom) { startButton }
+            .overlay(alignment: .bottom) { bottomArea }
         }
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+    }
+
+    private var bottomArea: some View {
+        Group {
+            switch role {
+            case .host: startButton.padding(.top, 4)
+            case .guest: BattleWaitingBanner().padding(.top, 16)
+            }
+        }
+        .padding(.bottom, 20)
+        .padding(.horizontal, 20)
+        .background {
+            LinearGradient(
+                stops: [.init(color: .white.opacity(0), location: 0), .init(color: .white, location: 0.3)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        }
     }
 
     private var startButton: some View {
@@ -61,16 +79,6 @@ struct StudentBattleLobbyView: View {
                 .contentShape(RoundedRectangle(cornerRadius: 6))
         }
         .buttonStyle(.plain)
-        .padding(.top, 4)
-        .padding(.bottom, 20)
-        .padding(.horizontal, 20)
-        .background {
-            LinearGradient(
-                stops: [.init(color: .white.opacity(0), location: 0), .init(color: .white, location: 0.3)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        }
     }
 }
 
