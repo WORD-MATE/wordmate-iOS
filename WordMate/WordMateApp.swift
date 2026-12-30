@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-teacher-student-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-teacher-absent-preview") {
+            TeacherDashboardView(openedStudent: TeacherStudent.samples[1])
+        } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-student-preview") {
             TeacherDashboardView(openedStudent: TeacherStudent.samples[0])
         } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-dashboard-preview") {
             TeacherDashboardView()
