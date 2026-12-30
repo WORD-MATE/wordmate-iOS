@@ -1,0 +1,59 @@
+import SwiftUI
+
+struct StudentFriendsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    @State private var tab: String
+    @State private var notice: String?
+
+    static let tabs = ["친구 5", "받은 요청 2", "보낸 요청 1", "차단 1"]
+
+    init(initialTab: Int = 0) {
+        _tab = State(initialValue: Self.tabs[initialTab])
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            StudentTopBar(title: "친구", onBack: { dismiss() }, onNotification: { notice = "알림" })
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    FriendSearchPanel(query: $query)
+
+                    StudentSegmentedTabs(options: Self.tabs, selection: $tab)
+                        .padding(.top, 24)
+
+                    VStack(alignment: .leading, spacing: 0) { tabContent }
+                        .padding(.horizontal, 17)
+                        .padding(.vertical, 5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(StudentPalette.card, in: RoundedRectangle(cornerRadius: 8))
+                        .padding(.top, 16)
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 32)
+            }
+            .scrollIndicators(.hidden)
+
+            StudentMainBottomBar(onAction: { notice = $0 }, selectedTab: "")
+        }
+        .ignoresSafeArea(.container, edges: .bottom)
+        .background(Color.white.ignoresSafeArea())
+        .preferredColorScheme(.light)
+        .studentNotice($notice)
+    }
+
+    @ViewBuilder
+    private var tabContent: some View {
+        switch tab {
+        default:
+            FriendList(friends: Friend.friends, onSelect: { _ in notice = "프로필" }) { _ in
+                FriendActionButton(title: "친구", icon: "FriendCheckIcon") { notice = "친구 끊기" }
+            }
+        }
+    }
+}
+
+#Preview("친구 · 634:8593") {
+    StudentFriendsView()
+}
