@@ -29,7 +29,7 @@ struct StudentWrongNoteView: View {
     }
 
     private var tabWords: [WrongNoteWord] {
-        selectedTab == .wrong ? wrongWords : graduatedWords
+        wrongWords
     }
 
     private var visibleWords: [WrongNoteWord] {
