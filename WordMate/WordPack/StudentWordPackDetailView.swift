@@ -350,41 +350,50 @@ struct StudentWordPackDetailView: View {
                     .tracking(-0.15)
                     .foregroundStyle(WordPackDetailPalette.buttonInk)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 49)
+                    .frame(height: 48)
                     .background(WordPackDetailPalette.lime, in: RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
             .accessibilityHint("학습 기능 안내를 표시합니다.")
 
-            Button {
-                showGuide("단어 추가")
-            } label: {
-                HStack(spacing: 8) {
-                    Image("WordPackDetailAddIcon")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                        .accessibilityHidden(true)
-
-                    Text("단어 추가")
-                        .font(.system(size: 15, weight: .bold))
-                        .tracking(-0.15)
-                        .foregroundStyle(WordPackDetailPalette.ink)
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 49)
-                .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 6))
+            if kind == .mine {
+                addWordButton
             }
-            .buttonStyle(.plain)
-            .accessibilityHint("단어 추가 기능 안내를 표시합니다.")
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(.top, 13)
+        .padding(.bottom, 12)
         .background(Color.white)
         .overlay(alignment: .top) {
-            Rectangle()
-                .fill(WordPackDetailPalette.border)
-                .frame(height: 1)
+            if kind == .mine {
+                Rectangle()
+                    .fill(WordPackDetailPalette.border)
+                    .frame(height: 1)
+            }
         }
+    }
+
+    private var addWordButton: some View {
+        Button {
+            showGuide("단어 추가")
+        } label: {
+            HStack(spacing: 8) {
+                Image("WordPackDetailAddIcon")
+                    .resizable()
+                    .frame(width: 18, height: 18)
+                    .accessibilityHidden(true)
+
+                Text("단어 추가")
+                    .font(.system(size: 15, weight: .bold))
+                    .tracking(-0.15)
+                    .foregroundStyle(WordPackDetailPalette.ink)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .background(WordPackDetailPalette.control, in: RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("단어 추가 기능 안내를 표시합니다.")
     }
 
     private func showGuide(_ title: String) {
