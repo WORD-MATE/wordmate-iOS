@@ -94,19 +94,20 @@ struct SignupConsentView: View {
                 } label: {
                     Text("동의하고 시작하기")
                         .font(.system(size: rowTextSize, weight: .bold))
-                        .foregroundStyle(ink)
+                        .foregroundStyle(StudentPalette.accentInk)
                         .frame(maxWidth: .infinity, minHeight: 56)
                         .background(lime, in: RoundedRectangle(cornerRadius: 6))
                         .contentShape(RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("다음 회원가입 단계는 아직 연결되지 않았습니다.")
-                .padding(.bottom, 8)
+                .padding(.bottom, 32)
             }
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .frame(minHeight: geometry.size.height)
         }
+        .ignoresSafeArea(.container, edges: .bottom)
         .foregroundStyle(ink)
         .background(Color.white.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
