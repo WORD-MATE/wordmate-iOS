@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-battle-pack-picker-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-battle-lobby-preview") {
+            StudentBattleLobbyView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-battle-pack-picker-preview") {
             StudentBattleCreateView(initiallyShowsPackPicker: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-battle-settings-preview") {
             StudentBattleCreateView(initiallyShowsSettings: true)
