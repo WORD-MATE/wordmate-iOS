@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct StudentWordPackView: View {
+    @State private var searchText: String
     @State private var noticeTitle = ""
     @State private var showsNotice = false
     @State private var showsNotifications = false
@@ -34,6 +35,16 @@ struct StudentWordPackView: View {
         )
     ]
 
+    init(initialSearchText: String = "") {
+        _searchText = State(initialValue: initialSearchText)
+    }
+
+    private var visibleWordPacks: [WordPackSample] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return wordPacks }
+        return wordPacks.filter { $0.title.localizedCaseInsensitiveContains(query) }
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
@@ -46,7 +57,7 @@ struct StudentWordPackView: View {
                         filterOptions
 
                         VStack(spacing: 14) {
-                            ForEach(wordPacks) { pack in
+                            ForEach(visibleWordPacks) { pack in
                                 packCard(pack)
                             }
                         }
@@ -145,25 +156,28 @@ struct StudentWordPackView: View {
     }
 
     private var searchField: some View {
-        StudentMainNoticeButton(title: "검색", onAction: showNotice) {
-            HStack(spacing: 12) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 16, weight: .regular))
-                    .foregroundStyle(WordPackPalette.placeholder)
-                    .accessibilityHidden(true)
+        HStack(spacing: 12) {
+            Image("MyWordPackSearchIcon")
+                .resizable()
+                .frame(width: 15.14, height: 15.134)
+                .frame(width: 18, height: 18)
+                .accessibilityHidden(true)
 
-                Text("단어팩 이름으로 검색")
-                    .font(.system(size: 15, weight: .regular))
-                    .foregroundStyle(WordPackPalette.placeholder)
-
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 14)
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
-            .contentShape(RoundedRectangle(cornerRadius: 6))
+            TextField(
+                "",
+                text: $searchText,
+                prompt: Text("단어팩 이름으로 검색").foregroundStyle(WordPackPalette.placeholder)
+            )
+            .font(.system(size: 15, weight: .regular))
+            .foregroundStyle(WordPackPalette.selectedFilter)
+            .submitLabel(.search)
+            .autocorrectionDisabled()
+            .accessibilityLabel("단어팩 이름으로 검색")
+            .accessibilityIdentifier("wordpack-search-field")
         }
-        .accessibilityHint("검색 기능 안내를 표시합니다.")
+        .padding(.horizontal, 15)
+        .frame(height: 50)
+        .background(WordPackPalette.controlBackground, in: RoundedRectangle(cornerRadius: 6))
     }
 
     private var filterOptions: some View {
