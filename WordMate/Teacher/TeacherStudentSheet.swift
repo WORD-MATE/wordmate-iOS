@@ -23,6 +23,9 @@ struct TeacherStudentSheet: View {
 
                 TeacherStudentMissedWords(words: record.missedWords)
                     .padding(.top, 20)
+            } else {
+                TeacherEmptyRecord()
+                    .padding(.top, 20)
             }
 
             Button(action: onClose) {
