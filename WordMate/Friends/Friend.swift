@@ -15,4 +15,8 @@ struct Friend: Identifiable {
         Friend(id: 0, name: "한국", detail: "2학년 2반 · 2시간 전 요청"),
         Friend(id: 1, name: "한국", detail: "2학년 2반 · 2일 전 요청")
     ]
+
+    static let sent = [
+        Friend(id: 0, name: "한국", detail: "2학년 2반 · 수락 기다리는 중")
+    ]
 }
