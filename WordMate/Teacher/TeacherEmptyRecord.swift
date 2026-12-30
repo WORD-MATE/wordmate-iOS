@@ -12,3 +12,8 @@ struct TeacherEmptyRecord: View {
             .background(StudentPalette.control, in: RoundedRectangle(cornerRadius: 6))
     }
 }
+
+#Preview("학습 기록 없음") {
+    TeacherEmptyRecord()
+        .padding(20)
+}
