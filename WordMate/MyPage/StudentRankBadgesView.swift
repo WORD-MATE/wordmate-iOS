@@ -37,7 +37,7 @@ struct StudentRankBadgesView: View {
             }
             .scrollIndicators(.hidden)
 
-            StudentMainBottomBar(onAction: { notice = $0 }, selectedTab: "")
+            StudentMainBottomBar(onAction: { notice = $0 }, selectedTab: "마이")
         }
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
