@@ -2,11 +2,12 @@ import SwiftUI
 
 struct StudentMyActivityView: View {
     @State private var notice: String?
+    @State private var showsFriends = false
 
     var body: some View {
         StudentMySubpage(title: "활동", notice: $notice) {
             StudentMenuLink(title: "친구", icon: .init(name: "MenuFriendsIcon", x: 0.458, y: 3.802), value: "받은 요청 2") {
-                notice = "친구"
+                showsFriends = true
             }
             StudentMenuLink(title: "업적", icon: .init(name: "MenuStarIcon"), value: "6/11") {
                 notice = "업적"
@@ -14,6 +15,9 @@ struct StudentMyActivityView: View {
             StudentMenuLink(title: "XP 적립 내역", icon: .init(name: "MenuBoltIcon"), showsDivider: false) {
                 notice = "XP 적립 내역"
             }
+        }
+        .fullScreenCover(isPresented: $showsFriends) {
+            StudentFriendsView()
         }
     }
 }
