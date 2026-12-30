@@ -15,11 +15,16 @@ struct StudentBattleQuestionView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            BattleProgressHeader(question: 2, totalQuestions: 10, secondsLeft: 8, remainingFraction: 0.755)
+            BattleProgressHeader(
+                question: 2,
+                totalQuestions: 10,
+                secondsLeft: isAnswered ? 0 : 8,
+                remainingFraction: isAnswered ? 0 : 0.755
+            )
 
             ScrollView {
                 VStack(spacing: 0) {
-                    BattleStandingBar(rank: 1, score: 0)
+                    BattleStandingBar(rank: isAnswered ? 5 : 1, score: 0, emphasizesRank: isAnswered)
 
                     BattlePromptCard(instruction: "알맞은 영어를 고르세요", prompt: "구별하다")
                         .padding(.top, 28)
@@ -33,7 +38,7 @@ struct StudentBattleQuestionView: View {
                     }
                     .padding(.top, 16)
 
-                    Text("정답을 고르세요. 고른 뒤에는 바꿀 수 없어요.")
+                    Text(isAnswered ? "아쉬워요, 오답이에요" : "정답을 고르세요. 고른 뒤에는 바꿀 수 없어요.")
                         .font(.system(size: 15, weight: .bold))
                         .tracking(-0.15)
                         .foregroundStyle(StudentPalette.description)
