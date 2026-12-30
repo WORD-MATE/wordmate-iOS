@@ -35,7 +35,11 @@ struct StudentRankingView: View {
                 .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
+
+            RankingMyBar()
+            StudentMainBottomBar(onAction: { notice = $0 }, selectedTab: "랭킹")
         }
+        .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
