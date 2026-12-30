@@ -34,11 +34,9 @@ struct DailyWordSection: View {
 
     private var controls: some View {
         HStack {
-            Button { index -= 1 } label: {
-                label("이전", leadingIcon: "DailyPreviousIcon")
-            }
-            .disabled(index == 0)
-            .opacity(index == 0 ? 0.35 : 1)
+            DailyWordPageButton(title: "이전", leadingIcon: "DailyPreviousIcon") { index -= 1 }
+                .disabled(index == 0)
+                .opacity(index == 0 ? 0.35 : 1)
 
             Spacer(minLength: 8)
 
@@ -53,26 +51,9 @@ struct DailyWordSection: View {
 
             Spacer(minLength: 8)
 
-            Button { index += 1 } label: {
-                label("다음", trailingIcon: "DailyNextIcon")
-            }
-            .disabled(index == words.count - 1)
+            DailyWordPageButton(title: "다음", trailingIcon: "DailyNextIcon") { index += 1 }
+                .disabled(index == words.count - 1)
         }
-        .buttonStyle(.plain)
         .animation(.easeInOut(duration: 0.18), value: index)
-    }
-
-    private func label(_ title: String, leadingIcon: String? = nil, trailingIcon: String? = nil) -> some View {
-        HStack(spacing: 8) {
-            if let leadingIcon { Image(leadingIcon).accessibilityHidden(true) }
-            Text(title)
-                .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(StudentPalette.ink)
-            if let trailingIcon { Image(trailingIcon).accessibilityHidden(true) }
-        }
-        .padding(.horizontal, 14)
-        .frame(height: 36)
-        .background(StudentPalette.control, in: RoundedRectangle(cornerRadius: 4))
-        .contentShape(RoundedRectangle(cornerRadius: 4))
     }
 }
