@@ -1,13 +1,14 @@
 import SwiftUI
 
 struct StudentMyStudyView: View {
+    @State private var showsRecord = false
     @State private var showsWrongNote = false
     @State private var notice: String?
 
     var body: some View {
         StudentMySubpage(title: "학습", notice: $notice) {
             StudentMenuLink(title: "학습 기록·통계", icon: .init(name: "MenuStudyIcon")) {
-                notice = "학습 기록·통계"
+                showsRecord = true
             }
             StudentMenuLink(title: "오답노트", icon: .init(name: "MenuNoteIcon", x: 1.833, y: 1.833), value: "7개") {
                 showsWrongNote = true
@@ -17,6 +18,9 @@ struct StudentMyStudyView: View {
             ) {
                 notice = "오늘의 문장"
             }
+        }
+        .fullScreenCover(isPresented: $showsRecord) {
+            StudentStudyRecordView()
         }
         .fullScreenCover(isPresented: $showsWrongNote) {
             StudentWrongNoteView()
