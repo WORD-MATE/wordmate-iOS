@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-my-activity-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-my-settings-preview") {
+            StudentMySettingsView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-my-activity-preview") {
             StudentMyActivityView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-my-study-preview") {
             StudentMyStudyView()
