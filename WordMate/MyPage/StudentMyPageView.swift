@@ -1,7 +1,14 @@
 import SwiftUI
 
 struct StudentMyPageView: View {
+    @State private var page: MyPage?
     @State private var notice: String?
+
+    private enum MyPage: String, Identifiable {
+        case study
+
+        var id: String { rawValue }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -23,6 +30,11 @@ struct StudentMyPageView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(item: $page) { page in
+            switch page {
+            case .study: StudentMyStudyView()
+            }
+        }
         .studentNotice($notice)
     }
 
@@ -60,7 +72,7 @@ struct StudentMyPageView: View {
     private var menu: some View {
         StudentMenuCard {
             StudentMenuLink(title: "학습", icon: .init(name: "MenuStudyIcon"), value: "학습 기록 · 오답노트 · 오늘의 문장") {
-                notice = "학습"
+                page = .study
             }
             StudentMenuLink(title: "활동", icon: .init(name: "MenuStarIcon"), value: "친구 · 업적 · XP 내역") {
                 notice = "활동"
