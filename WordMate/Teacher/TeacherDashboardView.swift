@@ -7,9 +7,11 @@ struct TeacherDashboardView: View {
     @State private var filter = TeacherStudent.Filter.all
     @State private var query = ""
     @State private var showsClassSelect = false
+    @State private var openedStudent: TeacherStudent?
     @State private var notice: String?
 
-    init(teacherClass: TeacherClass = TeacherClass.assigned[0]) {
+    init(teacherClass: TeacherClass = TeacherClass.assigned[0], openedStudent: TeacherStudent? = nil) {
+        _openedStudent = State(initialValue: openedStudent)
         _className = State(initialValue: teacherClass.name)
     }
 
@@ -47,6 +49,11 @@ struct TeacherDashboardView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: openedStudent != nil) {
+            if let student = openedStudent {
+                TeacherStudentSheet(student: student, className: className) { openedStudent = nil }
+            }
+        }
         .studentNotice($notice)
         .fullScreenCover(isPresented: $showsClassSelect) {
             TeacherClassSelectView(selection: Set(TeacherClass.assigned)) { showsClassSelect = false }
@@ -83,7 +90,7 @@ struct TeacherDashboardView: View {
         VStack(alignment: .trailing, spacing: 0) {
             TeacherStudentFilters(filter: $filter, query: $query)
 
-            TeacherStudentTable(students: students) { _ in notice = "학생 학습 현황" }
+            TeacherStudentTable(students: students, onSelect: open)
                 .padding(.top, 12)
 
             Text("학생을 누르면 자세히 볼 수 있어요")
@@ -102,6 +109,14 @@ struct TeacherDashboardView: View {
         }
         .padding(21)
         .background(StudentPalette.card, in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    private func open(_ student: TeacherStudent) {
+        if student.record == nil {
+            notice = "학생 학습 현황"
+        } else {
+            openedStudent = student
+        }
     }
 
     private func selectTab(_ tab: String) {
