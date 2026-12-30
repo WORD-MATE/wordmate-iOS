@@ -16,6 +16,14 @@ struct InquiryDraft {
         }
     }
 
+    static let sample: InquiryDraft = {
+        var draft = InquiryDraft()
+        draft.category = "계정"
+        draft.title = "123"
+        draft.body = "1231231231"
+        return draft
+    }()
+
     var canSend: Bool {
         category != nil
             && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
