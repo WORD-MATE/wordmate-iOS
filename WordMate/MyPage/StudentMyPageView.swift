@@ -5,7 +5,7 @@ struct StudentMyPageView: View {
     @State private var notice: String?
 
     private enum MyPage: String, Identifiable {
-        case study, activity, settings, account
+        case study, activity, settings, account, support
 
         var id: String { rawValue }
     }
@@ -36,6 +36,7 @@ struct StudentMyPageView: View {
             case .activity: StudentMyActivityView()
             case .settings: StudentMySettingsView()
             case .account: StudentMyAccountView()
+            case .support: StudentMySupportView()
             }
         }
         .studentNotice($notice)
@@ -89,7 +90,7 @@ struct StudentMyPageView: View {
             StudentMenuLink(
                 title: "고객센터", icon: .init(name: "MenuInfoIcon"), value: "공지 · FAQ · 약관", showsDivider: false
             ) {
-                notice = "고객센터"
+                page = .support
             }
         }
     }
