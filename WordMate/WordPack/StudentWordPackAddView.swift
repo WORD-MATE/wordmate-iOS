@@ -95,19 +95,7 @@ struct StudentWordPackAddView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image("WordPackDetailBellIcon")
-                    .resizable()
-                    .frame(width: 22, height: 22)
-                    .frame(width: 40, height: 40)
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .topTrailing) {
-                        Circle()
-                            .fill(WordPackAddPalette.unread)
-                            .frame(width: 8, height: 8)
-                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .padding(.top, 8)
-                            .padding(.trailing, 9)
-                    }
+                StudentNotificationBell()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("알림")
