@@ -6,6 +6,7 @@ struct StudentFriendsView: View {
     @State private var tab: String
     @State private var notice: String?
     @State private var showsProfile = false
+    @State private var showsBlockedProfile = false
 
     static let tabs = ["친구 5", "받은 요청 2", "보낸 요청 1", "차단 1"]
 
@@ -45,6 +46,9 @@ struct StudentFriendsView: View {
         .fullScreenCover(isPresented: $showsProfile) {
             StudentFriendProfileView()
         }
+        .fullScreenCover(isPresented: $showsBlockedProfile) {
+            StudentFriendProfileView(isBlocked: true)
+        }
     }
 
     @ViewBuilder
@@ -55,7 +59,7 @@ struct StudentFriendsView: View {
         case Self.tabs[2]:
             SentRequestList(onSelect: { showsProfile = true }, onCancel: { notice = "요청 취소" })
         case Self.tabs[3]:
-            BlockedFriendList(onSelect: { showsProfile = true }, onUnblock: { notice = "차단 해제" })
+            BlockedFriendList(onSelect: { showsBlockedProfile = true }, onUnblock: { notice = "차단 해제" })
         default:
             FriendList(friends: Friend.friends, onSelect: { _ in showsProfile = true }) { _ in
                 FriendActionButton(title: "친구", icon: "FriendCheckIcon") { notice = "친구 끊기" }
