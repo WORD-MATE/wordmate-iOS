@@ -72,3 +72,7 @@ struct StudentHelpView: View {
 #Preview("문의 유형 · 635:14866") {
     StudentHelpView(startsInquiry: true, showsCategories: true)
 }
+
+#Preview("보내기 활성 · 635:15051") {
+    StudentHelpView(startsInquiry: true, draft: .sample)
+}

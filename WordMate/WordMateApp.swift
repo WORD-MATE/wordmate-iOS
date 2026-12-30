@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-inquiry-category-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-inquiry-send-preview") {
+            StudentHelpView(startsInquiry: true, draft: .sample)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-category-preview") {
             StudentHelpView(startsInquiry: true, showsCategories: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-preview") {
             StudentHelpView(startsInquiry: true)
