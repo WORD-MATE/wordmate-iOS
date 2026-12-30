@@ -3,6 +3,7 @@ import SwiftUI
 struct StudentBattleView: View {
     @State private var notice: String?
     @State private var showsRecord = false
+    @State private var showsCreate = false
     @State private var showsMatching: Bool
 
     init(initiallyShowsMatching: Bool = false) {
@@ -40,13 +41,17 @@ struct StudentBattleView: View {
         .fullScreenCover(isPresented: $showsRecord) {
             StudentBattleRecordView()
         }
+        .fullScreenCover(isPresented: $showsCreate) {
+            StudentBattleCreateView()
+        }
         .studentNotice($notice)
     }
 
     private func open(_ mode: BattleMode) {
         switch mode {
         case .quick: showsMatching = true
-        case .create, .join: notice = mode.title
+        case .create: showsCreate = true
+        case .join: notice = mode.title
         }
     }
 
