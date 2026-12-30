@@ -19,4 +19,8 @@ struct Friend: Identifiable {
     static let sent = [
         Friend(id: 0, name: "한국", detail: "2학년 2반 · 수락 기다리는 중")
     ]
+
+    static let blocked = [
+        Friend(id: 0, name: "한국", detail: "2학년 2반")
+    ]
 }
