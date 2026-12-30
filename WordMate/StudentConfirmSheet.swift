@@ -5,25 +5,25 @@ struct StudentConfirmSheet: View {
     let messages: [String]
     let confirmTitle: String
     var confirmStyle: StudentSheetActionLabel.Style = .destructive
+    var cancelStyle: StudentSheetActionLabel.Style = .secondary
+    var wrapsMessages = false
     let onConfirm: () -> Void
     let onCancel: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StudentSheetTitle(title)
-
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(messages, id: \.self) { message in
-                    Text(message)
-                        .frame(height: 22.5)
+                ForEach(title.components(separatedBy: "\n"), id: \.self) { line in
+                    StudentSheetTitle(line)
                 }
             }
-            .font(.system(size: 15, weight: .regular))
-            .tracking(-0.15)
-            .foregroundStyle(Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255))
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .padding(.top, 6)
+            .accessibilityElement(children: .combine)
+
+            messageContent
+                .font(.system(size: 15, weight: .regular))
+                .tracking(-0.15)
+                .foregroundStyle(Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255))
+                .padding(.top, 6)
 
             VStack(spacing: 8) {
                 Button(action: onConfirm) {
@@ -31,7 +31,7 @@ struct StudentConfirmSheet: View {
                 }
 
                 Button(action: onCancel) {
-                    StudentSheetActionLabel("취소", style: .secondary)
+                    StudentSheetActionLabel("취소", style: cancelStyle)
                 }
             }
             .buttonStyle(.plain)
@@ -39,6 +39,25 @@ struct StudentConfirmSheet: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .studentSheetSurface()
+    }
+
+    @ViewBuilder
+    private var messageContent: some View {
+        if wrapsMessages {
+            Text(messages.joined(separator: "\n"))
+                .lineSpacing(4.6)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 2.3)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(messages, id: \.self) { message in
+                    Text(message)
+                        .frame(height: 22.5)
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+        }
     }
 }
 

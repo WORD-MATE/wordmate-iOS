@@ -6,6 +6,7 @@ struct StudentMySettingsView: View {
     @State private var textSize = "보통"
     @State private var playsSound = true
     @State private var vibrates = true
+    @State private var showsNotificationSettings = false
     @State private var notice: String?
 
     var body: some View {
@@ -27,7 +28,7 @@ struct StudentMySettingsView: View {
             }
 
             StudentMenuLink(title: "알림 설정", icon: .init(name: "MenuBellIcon"), value: "리마인더 20:00") {
-                notice = "알림 설정"
+                showsNotificationSettings = true
             }
 
             StudentMenuToggle(title: "효과음", subtitle: "대결 중 정답·오답 소리", isOn: $playsSound) {
@@ -46,6 +47,9 @@ struct StudentMySettingsView: View {
             } trailing: {
                 EmptyView()
             }
+        }
+        .fullScreenCover(isPresented: $showsNotificationSettings) {
+            StudentNotificationSettingsView()
         }
     }
 }

@@ -14,7 +14,47 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-achievements-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-teacher-main-preview") {
+            TeacherMainView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-class-selected-preview") {
+            TeacherClassSelectView(selection: Set(TeacherClass.assigned)) { }
+        } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-class-preview") {
+            TeacherClassSelectView { }
+        } else if ProcessInfo.processInfo.arguments.contains("-show-marketing-consent-preview") {
+            MarketingConsentView { }
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-all-preview") {
+            SignupConsentView(selectsAll: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
+            SignupConsentView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-terms-preview") {
+            StudentTermsView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-history-preview") {
+            StudentHelpView(startsInquiry: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-send-preview") {
+            StudentHelpView(startsInquiry: true, startsWriting: true, draft: .sample)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-category-preview") {
+            StudentHelpView(startsInquiry: true, startsWriting: true, showsCategories: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-preview") {
+            StudentHelpView(startsInquiry: true, startsWriting: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-faq-preview") {
+            StudentHelpView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-announcement-detail-preview") {
+            StudentAnnouncementDetailView(announcement: Announcement.samples[0])
+        } else if ProcessInfo.processInfo.arguments.contains("-show-announcements-preview") {
+            StudentAnnouncementsView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-logout-preview") {
+            StudentMyAccountView(showsLogout: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-withdraw-preview") {
+            StudentMyAccountView(showsWithdraw: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-other-devices-logout-preview") {
+            StudentLoginDevicesView(showsLogoutOthers: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-device-logout-preview") {
+            StudentLoginDevicesView(deviceToLogOut: LoginDevice.samples[1])
+        } else if ProcessInfo.processInfo.arguments.contains("-show-login-devices-preview") {
+            StudentLoginDevicesView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-notification-settings-preview") {
+            StudentNotificationSettingsView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-achievements-preview") {
             StudentAchievementsView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-xp-history-preview") {
             StudentXPHistoryView()
