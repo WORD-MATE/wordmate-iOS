@@ -4,6 +4,9 @@ struct StudentMainBottomBar: View {
     let onAction: (String) -> Void
     var selectedTab = "홈"
 
+    private static let activeColor = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
+    private static let inactiveColor = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
+
     var body: some View {
         HStack(spacing: 0) {
             tabItem("홈", asset: "HomeTabIcon")
@@ -41,14 +44,14 @@ struct StudentMainBottomBar: View {
         return StudentMainNoticeButton(title: title, onAction: onAction) {
             VStack(spacing: 3) {
                 icon()
-                    .foregroundStyle(selected ? StudentMainPalette.ink : StudentMainPalette.muted)
+                    .foregroundStyle(selected ? Self.activeColor : Self.inactiveColor)
                     .frame(width: 23, height: 23)
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(-0.15)
                     .frame(height: 16.5)
-                    .foregroundStyle(selected ? Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255) : StudentMainPalette.muted)
+                    .foregroundStyle(selected ? Self.activeColor : Self.inactiveColor)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
