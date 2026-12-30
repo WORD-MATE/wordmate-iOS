@@ -13,20 +13,12 @@ struct InquiryForm: View {
 
             HStack(spacing: 8) {
                 Button("취소", action: onCancel)
-                    .foregroundStyle(StudentPalette.description)
-                    .padding(.horizontal, 20)
-                    .frame(height: 48)
-                    .contentShape(Rectangle())
+                    .buttonStyle(InquiryButtonStyle(textColor: StudentPalette.description))
 
                 Button("보내기") { }
-                    .foregroundStyle(StudentPalette.muted)
-                    .padding(.horizontal, 20)
-                    .frame(height: 48)
-                    .background(StudentPalette.selected, in: RoundedRectangle(cornerRadius: 6))
+                    .buttonStyle(InquiryButtonStyle(textColor: StudentPalette.muted, fillColor: StudentPalette.selected))
                     .disabled(true)
             }
-            .buttonStyle(.plain)
-            .font(.system(size: 15, weight: .bold))
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(21)
