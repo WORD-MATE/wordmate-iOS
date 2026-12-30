@@ -52,7 +52,7 @@ struct StudentWordPackReportSheet: View {
                 Button(action: onSubmit) {
                     actionLabel("신고하기", color: .white, fill: Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255))
                         .compositingGroup()
-                        .opacity(0.35)
+                        .opacity(selectedReason == nil ? 0.35 : 1)
                 }
                 .allowsHitTesting(false)
                 .accessibilityHint("신고 사유를 고르면 사용할 수 있습니다.")
