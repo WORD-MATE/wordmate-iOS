@@ -11,7 +11,12 @@ struct StudentConfirmSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StudentSheetTitle(title)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(title.components(separatedBy: "\n"), id: \.self) { line in
+                    StudentSheetTitle(line)
+                }
+            }
+            .accessibilityElement(children: .combine)
 
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(messages, id: \.self) { message in
