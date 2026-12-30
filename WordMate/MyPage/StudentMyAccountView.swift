@@ -10,8 +10,8 @@ struct StudentMyAccountView: View {
     @State private var sheet: Sheet?
     @State private var notice: String?
 
-    init(showsWithdraw: Bool = false) {
-        _sheet = State(initialValue: showsWithdraw ? .withdraw : nil)
+    init(showsLogout: Bool = false, showsWithdraw: Bool = false) {
+        _sheet = State(initialValue: showsLogout ? .logout : showsWithdraw ? .withdraw : nil)
     }
 
     var body: some View {
