@@ -54,8 +54,8 @@ struct StudentWordPackReportSheet: View {
                         .compositingGroup()
                         .opacity(selectedReason == nil ? 0.35 : 1)
                 }
-                .allowsHitTesting(false)
-                .accessibilityHint("신고 사유를 고르면 사용할 수 있습니다.")
+                .allowsHitTesting(selectedReason != nil)
+                .accessibilityHint(selectedReason == nil ? "신고 사유를 고르면 사용할 수 있습니다." : "선택한 사유로 신고합니다.")
 
                 Button(action: onCancel) {
                     actionLabel("취소", color: Self.ink, fill: Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255))
