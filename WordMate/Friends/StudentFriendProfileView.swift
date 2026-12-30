@@ -58,3 +58,7 @@ struct StudentFriendProfileView: View {
 #Preview("프로필 조회 · 634:8977") {
     StudentFriendProfileView()
 }
+
+#Preview("차단 시트 · 634:9159") {
+    StudentFriendProfileView(showsBlockSheet: true)
+}
