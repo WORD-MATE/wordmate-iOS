@@ -57,7 +57,7 @@ struct DailyWordCard: View {
                 .foregroundStyle(StudentPalette.description)
                 .frame(height: 27)
 
-            Text(word.example)
+            Text(word.example ?? " ")
                 .font(.system(size: 15, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(StudentPalette.muted)
