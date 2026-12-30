@@ -11,7 +11,7 @@ private enum ConsentKind: String, CaseIterable, Identifiable {
 
 struct SignupConsentView: View {
     @Environment(\.dismiss) private var dismiss
-    @ScaledMetric(relativeTo: .title2) private var headingSize = 24.0
+    @ScaledMetric(relativeTo: .title2) private var headingSize = 26.0
     @ScaledMetric(relativeTo: .body) private var rowTextSize = 16.0
     @State private var selectedConsents: Set<ConsentKind> = [.service, .privacy]
     @State private var showsNextStepNotice = false
@@ -29,21 +29,24 @@ struct SignupConsentView: View {
         GeometryReader { geometry in
             VStack(alignment: .leading, spacing: 0) {
                 Button(action: { dismiss() }) {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 18, weight: .medium))
-                        .frame(width: 44, height: 44, alignment: .leading)
+                    Image("WordPackDetailBackIcon")
+                        .resizable()
+                        .frame(width: 22, height: 22)
+                        .frame(width: 40, height: 40)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .padding(.leading, -8)
+                .padding(.top, 12)
                 .accessibilityLabel("뒤로")
 
                 Text("한국님, 환영해요!\n약관에 동의해 주세요")
                     .font(.system(size: headingSize, weight: .heavy))
-                    .tracking(-0.5)
-                    .lineSpacing(3)
+                    .tracking(-0.78)
+                    .lineSpacing(2.8)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 14)
-                    .padding(.bottom, 30)
+                    .padding(.top, 9.4)
+                    .padding(.bottom, 29.4)
                     .accessibilityAddTraits(.isHeader)
 
                 VStack(spacing: 8) {
@@ -95,7 +98,7 @@ struct SignupConsentView: View {
                 .accessibilityHint("다음 회원가입 단계는 아직 연결되지 않았습니다.")
                 .padding(.bottom, 8)
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .frame(minHeight: geometry.size.height)
         }
