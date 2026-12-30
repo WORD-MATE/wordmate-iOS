@@ -7,6 +7,7 @@ struct StudentLearningSetupFlowView: View {
     @State private var selectedDirection: LearningDirection = .englishToMeaning
     @State private var selectedQuestionCount: LearningQuestionCount = .ten
     @State private var shufflesQuestions = true
+    @State private var activeMode: LearningMode?
     @State private var noticeTitle = ""
     @State private var showsNotice = false
 
@@ -15,6 +16,15 @@ struct StudentLearningSetupFlowView: View {
     }
 
     var body: some View {
+        switch activeMode {
+        case .flashcards:
+            StudentFlashcardView(onQuit: { activeMode = nil })
+        default:
+            setupContent
+        }
+    }
+
+    private var setupContent: some View {
         VStack(spacing: 0) {
             header
 
@@ -321,7 +331,7 @@ struct StudentLearningSetupFlowView: View {
                     page = .options
                 }
             } else {
-                showNotice("학습 시작")
+                startLearning()
             }
         } label: {
             Text(page == .mode ? "다음" : "\(selectedQuestionCount.startLabel) 시작하기")
@@ -360,6 +370,15 @@ struct StudentLearningSetupFlowView: View {
             }
         } else {
             dismiss()
+        }
+    }
+
+    private func startLearning() {
+        switch selectedMode {
+        case .flashcards:
+            activeMode = selectedMode
+        case .multipleChoice, .typedAnswer:
+            showNotice("학습 시작")
         }
     }
 
