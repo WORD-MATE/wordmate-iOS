@@ -2,8 +2,16 @@ import SwiftUI
 
 struct StudentBattleQuestionView: View {
     @State private var notice: String?
+    @State private var wrongIndex: Int?
 
     private let choices = ["consequence", "distinguish", "flexible", "benefit"]
+    private let correctIndex = 1
+
+    init(initialWrongIndex: Int? = nil) {
+        _wrongIndex = State(initialValue: initialWrongIndex)
+    }
+
+    private var isAnswered: Bool { wrongIndex != nil }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,7 +26,9 @@ struct StudentBattleQuestionView: View {
 
                     VStack(spacing: 8) {
                         ForEach(Array(choices.enumerated()), id: \.offset) { index, choice in
-                            BattleAnswerChoice(number: index + 1, text: choice) { notice = choice }
+                            BattleAnswerChoice(number: index + 1, text: choice, status: status(of: index)) {
+                                select(index)
+                            }
                         }
                     }
                     .padding(.top, 16)
@@ -45,6 +55,20 @@ struct StudentBattleQuestionView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+    }
+
+    private func status(of index: Int) -> BattleAnswerChoice.Status {
+        guard let wrongIndex else { return .idle }
+        if index == wrongIndex { return .wrong }
+        return index == correctIndex ? .correct : .dimmed
+    }
+
+    private func select(_ index: Int) {
+        if index == correctIndex {
+            notice = "정답 표시"
+        } else {
+            wrongIndex = index
+        }
     }
 }
 
