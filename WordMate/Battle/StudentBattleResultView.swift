@@ -3,6 +3,7 @@ import SwiftUI
 struct StudentBattleResultView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
+    @State private var showsWrongWords = false
 
     private let players = BattleResultPlayer.samples
 
@@ -26,10 +27,13 @@ struct StudentBattleResultView: View {
             }
             .scrollIndicators(.hidden)
 
-            BattleWrongWordsLink(count: 1) { notice = "틀린 단어" }
+            BattleWrongWordsLink(count: 1) { showsWrongWords = true }
         }
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(isPresented: $showsWrongWords) {
+            StudentBattleWrongWordsView()
+        }
         .studentNotice($notice)
     }
 
