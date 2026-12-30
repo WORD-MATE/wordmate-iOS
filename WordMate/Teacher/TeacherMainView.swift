@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TeacherMainView: View {
     @State private var showsClassSelect = false
+    @State private var openedClass: TeacherClass?
     @State private var notice: String?
 
     var body: some View {
@@ -41,6 +42,9 @@ struct TeacherMainView: View {
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .studentNotice($notice)
+        .fullScreenCover(item: $openedClass) { teacherClass in
+            TeacherDashboardView(teacherClass: teacherClass)
+        }
         .fullScreenCover(isPresented: $showsClassSelect) {
             TeacherClassSelectView(selection: Set(TeacherClass.assigned)) { showsClassSelect = false }
         }
@@ -56,7 +60,7 @@ struct TeacherMainView: View {
 
             VStack(spacing: 12) {
                 ForEach(TeacherClassSummary.samples) { summary in
-                    TeacherClassCard(summary: summary) { notice = "학급" }
+                    TeacherClassCard(summary: summary) { openedClass = summary.teacherClass }
                 }
             }
         }
@@ -74,8 +78,11 @@ struct TeacherMainView: View {
     }
 
     private func selectTab(_ tab: String) {
-        guard tab != "홈" else { return }
-        notice = tab
+        switch tab {
+        case "홈": break
+        case "학급": openedClass = TeacherClass.assigned.first
+        default: notice = tab
+        }
     }
 }
 

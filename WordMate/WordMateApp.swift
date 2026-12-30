@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-teacher-main-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-teacher-dashboard-preview") {
+            TeacherDashboardView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-main-preview") {
             TeacherMainView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-class-selected-preview") {
             TeacherClassSelectView(selection: Set(TeacherClass.assigned)) { }
