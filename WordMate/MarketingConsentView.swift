@@ -55,3 +55,7 @@ struct MarketingConsentView: View {
         .preferredColorScheme(.light)
     }
 }
+
+#Preview("자세히 보기 · 456:5791") {
+    MarketingConsentView { }
+}
