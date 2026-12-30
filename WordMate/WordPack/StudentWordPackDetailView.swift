@@ -9,14 +9,20 @@ struct StudentWordPackDetailView: View {
     @State private var revealedWordIDs = Set<String>()
 
     private let kind: WordPackDetailKind
+    private let initialReportReason: WordPackReportReason?
+    private let initialReportDetail: String
     private let words = WordPackDetailWord.samples
 
     init(
         kind: WordPackDetailKind = .mine,
         initiallyHidesMeanings: Bool = false,
-        initiallyShowsReport: Bool = false
+        initiallyShowsReport: Bool = false,
+        initialReportReason: WordPackReportReason? = nil,
+        initialReportDetail: String = ""
     ) {
         self.kind = kind
+        self.initialReportReason = initialReportReason
+        self.initialReportDetail = initialReportDetail
         _hidesMeanings = State(initialValue: initiallyHidesMeanings)
         _showsReport = State(initialValue: initiallyShowsReport)
     }
@@ -56,6 +62,8 @@ struct StudentWordPackDetailView: View {
         .studentBottomSheetOverlay(isPresented: showsReport) {
             StudentWordPackReportSheet(
                 title: kind.title,
+                initialReason: initialReportReason,
+                initialDetail: initialReportDetail,
                 onSubmit: {
                     showsReport = false
                     showGuide("신고하기")
