@@ -137,9 +137,10 @@ struct StudentWordPackAddView: View {
                         Text("예시 보기")
                             .font(.system(size: 13, weight: .bold))
                             .tracking(-0.15)
-                        Image(systemName: "chevron.down")
-                            .font(.system(size: 10, weight: .semibold))
-                            .rotationEffect(.degrees(showsExamples ? 180 : 0))
+                        Image("WordPackAddExampleChevronIcon")
+                            .resizable()
+                            .frame(width: 16, height: 16)
+                            .scaleEffect(y: showsExamples ? -1 : 1)
                     }
                     .foregroundStyle(WordPackAddPalette.description)
                     .frame(width: 100, height: 36)
