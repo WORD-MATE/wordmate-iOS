@@ -23,4 +23,14 @@ struct BattleRoom {
             .init(id: 1, name: "양지우", info: "1학년 3반 · 골드")
         ]
     )
+
+    static let joined = BattleRoom(
+        code: "090328",
+        participants: [
+            .init(id: 0, name: "한국", info: "1학년 1반 · 골드", isHost: true),
+            .init(id: 1, name: "한국", info: "2학년 2반 · 실버", isMe: true),
+            .init(id: 2, name: "한국", info: "2학년 2반 · 골드"),
+            .init(id: 3, name: "한국", info: "3학년 3반 · 골드")
+        ]
+    )
 }
