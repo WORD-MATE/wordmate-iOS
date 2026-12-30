@@ -1,12 +1,13 @@
 import SwiftUI
 
 struct StudentMySupportView: View {
+    @State private var showsAnnouncements = false
     @State private var notice: String?
 
     var body: some View {
         StudentMySubpage(title: "고객센터", notice: $notice) {
             StudentMenuLink(title: "공지사항", icon: .init(name: "MenuBellIcon"), value: "새 공지") {
-                notice = "공지사항"
+                showsAnnouncements = true
             }
             StudentMenuLink(title: "FAQ · 1:1 문의", icon: .init(name: "MenuInfoIcon")) {
                 notice = "FAQ · 1:1 문의"
@@ -16,6 +17,9 @@ struct StudentMySupportView: View {
             ) {
                 notice = "약관 · 개인정보처리방침"
             }
+        }
+        .fullScreenCover(isPresented: $showsAnnouncements) {
+            StudentAnnouncementsView()
         }
     }
 }
