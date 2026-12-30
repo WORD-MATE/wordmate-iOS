@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BattlePackSearchField: View {
     @Binding var text: String
+    var placeholder = "단어팩 이름으로 검색"
 
     var body: some View {
         HStack(spacing: 11) {
@@ -12,9 +13,9 @@ struct BattlePackSearchField: View {
                 .accessibilityHidden(true)
 
             TextField(
-                "단어팩 이름으로 검색",
+                placeholder,
                 text: $text,
-                prompt: Text("단어팩 이름으로 검색").foregroundStyle(StudentPalette.muted)
+                prompt: Text(placeholder).foregroundStyle(StudentPalette.muted)
             )
             .font(.system(size: 15, weight: .regular))
             .foregroundStyle(StudentPalette.ink)
