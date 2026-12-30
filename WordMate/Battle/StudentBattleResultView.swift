@@ -4,8 +4,15 @@ struct StudentBattleResultView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
     @State private var showsWrongWords = false
+    @State private var reportedPlayer: BattleResultPlayer?
+    private let initialReportReason: BattleReportReason?
 
     private let players = BattleResultPlayer.samples
+
+    init(initiallyReportedRank: Int? = nil, initialReportReason: BattleReportReason? = nil) {
+        self.initialReportReason = initialReportReason
+        _reportedPlayer = State(initialValue: BattleResultPlayer.samples.first { $0.rank == initiallyReportedRank })
+    }
 
     var body: some View {
         VStack(spacing: 0) {
