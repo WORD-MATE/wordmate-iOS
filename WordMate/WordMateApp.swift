@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-battle-wrong-words-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-battle-report-preview") {
+            StudentBattleResultView(initiallyReportedRank: 2, initialReportReason: .cheating)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-battle-wrong-words-preview") {
             StudentBattleWrongWordsView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-battle-result-preview") {
             StudentBattleResultView()
