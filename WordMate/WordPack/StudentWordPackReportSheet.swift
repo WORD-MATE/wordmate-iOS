@@ -2,13 +2,21 @@ import SwiftUI
 
 struct StudentWordPackReportSheet: View {
     @State private var selectedReason: WordPackReportReason?
-    @State private var detail = ""
+    @State private var detail: String
 
     let title: String
     let onSubmit: () -> Void
     let onCancel: () -> Void
 
-    init(title: String, onSubmit: @escaping () -> Void, onCancel: @escaping () -> Void) {
+    init(
+        title: String,
+        initialReason: WordPackReportReason? = nil,
+        initialDetail: String = "",
+        onSubmit: @escaping () -> Void,
+        onCancel: @escaping () -> Void
+    ) {
+        _selectedReason = State(initialValue: initialReason)
+        _detail = State(initialValue: initialDetail)
         self.title = title
         self.onSubmit = onSubmit
         self.onCancel = onCancel
@@ -87,6 +95,16 @@ struct StudentWordPackReportSheet: View {
     }
 
     private static let ink = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
+}
+
+#Preview("신고하기 버튼 활성화") {
+    StudentWordPackReportSheet(
+        title: "수능 필수 영단어 Day 12",
+        initialReason: .other,
+        initialDetail: "이유",
+        onSubmit: { },
+        onCancel: { }
+    )
 }
 
 #Preview("단어팩 신고") {
