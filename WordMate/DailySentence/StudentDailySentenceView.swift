@@ -53,3 +53,7 @@ struct StudentDailySentenceView: View {
 #Preview("오늘의 문장 · 633:7367") {
     StudentDailySentenceView()
 }
+
+#Preview("마지막 어휘 · 633:7523") {
+    StudentDailySentenceView(initialWordIndex: 2)
+}
