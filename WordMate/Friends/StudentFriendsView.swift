@@ -50,6 +50,8 @@ struct StudentFriendsView: View {
             ReceivedRequestList(onSelect: { notice = "프로필" }, onAction: { notice = $0 })
         case Self.tabs[2]:
             SentRequestList(onSelect: { notice = "프로필" }, onCancel: { notice = "요청 취소" })
+        case Self.tabs[3]:
+            BlockedFriendList(onSelect: { notice = "프로필" }, onUnblock: { notice = "차단 해제" })
         default:
             FriendList(friends: Friend.friends, onSelect: { _ in notice = "프로필" }) { _ in
                 FriendActionButton(title: "친구", icon: "FriendCheckIcon") { notice = "친구 끊기" }
