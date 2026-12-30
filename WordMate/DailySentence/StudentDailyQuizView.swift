@@ -4,16 +4,32 @@ struct StudentDailyQuizView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
     @State private var wrongIndex: Int?
+    @State private var isComplete = false
 
     private let question = DailyQuizQuestion.sample
 
-    init(initialWrongIndex: Int? = nil) {
+    private let onHome: () -> Void
+
+    init(initialWrongIndex: Int? = nil, onHome: @escaping () -> Void = { }) {
+        self.onHome = onHome
         _wrongIndex = State(initialValue: initialWrongIndex)
     }
 
     private var isAnswered: Bool { wrongIndex != nil }
 
     var body: some View {
+        if isComplete {
+            StudentDailyCompleteView(
+                onClose: { dismiss() },
+                onHome: onHome,
+                onReview: { dismiss() }
+            )
+        } else {
+            quiz
+        }
+    }
+
+    private var quiz: some View {
         VStack(spacing: 0) {
             StudentQuizProgressHeader(
                 onClose: { dismiss() },
@@ -48,7 +64,7 @@ struct StudentDailyQuizView: View {
             .scrollBounceBehavior(.basedOnSize)
 
             if isAnswered {
-                DailyActionButton(title: "다음") { notice = "퀴즈 완료" }
+                DailyActionButton(title: "다음") { isComplete = true }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 32)
             }
