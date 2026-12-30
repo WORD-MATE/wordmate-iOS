@@ -194,6 +194,18 @@ struct StudentWordPackAddView: View {
                 .padding(.horizontal, 10)
                 .padding(.top, 10.5)
                 .padding(.bottom, 8)
+                .overlay(alignment: .topLeading) {
+                    if inputText.isEmpty {
+                        Text("영어 / 뜻")
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(WordPackAddPalette.muted)
+                            .frame(height: 25.5)
+                            .padding(.leading, 15)
+                            .padding(.top, 15)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .accessibilityLabel("영어 단어와 뜻 입력")
                 .accessibilityHint("한 줄에 한 단어씩 입력하고 영어와 뜻을 슬래시 또는 쉼표로 구분합니다.")
         }
