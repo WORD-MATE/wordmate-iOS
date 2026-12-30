@@ -14,7 +14,15 @@ struct StudentTypedAnswerConfirmButton: View {
                 .background(isEnabled ? QuizQuestionPalette.lime : QuizQuestionPalette.progressTrack, in: RoundedRectangle(cornerRadius: 6))
                 .contentShape(RoundedRectangle(cornerRadius: 6))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(UndimmedButtonStyle())
         .disabled(!isEnabled)
+    }
+}
+
+/// 비활성 상태에서 시스템이 색을 흐리게 바꾸지 않도록 라벨을 그대로 표시합니다.
+private struct UndimmedButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
