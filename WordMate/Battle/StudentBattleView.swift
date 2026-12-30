@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentBattleView: View {
     @State private var notice: String?
+    @State private var showsRecord = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -28,6 +29,9 @@ struct StudentBattleView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .fullScreenCover(isPresented: $showsRecord) {
+            StudentBattleRecordView()
+        }
         .studentNotice($notice)
     }
 
@@ -39,7 +43,7 @@ struct StudentBattleView: View {
                 Spacer()
 
                 Button {
-                    notice = "전체 기록"
+                    showsRecord = true
                 } label: {
                     HStack(spacing: 2) {
                         Text("전체 기록")
