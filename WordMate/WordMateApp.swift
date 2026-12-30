@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-battle-quick-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-battle-question-preview") {
+            StudentBattleQuestionView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-battle-quick-preview") {
             StudentBattleView(initiallyShowsMatching: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-battle-record-preview") {
             StudentBattleRecordView()
