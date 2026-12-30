@@ -32,8 +32,25 @@ struct MarketingConsentView: View {
                     .padding(.top, 24)
             }
             .scrollIndicators(.hidden)
+
+            Button {
+                onAgree()
+                dismiss()
+            } label: {
+                Text("동의하기")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(StudentPalette.accentInk)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 56)
+                    .background(StudentPalette.lime, in: RoundedRectangle(cornerRadius: 6))
+                    .contentShape(RoundedRectangle(cornerRadius: 6))
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 24)
+            .padding(.bottom, 32)
         }
         .padding(.horizontal, 20)
+        .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
     }
