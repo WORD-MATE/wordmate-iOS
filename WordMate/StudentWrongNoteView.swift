@@ -8,7 +8,9 @@ struct StudentWrongNoteView: View {
     @State private var selectedPeriod = "전체 기간"
     @State private var selectedSource = "모든 출처"
     @State private var sortOrder: WrongNoteSortOrder = .recent
-    @State private var selectedWordIDs = Set<String>()
+    @State private var selectedWordIDs: Set<String>
+    @State private var wrongWords = WrongNoteWord.samples
+    @State private var graduatedWords = WrongNoteWord.graduatedSamples
     @State private var showsNotifications = false
     @State private var showsRetryNotice = false
     @State private var retryNotice = ""
@@ -16,13 +18,18 @@ struct StudentWrongNoteView: View {
     let onBack: (() -> Void)?
     let onAction: (String) -> Void
 
-    init(onBack: (() -> Void)? = nil, onAction: @escaping (String) -> Void = { _ in }) {
+    init(
+        initiallySelectedWordIDs: Set<String> = [],
+        onBack: (() -> Void)? = nil,
+        onAction: @escaping (String) -> Void = { _ in }
+    ) {
+        _selectedWordIDs = State(initialValue: initiallySelectedWordIDs)
         self.onBack = onBack
         self.onAction = onAction
     }
 
     private var tabWords: [WrongNoteWord] {
-        selectedTab == .wrong ? WrongNoteWord.samples : WrongNoteWord.graduatedSamples
+        selectedTab == .wrong ? wrongWords : graduatedWords
     }
 
     private var visibleWords: [WrongNoteWord] {
@@ -74,6 +81,17 @@ struct StudentWrongNoteView: View {
                 .padding(.bottom, 20)
             }
             .scrollIndicators(.hidden)
+            .overlay(alignment: .bottom) {
+                if selectedTab == .wrong, selectedVisibleCount > 0 {
+                    StudentWrongNoteSelectionToolbar(
+                        selectedCount: selectedVisibleCount,
+                        onGraduate: graduateSelectedWords,
+                        onDelete: deleteSelectedWords
+                    )
+                    .padding(.bottom, 16)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                }
+            }
 
             StudentMainBottomBar(onAction: onAction, selectedTab: "")
         }
@@ -163,8 +181,8 @@ struct StudentWrongNoteView: View {
 
     private var tabs: some View {
         HStack(spacing: 2) {
-            tabButton(.wrong, title: "오답", count: WrongNoteWord.samples.count)
-            tabButton(.graduated, title: "졸업", count: WrongNoteWord.graduatedSamples.count)
+            tabButton(.wrong, title: "오답", count: wrongWords.count)
+            tabButton(.graduated, title: "졸업", count: graduatedWords.count)
         }
         .padding(3)
         .frame(height: 38)
@@ -493,6 +511,27 @@ struct StudentWrongNoteView: View {
         showsRetryNotice = true
     }
 
+    private func graduateSelectedWords() {
+        let words = visibleWords.filter { selectedWordIDs.contains($0.id) }
+        withAnimation(.easeInOut(duration: 0.18)) {
+            graduatedWords.insert(contentsOf: words, at: 0)
+            removeFromWrongWords(words)
+        }
+    }
+
+    private func deleteSelectedWords() {
+        let words = visibleWords.filter { selectedWordIDs.contains($0.id) }
+        withAnimation(.easeInOut(duration: 0.18)) {
+            removeFromWrongWords(words)
+        }
+    }
+
+    private func removeFromWrongWords(_ words: [WrongNoteWord]) {
+        let ids = Set(words.map(\.id))
+        wrongWords.removeAll { ids.contains($0.id) }
+        selectedWordIDs.subtract(ids)
+    }
+
     private func categoryCount(_ category: WrongNoteCategory) -> Int {
         tabWords.filter { $0.category == category }.count
     }
@@ -583,4 +622,8 @@ private enum WrongNotePalette {
 
 #Preview("오답노트") {
     StudentWrongNoteView()
+}
+
+#Preview("오답노트 선택") {
+    StudentWrongNoteView(initiallySelectedWordIDs: ["anticipate"])
 }
