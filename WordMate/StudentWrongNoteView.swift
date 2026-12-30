@@ -407,7 +407,7 @@ struct StudentWrongNoteView: View {
                         .foregroundStyle(WrongNotePalette.secondaryText)
                         .padding(.horizontal, 7)
                         .frame(height: 22)
-                        .background(WrongNotePalette.badge, in: RoundedRectangle(cornerRadius: 2))
+                        .background(isSelected ? WrongNotePalette.selectedBadge : WrongNotePalette.badge, in: RoundedRectangle(cornerRadius: 2))
 
                     Spacer(minLength: 0)
 
@@ -456,7 +456,7 @@ struct StudentWrongNoteView: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 169)
-            .background(WrongNotePalette.card, in: RoundedRectangle(cornerRadius: 8))
+            .background(isSelected ? WrongNotePalette.selectedCard : WrongNotePalette.card, in: RoundedRectangle(cornerRadius: 8))
             .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
@@ -473,9 +473,9 @@ struct StudentWrongNoteView: View {
             Circle()
                 .strokeBorder(isSelected ? WrongNotePalette.lime : WrongNotePalette.selectionBorder, lineWidth: 1.5)
             if isSelected {
-                Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(WrongNotePalette.ink)
+                Image("WrongNoteCheckIcon")
+                    .resizable()
+                    .frame(width: 14, height: 14)
             }
         }
         .frame(width: 22, height: 22)
@@ -573,6 +573,8 @@ private enum WrongNotePalette {
     static let controlFill = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     static let badge = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
+    static let selectedCard = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
+    static let selectedBadge = Color(red: 209 / 255, green: 211 / 255, blue: 214 / 255)
     static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
     static let selectionBorder = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let wrongRed = Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255)
