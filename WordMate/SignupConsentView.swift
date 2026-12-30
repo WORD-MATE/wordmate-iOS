@@ -22,7 +22,6 @@ struct SignupConsentView: View {
     private let ink = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
     private let mutedInk = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     private let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
-    private let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
 
     private var isAllSelected: Bool {
         selectedConsents.count == ConsentKind.allCases.count
@@ -53,22 +52,7 @@ struct SignupConsentView: View {
                     .accessibilityAddTraits(.isHeader)
 
                 VStack(spacing: 0) {
-                    Button(action: toggleAll) {
-                        HStack(spacing: 12) {
-                            ConsentMark(isSelected: isAllSelected, color: lime)
-                            Text("전체 동의하기")
-                                .font(.system(size: rowTextSize, weight: .heavy))
-                                .foregroundStyle(ink)
-                            Spacer(minLength: 0)
-                        }
-                        .padding(.horizontal, 16)
-                        .frame(maxWidth: .infinity, minHeight: 60)
-                        .background(card, in: RoundedRectangle(cornerRadius: 8))
-                        .contentShape(RoundedRectangle(cornerRadius: 8))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("전체 동의하기")
-                    .accessibilityValue(isAllSelected ? "선택됨" : "선택 안 됨")
+                    ConsentAllRow(isSelected: isAllSelected, action: toggleAll)
 
                     VStack(spacing: 0) {
                         ForEach(ConsentKind.allCases) { kind in
