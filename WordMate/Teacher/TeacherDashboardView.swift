@@ -90,7 +90,7 @@ struct TeacherDashboardView: View {
         VStack(alignment: .trailing, spacing: 0) {
             TeacherStudentFilters(filter: $filter, query: $query)
 
-            TeacherStudentTable(students: students, onSelect: open)
+            TeacherStudentTable(students: students, onSelect: { openedStudent = $0 })
                 .padding(.top, 12)
 
             Text("학생을 누르면 자세히 볼 수 있어요")
@@ -109,14 +109,6 @@ struct TeacherDashboardView: View {
         }
         .padding(21)
         .background(StudentPalette.card, in: RoundedRectangle(cornerRadius: 8))
-    }
-
-    private func open(_ student: TeacherStudent) {
-        if student.record == nil {
-            notice = "학생 학습 현황"
-        } else {
-            openedStudent = student
-        }
     }
 
     private func selectTab(_ tab: String) {
