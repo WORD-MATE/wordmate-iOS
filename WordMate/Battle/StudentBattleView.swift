@@ -3,6 +3,11 @@ import SwiftUI
 struct StudentBattleView: View {
     @State private var notice: String?
     @State private var showsRecord = false
+    @State private var showsMatching: Bool
+
+    init(initiallyShowsMatching: Bool = false) {
+        _showsMatching = State(initialValue: initiallyShowsMatching)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -29,6 +34,9 @@ struct StudentBattleView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: showsMatching) {
+            BattleMatchingSheet(onCancel: { showsMatching = false })
+        }
         .fullScreenCover(isPresented: $showsRecord) {
             StudentBattleRecordView()
         }
