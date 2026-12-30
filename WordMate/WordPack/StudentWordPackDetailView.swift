@@ -390,7 +390,9 @@ struct StudentWordPackDetailView: View {
                     image: word.isFavorite ? kind.selectedFavoriteIcon : "WordPackDetailFavoriteIcon"
                 )
                 if kind == .mine {
-                    rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon")
+                    rowAction("\(word.english) 수정", image: "WordPackDetailRowEditIcon") {
+                        editingWord = word
+                    }
                     rowAction("\(word.english) 삭제", image: "WordPackDetailRowDeleteIcon")
                 }
             }
@@ -418,9 +420,17 @@ struct StudentWordPackDetailView: View {
         hidesMeanings && !revealedWordIDs.contains(word.id)
     }
 
-    private func rowAction<Icon: View>(_ title: String, @ViewBuilder icon: () -> Icon) -> some View {
+    private func rowAction<Icon: View>(
+        _ title: String,
+        action: (() -> Void)? = nil,
+        @ViewBuilder icon: () -> Icon
+    ) -> some View {
         Button {
-            showGuide(title)
+            if let action {
+                action()
+            } else {
+                showGuide(title)
+            }
         } label: {
             icon()
                 .frame(width: 36, height: 36)
@@ -431,8 +441,8 @@ struct StudentWordPackDetailView: View {
         .accessibilityHint("기능 안내를 표시합니다.")
     }
 
-    private func rowAction(_ title: String, image: String) -> some View {
-        rowAction(title) {
+    private func rowAction(_ title: String, image: String, action: (() -> Void)? = nil) -> some View {
+        rowAction(title, action: action) {
             Image(image)
                 .resizable()
                 .frame(width: 18, height: 18)
