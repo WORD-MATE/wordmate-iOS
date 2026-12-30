@@ -613,7 +613,6 @@ private enum WordPackDetailPalette {
     static let border = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
     static let new = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let learning = Color(red: 212 / 255, green: 133 / 255, blue: 0)
-    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
 }
 
 #Preview("단어팩 조회") {

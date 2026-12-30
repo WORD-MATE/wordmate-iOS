@@ -390,7 +390,6 @@ private enum WordPackAddPalette {
     static let border = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
     static let disabled = Color(red: 232 / 255, green: 235 / 255, blue: 238 / 255)
     static let error = Color(red: 206 / 255, green: 58 / 255, blue: 58 / 255)
-    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
 }
 
 #Preview("단어 추가 · 601:5108") {
