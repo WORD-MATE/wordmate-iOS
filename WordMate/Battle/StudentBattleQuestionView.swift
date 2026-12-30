@@ -80,3 +80,7 @@ struct StudentBattleQuestionView: View {
 #Preview("실제 대결 페이지 · 789:20754") {
     StudentBattleQuestionView()
 }
+
+#Preview("틀림 · 789:20515") {
+    StudentBattleQuestionView(initialWrongIndex: 0)
+}
