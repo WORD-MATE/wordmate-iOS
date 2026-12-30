@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-battle-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-battle-record-preview") {
+            StudentBattleRecordView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-battle-preview") {
             StudentBattleView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-wordpack-empty-search-preview") {
             StudentWordPackView(initialSearchText: "없음")
