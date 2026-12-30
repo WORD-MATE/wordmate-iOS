@@ -11,6 +11,7 @@ struct BattleAnswerChoice: View {
     let number: Int
     let text: String
     var status = Status.idle
+    var textSize: CGFloat = 17
     let action: () -> Void
 
     var body: some View {
@@ -22,7 +23,7 @@ struct BattleAnswerChoice: View {
                     .frame(width: 14, alignment: .leading)
 
                 Text(text)
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.system(size: textSize, weight: .bold))
                     .foregroundStyle(status == .wrong ? StudentPalette.destructive : StudentPalette.ink)
                     .lineLimit(1)
 
