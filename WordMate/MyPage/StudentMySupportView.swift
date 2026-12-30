@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentMySupportView: View {
     @State private var showsAnnouncements = false
+    @State private var showsHelp = false
     @State private var notice: String?
 
     var body: some View {
@@ -10,13 +11,16 @@ struct StudentMySupportView: View {
                 showsAnnouncements = true
             }
             StudentMenuLink(title: "FAQ · 1:1 문의", icon: .init(name: "MenuInfoIcon")) {
-                notice = "FAQ · 1:1 문의"
+                showsHelp = true
             }
             StudentMenuLink(
                 title: "약관 · 개인정보처리방침", icon: .init(name: "MenuBookIcon", x: 0.917, y: 3.368), showsDivider: false
             ) {
                 notice = "약관 · 개인정보처리방침"
             }
+        }
+        .fullScreenCover(isPresented: $showsHelp) {
+            StudentHelpView()
         }
         .fullScreenCover(isPresented: $showsAnnouncements) {
             StudentAnnouncementsView()
