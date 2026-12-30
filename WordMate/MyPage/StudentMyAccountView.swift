@@ -8,7 +8,22 @@ struct StudentMyAccountView: View {
             StudentMenuLink(title: "로그인 기기 관리", icon: .init(name: "MenuGearIcon"), value: "2대") {
                 notice = "로그인 기기 관리"
             }
+            actionRow("로그아웃", icon: .init(name: "MenuLogoutIcon", x: 1.008, y: 2.31))
+            actionRow("회원 탈퇴", icon: .init(name: "MenuLeaveIcon", x: 0.915, y: 2.519), showsDivider: false)
         }
+    }
+
+    private func actionRow(_ title: String, icon: StudentMenuIcon, showsDivider: Bool = true) -> some View {
+        Button {
+            notice = title
+        } label: {
+            StudentMenuRow(title: title, showsDivider: showsDivider) {
+                icon
+            } trailing: {
+                EmptyView()
+            }
+        }
+        .buttonStyle(.plain)
     }
 }
 
