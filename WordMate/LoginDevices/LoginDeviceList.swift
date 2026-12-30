@@ -15,14 +15,16 @@ struct LoginDeviceList: View {
 
                 Spacer(minLength: 8)
 
-                Button(action: onLogoutOthers) {
-                    Text("다른 기기 모두 로그아웃")
-                        .foregroundStyle(StudentPalette.destructive)
-                        .frame(height: 27.5)
-                        .contentShape(Rectangle())
+                if devices.contains(where: { !$0.isCurrent }) {
+                    Button(action: onLogoutOthers) {
+                        Text("다른 기기 모두 로그아웃")
+                            .foregroundStyle(StudentPalette.destructive)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
+            .frame(height: 27.5)
             .font(.system(size: 13, weight: .bold))
             .lineLimit(1)
 
