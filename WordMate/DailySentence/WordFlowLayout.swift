@@ -3,6 +3,7 @@ import SwiftUI
 /// 단어를 왼쪽부터 놓고, 자리가 모자라면 다음 줄로 넘깁니다.
 struct WordFlowLayout: Layout {
     let spacing: CGFloat
+    var lineSpacing: CGFloat = 0
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
@@ -33,7 +34,7 @@ struct WordFlowLayout: Layout {
 
             if x > 0, x + size.width > width + 0.5 {
                 x = 0
-                y += lineHeight
+                y += lineHeight + lineSpacing
                 lineHeight = 0
             }
 
