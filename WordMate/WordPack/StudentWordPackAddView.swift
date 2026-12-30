@@ -131,7 +131,7 @@ struct StudentWordPackAddView: View {
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(WordPackAddPalette.description)
-                .lineSpacing(0)
+                .lineSpacing(4.3)
                 .frame(width: 255, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -228,32 +228,44 @@ struct StudentWordPackAddView: View {
                     .font(.system(size: 13, weight: .bold))
                     .tracking(-0.15)
                     .foregroundStyle(WordPackAddPalette.description)
+                    .frame(height: 19.5)
 
                 HStack(spacing: 8) {
-                    importButton(title: "CSV·엑셀 파일", iconAsset: "WordPackImportFileIcon")
-                    importButton(title: "단어장 사진", iconAsset: "WordPackImportPhotoIcon")
+                    importButton(
+                        title: "CSV·엑셀 파일",
+                        iconAsset: "WordPackImportFileIcon",
+                        iconFrame: CGRect(x: 0.1, y: 2.03, width: 14.01, height: 12.24)
+                    )
+                    importButton(
+                        title: "단어장 사진",
+                        iconAsset: "WordPackImportPhotoIcon",
+                        iconFrame: CGRect(x: 0.91, y: 1.22, width: 14.17, height: 13.3)
+                    )
                 }
 
                 Text("첫 칸은 영어, 다음 칸부터 뜻. 사진은 영어와 뜻이 한 줄씩 보이게 찍어 주세요. 5MB·300개까지.")
                     .font(.system(size: 12, weight: .regular))
                     .tracking(-0.15)
                     .foregroundStyle(WordPackAddPalette.muted)
+                    .lineSpacing(3.7)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
             }
             .padding(.top, 16)
         }
         .padding(.top, 8)
     }
 
-    private func importButton(title: String, iconAsset: String) -> some View {
+    private func importButton(title: String, iconAsset: String, iconFrame: CGRect) -> some View {
         Button {
             showGuide(title)
         } label: {
             HStack(spacing: 8) {
                 Image(iconAsset)
                     .resizable()
-                    .frame(width: 16, height: 16)
+                    .frame(width: iconFrame.width, height: iconFrame.height)
+                    .offset(x: iconFrame.minX, y: iconFrame.minY)
+                    .frame(width: 16, height: 16, alignment: .topLeading)
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.system(size: 13, weight: .bold))
