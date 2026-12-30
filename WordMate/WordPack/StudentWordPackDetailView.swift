@@ -280,7 +280,11 @@ struct StudentWordPackDetailView: View {
                 .accessibilityHidden(true)
 
             Button {
-                showGuide(word.english)
+                if isMeaningHidden(word) {
+                    revealedWordIDs.insert(word.id)
+                } else {
+                    showGuide(word.english)
+                }
             } label: {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(word.english)
@@ -305,8 +309,8 @@ struct StudentWordPackDetailView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(word.english), \(word.meaning)")
-            .accessibilityHint("단어 기능 안내를 표시합니다.")
+            .accessibilityLabel(isMeaningHidden(word) ? "\(word.english), 뜻 가려짐" : "\(word.english), \(word.meaning)")
+            .accessibilityHint(isMeaningHidden(word) ? "뜻을 표시합니다." : "단어 기능 안내를 표시합니다.")
 
             HStack(spacing: 2) {
                 rowAction("\(word.english) 발음 듣기") {
@@ -324,7 +328,7 @@ struct StudentWordPackDetailView: View {
             .frame(height: 36)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .frame(height: 78)
+        .frame(height: isMeaningHidden(word) ? 80.5 : 78)
         .accessibilityElement(children: .contain)
     }
 
