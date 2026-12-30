@@ -6,8 +6,15 @@ struct StudentBattleCreateView: View {
     @State private var selectedPack = BattlePack.samples[0]
     @State private var settings = BattleSettings()
     @State private var showsSettings: Bool
+    @State private var showsPackPicker: Bool
 
-    init(initiallyShowsSettings: Bool = false) {
+    private var visiblePacks: [BattlePack] {
+        let packs = Array(BattlePack.samples.prefix(4))
+        return packs.contains(selectedPack) ? packs : packs.dropLast() + [selectedPack]
+    }
+
+    init(initiallyShowsSettings: Bool = false, initiallyShowsPackPicker: Bool = false) {
+        _showsPackPicker = State(initialValue: initiallyShowsPackPicker)
         _showsSettings = State(initialValue: initiallyShowsSettings)
     }
 
@@ -21,7 +28,7 @@ struct StudentBattleCreateView: View {
                         BattleSettingsForm(pack: selectedPack, settings: $settings)
                     } else {
                         BattlePackSelection(
-                            packs: Array(BattlePack.samples.prefix(4)),
+                            packs: visiblePacks,
                             totalCount: BattlePack.samples.count,
                             selected: $selectedPack,
                             onBrowse: { notice = "다른 단어팩 고르기" }
