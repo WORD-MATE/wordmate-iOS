@@ -67,9 +67,9 @@ struct StudentWordPackAddView: View {
             Button {
                 dismiss()
             } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(WordPackAddPalette.ink)
+                Image("WordPackDetailBackIcon")
+                    .resizable()
+                    .frame(width: 22, height: 22)
                     .frame(width: 32, height: 40)
                     .contentShape(Rectangle())
             }
@@ -88,7 +88,7 @@ struct StudentWordPackAddView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image("MyWordPackBellIcon")
+                Image("WordPackDetailBellIcon")
                     .resizable()
                     .frame(width: 22, height: 22)
                     .frame(width: 40, height: 40)
