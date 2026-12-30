@@ -2,16 +2,23 @@ import SwiftUI
 
 struct StudentHelpView: View {
     private static let faqTab = "자주 묻는 질문"
-    private static let inquiryTab = "1:1 문의 2"
+    private static let inquiryTab = "1:1 문의 \(Inquiry.samples.count)"
 
     @Environment(\.dismiss) private var dismiss
     @State private var tab: String
+    @State private var isWriting: Bool
     @State private var draft: InquiryDraft
     @State private var notice: String?
 
     private let showsCategories: Bool
 
-    init(startsInquiry: Bool = false, showsCategories: Bool = false, draft: InquiryDraft = InquiryDraft()) {
+    init(
+        startsInquiry: Bool = false,
+        startsWriting: Bool = false,
+        showsCategories: Bool = false,
+        draft: InquiryDraft = InquiryDraft()
+    ) {
+        _isWriting = State(initialValue: startsWriting)
         _draft = State(initialValue: draft)
         self.showsCategories = showsCategories
         _tab = State(initialValue: startsInquiry ? Self.inquiryTab : Self.faqTab)
@@ -32,7 +39,16 @@ struct StudentHelpView: View {
                     if tab == Self.faqTab {
                         FAQSection(
                             onSelect: { _ in notice = "FAQ 답변" },
-                            onInquiry: { tab = Self.inquiryTab }
+                            onInquiry: {
+                                isWriting = true
+                                tab = Self.inquiryTab
+                            }
+                        )
+                    } else if !isWriting {
+                        InquiryHistory(
+                            inquiries: Inquiry.samples,
+                            onWrite: { isWriting = true },
+                            onSelectWithoutBody: { notice = "문의 내용" }
                         )
                     } else {
                         InquiryForm(
@@ -41,7 +57,7 @@ struct StudentHelpView: View {
                             onSend: { notice = "문의 보내기" },
                             onCancel: {
                                 draft = InquiryDraft()
-                                tab = Self.faqTab
+                                isWriting = false
                             }
                         )
                     }
@@ -66,13 +82,17 @@ struct StudentHelpView: View {
 }
 
 #Preview("문의 작성 · 635:14706") {
-    StudentHelpView(startsInquiry: true)
+    StudentHelpView(startsInquiry: true, startsWriting: true)
 }
 
 #Preview("문의 유형 · 635:14866") {
-    StudentHelpView(startsInquiry: true, showsCategories: true)
+    StudentHelpView(startsInquiry: true, startsWriting: true, showsCategories: true)
 }
 
 #Preview("보내기 활성 · 635:15051") {
-    StudentHelpView(startsInquiry: true, draft: .sample)
+    StudentHelpView(startsInquiry: true, startsWriting: true, draft: .sample)
+}
+
+#Preview("문의 답변 · 635:15213") {
+    StudentHelpView(startsInquiry: true)
 }

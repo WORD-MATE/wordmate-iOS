@@ -14,12 +14,14 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-inquiry-send-preview") {
-            StudentHelpView(startsInquiry: true, draft: .sample)
-        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-category-preview") {
-            StudentHelpView(startsInquiry: true, showsCategories: true)
-        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-inquiry-history-preview") {
             StudentHelpView(startsInquiry: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-send-preview") {
+            StudentHelpView(startsInquiry: true, startsWriting: true, draft: .sample)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-category-preview") {
+            StudentHelpView(startsInquiry: true, startsWriting: true, showsCategories: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-preview") {
+            StudentHelpView(startsInquiry: true, startsWriting: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-faq-preview") {
             StudentHelpView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-announcement-detail-preview") {
