@@ -4,8 +4,10 @@ struct StudentFriendProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
     @State private var showsBlockSheet: Bool
+    @State private var isBlocked: Bool
 
-    init(showsBlockSheet: Bool = false) {
+    init(showsBlockSheet: Bool = false, isBlocked: Bool = false) {
+        _isBlocked = State(initialValue: isBlocked)
         _showsBlockSheet = State(initialValue: showsBlockSheet)
     }
 
@@ -38,7 +40,27 @@ struct StudentFriendProfileView: View {
         .studentNotice($notice)
     }
 
+    @ViewBuilder
     private var content: some View {
+        if isBlocked {
+            blockedContent
+        } else {
+            friendContent
+        }
+    }
+
+    private var blockedContent: some View {
+        VStack(spacing: 32) {
+            BlockedProfileCard(
+                onUnblock: { isBlocked = false },
+                onReport: { notice = "신고" }
+            )
+
+            BlockedProfileMessage()
+        }
+    }
+
+    private var friendContent: some View {
         VStack(spacing: 0) {
             FriendProfileCard(
                 onUnfriend: { notice = "친구 끊기" },
