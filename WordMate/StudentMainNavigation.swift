@@ -15,7 +15,7 @@ struct StudentMainBottomBar: View {
                     .offset(y: 0.48)
             }
             tabItem("대결", asset: "DuelTabIcon")
-            tabItem("랭킹", systemIcon: "trophy.fill")
+            tabItem("랭킹", asset: "RankingTabIcon")
             tabItem("마이", systemIcon: "person.fill")
         }
         .frame(height: 64)
