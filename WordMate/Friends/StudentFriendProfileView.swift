@@ -42,7 +42,7 @@ struct StudentFriendProfileView: View {
         VStack(spacing: 0) {
             FriendProfileCard(
                 onUnfriend: { notice = "친구 끊기" },
-                onBlock: { notice = "차단" },
+                onBlock: { showsBlockSheet = true },
                 onReport: { notice = "신고" }
             )
 
