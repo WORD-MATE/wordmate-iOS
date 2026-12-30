@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-announcements-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-announcement-detail-preview") {
+            StudentAnnouncementDetailView(announcement: Announcement.samples[0])
+        } else if ProcessInfo.processInfo.arguments.contains("-show-announcements-preview") {
             StudentAnnouncementsView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-logout-preview") {
             StudentMyAccountView(showsLogout: true)
