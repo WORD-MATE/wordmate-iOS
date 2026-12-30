@@ -311,15 +311,7 @@ struct StudentWordPackDetailView: View {
                         .foregroundStyle(WordPackDetailPalette.description)
                         .lineLimit(1)
 
-                    ZStack(alignment: hidesMeanings ? .trailing : .leading) {
-                        Capsule()
-                            .fill(hidesMeanings ? WordPackDetailPalette.lime : WordPackDetailPalette.switchTrack)
-                        Circle()
-                            .fill(Color.white)
-                            .frame(width: 20, height: 20)
-                            .padding(.horizontal, 3)
-                    }
-                    .frame(width: 44, height: 26)
+                    StudentSwitch(isOn: hidesMeanings)
                 }
                 .contentShape(Rectangle())
             }
@@ -614,7 +606,6 @@ private enum WordPackDetailPalette {
     static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
     static let card = Color(red: 248 / 255, green: 249 / 255, blue: 250 / 255)
     static let control = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
-    static let switchTrack = Color(red: 230 / 255, green: 232 / 255, blue: 235 / 255)
     static let border = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
     static let new = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let learning = Color(red: 212 / 255, green: 133 / 255, blue: 0)
