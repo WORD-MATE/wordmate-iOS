@@ -138,7 +138,6 @@ struct StudentWordPackDetailView: View {
             }
         }
         .scrollIndicators(.hidden)
-        .scrollClipDisabled()
     }
 
     private func filterChip(_ filter: WordPackDetailFilter) -> some View {
@@ -314,8 +313,8 @@ struct StudentWordPackDetailView: View {
             }
             .frame(height: 36)
         }
-        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(height: 78)
         .accessibilityElement(children: .contain)
     }
 
@@ -412,10 +411,10 @@ private struct WordPackDetailSpeakerIcon: View {
 
             Image("WordPackDetailSpeakerWaveIcon")
                 .resizable()
-                .frame(width: 3.34, height: 8.25)
-                .offset(x: 13.33, y: 4.91)
+                .frame(width: 4.845, height: 9.75)
+                .offset(x: 12.58, y: 4.16)
         }
-        .frame(width: 18, height: 18)
+        .frame(width: 18, height: 18, alignment: .topLeading)
     }
 }
 
