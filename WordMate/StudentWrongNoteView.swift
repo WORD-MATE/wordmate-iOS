@@ -65,17 +65,25 @@ struct StudentWrongNoteView: View {
                     tabs
                         .padding(.top, 16)
 
-                    filters
-                        .padding(.top, 12)
+                    if selectedTab == .wrong {
+                        filters
+                            .padding(.top, 12)
 
-                    categoryChips
-                        .padding(.top, 16)
+                        categoryChips
+                            .padding(.top, 16)
 
-                    listActions
-                        .padding(.top, 12)
+                        listActions
+                            .padding(.top, 12)
 
-                    wordGrid
-                        .padding(.top, 20)
+                        wordGrid
+                            .padding(.top, 20)
+                    } else {
+                        graduatedDescription
+                            .padding(.top, 16)
+
+                        graduatedGrid
+                            .padding(.top, 12)
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
@@ -402,6 +410,28 @@ struct StudentWrongNoteView: View {
                 }
             }
             .animation(.easeInOut(duration: 0.18), value: visibleWords.map(\.id))
+        }
+    }
+
+    private var graduatedDescription: some View {
+        Text("졸업한 단어를 다시 틀리면 오답 목록으로 돌아와요.")
+            .font(.system(size: 13, weight: .regular))
+            .tracking(-0.15)
+            .foregroundStyle(WrongNotePalette.muted)
+            .frame(height: 20, alignment: .top)
+    }
+
+    private var graduatedGrid: some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+            ForEach(graduatedWords) { word in
+                StudentWrongNoteGraduatedCard(
+                    category: word.category.title,
+                    word: word.word,
+                    meaning: word.meaning,
+                    wrongCount: word.wrongCount,
+                    graduatedDate: word.dateText
+                )
+            }
         }
     }
 
