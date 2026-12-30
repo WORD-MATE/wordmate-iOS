@@ -28,3 +28,11 @@ struct ConsentAllRow: View {
         .accessibilityValue(isSelected ? "선택됨" : "선택 안 됨")
     }
 }
+
+#Preview("전체 동의 행") {
+    VStack {
+        ConsentAllRow(isSelected: false) { }
+        ConsentAllRow(isSelected: true) { }
+    }
+    .padding()
+}
