@@ -13,7 +13,7 @@ struct SignupConsentView: View {
     @Environment(\.dismiss) private var dismiss
     @ScaledMetric(relativeTo: .title2) private var headingSize = 26.0
     @ScaledMetric(relativeTo: .body) private var rowTextSize = 16.0
-    @State private var selectedConsents: Set<ConsentKind> = [.service, .privacy]
+    @State private var selectedConsents: Set<ConsentKind>
     @State private var showsNextStepNotice = false
 
     @ScaledMetric(relativeTo: .body) private var termsTextSize = 15.0
@@ -22,6 +22,10 @@ struct SignupConsentView: View {
     private let ink = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
     private let mutedInk = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     private let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
+
+    init(selectsAll: Bool = false) {
+        _selectedConsents = State(initialValue: selectsAll ? Set(ConsentKind.allCases) : [.service, .privacy])
+    }
 
     private var isAllSelected: Bool {
         selectedConsents.count == ConsentKind.allCases.count
