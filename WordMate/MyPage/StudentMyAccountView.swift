@@ -27,8 +27,13 @@ struct StudentMyAccountView: View {
             }
         }
         .studentBottomSheetOverlay(isPresented: sheet != nil) {
-            if sheet == .withdraw {
+            switch sheet {
+            case .logout:
+                LogoutSheet(onLogout: { close(notice: "로그아웃") }, onCancel: { sheet = nil })
+            case .withdraw:
                 WithdrawSheet(onWithdraw: { close(notice: "회원 탈퇴") }, onCancel: { sheet = nil })
+            case nil:
+                EmptyView()
             }
         }
         .fullScreenCover(isPresented: $showsDevices) {
