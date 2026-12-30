@@ -3,7 +3,7 @@ import SwiftUI
 struct StudentBattleJoinCodeView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var code: String
-    @State private var notice: String?
+    @State private var showsLobby = false
 
     init(initialCode: String = "") {
         _code = State(initialValue: initialCode)
@@ -22,12 +22,14 @@ struct StudentBattleJoinCodeView: View {
             .padding(.top, 24)
 
             StudentBottomCTA(title: "참가하기", isEnabled: code.count == BattleCodeField.length) {
-                notice = "참가하기"
+                showsLobby = true
             }
         }
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
-        .studentNotice($notice)
+        .fullScreenCover(isPresented: $showsLobby) {
+            StudentBattleLobbyView(role: .guest)
+        }
     }
 }
 
