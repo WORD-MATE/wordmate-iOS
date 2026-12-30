@@ -111,7 +111,7 @@ struct StudentBattleResultView: View {
 
             VStack(spacing: 0) {
                 ForEach(players) { player in
-                    BattleResultRow(player: player) { notice = "신고" }
+                    BattleResultRow(player: player) { reportedPlayer = player }
                 }
             }
         }
