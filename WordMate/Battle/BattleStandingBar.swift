@@ -3,10 +3,11 @@ import SwiftUI
 struct BattleStandingBar: View {
     let rank: Int
     let score: Int
+    var emphasizesRank = false
 
     var body: some View {
         HStack {
-            Text("현재 \(rank)위")
+            Text("현재 ") + Text("\(rank)위").fontWeight(emphasizesRank ? .black : .semibold)
             Spacer()
             Text("\(score)점")
         }
