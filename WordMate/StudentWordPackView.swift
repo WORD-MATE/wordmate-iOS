@@ -334,3 +334,7 @@ private struct WordPackSample: Identifiable {
 #Preview("단어팩 기본 단어팩") {
     StudentWordPackView()
 }
+
+#Preview("검색 결과 없음") {
+    StudentWordPackView(initialSearchText: "없음")
+}

@@ -14,7 +14,11 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-my-wordpack-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-wordpack-empty-search-preview") {
+            StudentWordPackView(initialSearchText: "없음")
+        } else if ProcessInfo.processInfo.arguments.contains("-show-wordpack-preview") {
+            StudentWordPackView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-my-wordpack-preview") {
             StudentMyWordPackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-wrong-note-selection-preview") {
             StudentWrongNoteView(initiallySelectedWordIDs: ["anticipate"])
