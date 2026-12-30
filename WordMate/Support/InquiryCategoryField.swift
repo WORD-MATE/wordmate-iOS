@@ -2,6 +2,7 @@ import SwiftUI
 
 struct InquiryCategoryField: View {
     let category: String?
+    var isOpen = false
     let action: () -> Void
 
     var body: some View {
@@ -14,11 +15,16 @@ struct InquiryCategoryField: View {
 
                     Spacer(minLength: 8)
 
-                    Image("WrongNoteDropdownIcon").accessibilityHidden(true)
+                    Image("WrongNoteDropdownIcon")
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                        .accessibilityHidden(true)
                 }
                 .padding(.horizontal, 15)
                 .frame(height: 50)
-                .background(StudentPalette.control, in: RoundedRectangle(cornerRadius: 6))
+                .background(
+                    isOpen ? StudentPalette.selected : StudentPalette.control,
+                    in: RoundedRectangle(cornerRadius: 6)
+                )
                 .contentShape(RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
