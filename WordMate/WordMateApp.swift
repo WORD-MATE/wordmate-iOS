@@ -48,6 +48,8 @@ struct WordMateApp: App {
             StudentFlashcardView(initiallyFlipped: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-preview") {
             StudentFlashcardView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-typed-answer-preview") {
+            StudentTypedAnswerView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
             StudentLearningSetupFlowView()
         } else {
