@@ -1,10 +1,21 @@
 import SwiftUI
 
 struct StudentBattleLobbyView: View {
+    enum Role {
+        case host
+        case guest
+    }
+
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
 
-    private let room = BattleRoom.hosting
+    private let role: Role
+    private let room: BattleRoom
+
+    init(role: Role = .host) {
+        self.role = role
+        room = role == .host ? .hosting : .joined
+    }
 
     var body: some View {
         VStack(spacing: 0) {
