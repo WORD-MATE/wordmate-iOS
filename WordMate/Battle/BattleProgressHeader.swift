@@ -32,7 +32,7 @@ struct BattleProgressHeader: View {
                 .font(.system(size: 20, weight: .heavy))
                 .tracking(-0.15)
                 .monospacedDigit()
-                .foregroundStyle(StudentPalette.ink)
+                .foregroundStyle(secondsLeft == 0 ? StudentPalette.destructive : StudentPalette.ink)
                 .frame(minWidth: 28, alignment: .trailing)
                 .accessibilityLabel("\(secondsLeft)초 남음")
         }
