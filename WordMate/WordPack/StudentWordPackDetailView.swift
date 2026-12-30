@@ -127,7 +127,9 @@ struct StudentWordPackDetailView: View {
                 case .mine:
                     headerAction("공유", icon: "WordPackDetailShareIcon")
                     headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
-                    headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon")
+                    headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon") {
+                        showsDelete = true
+                    }
                 }
 
                 Button {
