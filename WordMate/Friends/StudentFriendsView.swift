@@ -65,3 +65,7 @@ struct StudentFriendsView: View {
 #Preview("받은 요청 · 634:8728") {
     StudentFriendsView(initialTab: 1)
 }
+
+#Preview("보낸 요청 · 634:8823") {
+    StudentFriendsView(initialTab: 2)
+}
