@@ -3,8 +3,15 @@ import SwiftUI
 struct StudentDailyQuizView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
+    @State private var wrongIndex: Int?
 
     private let question = DailyQuizQuestion.sample
+
+    init(initialWrongIndex: Int? = nil) {
+        _wrongIndex = State(initialValue: initialWrongIndex)
+    }
+
+    private var isAnswered: Bool { wrongIndex != nil }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -12,7 +19,7 @@ struct StudentDailyQuizView: View {
                 onClose: { dismiss() },
                 currentQuestion: question.number,
                 totalQuestions: question.total,
-                completedQuestions: question.number - 1
+                completedQuestions: isAnswered ? question.number : question.number - 1
             )
 
             ScrollView {
@@ -21,7 +28,7 @@ struct StudentDailyQuizView: View {
 
                     VStack(spacing: 8) {
                         ForEach(Array(question.choices.enumerated()), id: \.offset) { index, choice in
-                            BattleAnswerChoice(number: index + 1, text: choice, textSize: 16) {
+                            BattleAnswerChoice(number: index + 1, text: choice, status: status(of: index), textSize: 16) {
                                 select(index)
                             }
                         }
@@ -41,7 +48,18 @@ struct StudentDailyQuizView: View {
     }
 
     private func select(_ index: Int) {
-        notice = index == question.correctIndex ? "정답 표시" : "오답 표시"
+        if index == question.correctIndex {
+            // 정답 상태는 Figma에 아직 없습니다.
+            notice = "정답 표시"
+        } else {
+            wrongIndex = index
+        }
+    }
+
+    private func status(of index: Int) -> BattleAnswerChoice.Status {
+        guard let wrongIndex else { return .idle }
+        if index == wrongIndex { return .wrong }
+        return index == question.correctIndex ? .correct : .dimmed
     }
 }
 
