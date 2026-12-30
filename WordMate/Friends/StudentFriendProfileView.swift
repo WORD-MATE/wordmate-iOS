@@ -84,3 +84,7 @@ struct StudentFriendProfileView: View {
 #Preview("차단 시트 · 634:9159") {
     StudentFriendProfileView(showsBlockSheet: true)
 }
+
+#Preview("차단 후 · 634:9352") {
+    StudentFriendProfileView(isBlocked: true)
+}
