@@ -17,7 +17,10 @@ struct ConsentAllRow: View {
             }
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 60)
-            .background(StudentPalette.card, in: RoundedRectangle(cornerRadius: 8))
+            .background(
+                isSelected ? StudentPalette.selected : StudentPalette.card,
+                in: RoundedRectangle(cornerRadius: 8)
+            )
             .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
