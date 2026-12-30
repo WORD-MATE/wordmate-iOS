@@ -17,7 +17,7 @@ struct WordMateApp: App {
         if ProcessInfo.processInfo.arguments.contains("-show-wordpack-empty-search-preview") {
             StudentWordPackView(initialSearchText: "없음")
         } else if ProcessInfo.processInfo.arguments.contains("-show-wordpack-report-preview") {
-            StudentWordPackDetailView(kind: .basic, initiallyShowsReport: true)
+            StudentWordPackDetailView(kind: .basic, initiallyHidesMeanings: true, initiallyShowsReport: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-hidden-meanings-preview") {
             StudentWordPackDetailView(kind: .basic, initiallyHidesMeanings: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-basic-wordpack-words-preview") {

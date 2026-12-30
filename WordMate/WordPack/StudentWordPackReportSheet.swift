@@ -51,6 +51,7 @@ struct StudentWordPackReportSheet: View {
             VStack(spacing: 8) {
                 Button(action: onSubmit) {
                     actionLabel("신고하기", color: .white, fill: Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255))
+                        .compositingGroup()
                         .opacity(0.35)
                 }
                 .allowsHitTesting(false)
