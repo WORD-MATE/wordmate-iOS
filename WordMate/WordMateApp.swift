@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-all-preview") {
+            SignupConsentView(selectsAll: true)
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
             SignupConsentView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-terms-preview") {
             StudentTermsView()

@@ -159,3 +159,7 @@ struct SignupConsentView: View {
 #Preview("회원가입 필수만 · 456:5589") {
     SignupConsentView()
 }
+
+#Preview("전체 동의 · 456:5686") {
+    SignupConsentView(selectsAll: true)
+}
