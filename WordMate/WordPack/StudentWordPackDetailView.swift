@@ -125,7 +125,7 @@ struct StudentWordPackDetailView: View {
                         showsReport = true
                     }
                 case .mine:
-                    headerAction("공유", icon: "WordPackDetailShareIcon")
+                    headerAction("공유", icon: "WordPackDetailShareIcon", iconSize: CGSize(width: 17.398, height: 18.148))
                     headerAction("단어팩 수정", icon: "WordPackDetailHeaderEditIcon")
                     headerAction("단어팩 삭제", icon: "WordPackDetailHeaderDeleteIcon") {
                         showsDelete = true
