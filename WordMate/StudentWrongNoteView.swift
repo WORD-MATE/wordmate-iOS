@@ -2,7 +2,7 @@ import SwiftUI
 
 struct StudentWrongNoteView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var selectedTab: WrongNoteTab = .wrong
+    @State private var selectedTab: WrongNoteTab
     @State private var selectedCategory: WrongNoteCategory?
     @State private var selectedWordPack = "모든 단어팩"
     @State private var selectedPeriod = "전체 기간"
@@ -19,10 +19,12 @@ struct StudentWrongNoteView: View {
     let onAction: (String) -> Void
 
     init(
+        initiallyShowsGraduated: Bool = false,
         initiallySelectedWordIDs: Set<String> = [],
         onBack: (() -> Void)? = nil,
         onAction: @escaping (String) -> Void = { _ in }
     ) {
+        _selectedTab = State(initialValue: initiallyShowsGraduated ? .graduated : .wrong)
         _selectedWordIDs = State(initialValue: initiallySelectedWordIDs)
         self.onBack = onBack
         self.onAction = onAction
@@ -653,6 +655,10 @@ private enum WrongNotePalette {
 
 #Preview("오답노트") {
     StudentWrongNoteView()
+}
+
+#Preview("오답노트 졸업") {
+    StudentWrongNoteView(initiallyShowsGraduated: true)
 }
 
 #Preview("오답노트 선택") {

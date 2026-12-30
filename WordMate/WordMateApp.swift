@@ -18,6 +18,8 @@ struct WordMateApp: App {
             StudentMyWordPackView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-wrong-note-selection-preview") {
             StudentWrongNoteView(initiallySelectedWordIDs: ["anticipate"])
+        } else if ProcessInfo.processInfo.arguments.contains("-show-wrong-note-graduated-preview") {
+            StudentWrongNoteView(initiallyShowsGraduated: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-wrong-note-preview") {
             if showsHomeAfterWrongNote {
                 StudentMainView()
