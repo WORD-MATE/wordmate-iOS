@@ -16,6 +16,8 @@ struct WordMateApp: App {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-show-wordpack-empty-search-preview") {
             StudentWordPackView(initialSearchText: "없음")
+        } else if ProcessInfo.processInfo.arguments.contains("-show-word-add-preview") {
+            StudentWordPackAddView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-word-add-example-preview") {
             StudentWordPackAddView(initialText: "영어 / 뜻\n영어1/ 뜻1", initiallyShowsExamples: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-word-edit-preview") {
