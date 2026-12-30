@@ -4,6 +4,7 @@ struct StudentBattleView: View {
     @State private var notice: String?
     @State private var showsRecord = false
     @State private var showsCreate = false
+    @State private var showsJoinCode = false
     @State private var showsMatching: Bool
 
     init(initiallyShowsMatching: Bool = false) {
@@ -44,6 +45,9 @@ struct StudentBattleView: View {
         .fullScreenCover(isPresented: $showsCreate) {
             StudentBattleCreateView()
         }
+        .fullScreenCover(isPresented: $showsJoinCode) {
+            StudentBattleJoinCodeView()
+        }
         .studentNotice($notice)
     }
 
@@ -51,7 +55,7 @@ struct StudentBattleView: View {
         switch mode {
         case .quick: showsMatching = true
         case .create: showsCreate = true
-        case .join: notice = mode.title
+        case .join: showsJoinCode = true
         }
     }
 
