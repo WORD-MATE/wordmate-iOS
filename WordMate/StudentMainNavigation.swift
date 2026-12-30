@@ -6,7 +6,7 @@ struct StudentMainBottomBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            tabItem("홈", systemIcon: "house.fill")
+            tabItem("홈", asset: "HomeTabIcon")
             tabItem("단어팩", asset: "WordPackTabIcon")
             tabItem("대결", asset: "DuelTabIcon")
             tabItem("랭킹", systemIcon: "trophy.fill")
