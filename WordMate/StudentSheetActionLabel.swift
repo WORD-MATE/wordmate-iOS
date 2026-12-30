@@ -5,6 +5,7 @@ struct StudentSheetActionLabel: View {
         case primary
         case destructive
         case secondary
+        case plain
     }
 
     let title: String
@@ -30,6 +31,7 @@ struct StudentSheetActionLabel: View {
         case .primary: Color(red: 11 / 255, green: 12 / 255, blue: 14 / 255)
         case .destructive: .white
         case .secondary: Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
+        case .plain: Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255)
         }
     }
 
@@ -38,6 +40,7 @@ struct StudentSheetActionLabel: View {
         case .primary: Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
         case .destructive: Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255)
         case .secondary: Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
+        case .plain: .clear
         }
     }
 }
