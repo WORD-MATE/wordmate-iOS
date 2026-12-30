@@ -18,3 +18,7 @@ struct WithdrawSheet: View {
         )
     }
 }
+
+#Preview("회원 탈퇴 · 635:12270") {
+    WithdrawSheet(onWithdraw: { }, onCancel: { })
+}
