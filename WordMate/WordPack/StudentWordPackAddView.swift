@@ -302,23 +302,34 @@ struct StudentWordPackAddView: View {
             }
             .frame(height: 24)
 
-            ScrollView(.vertical) {
-                LazyVStack(spacing: 0) {
-                    ForEach(Array(previewEntries.enumerated()), id: \.element.id) { index, entry in
-                        previewRow(entry)
-                            .overlay(alignment: .bottom) {
-                                if index < previewEntries.count - 1 {
-                                    Rectangle()
-                                        .fill(WordPackAddPalette.border)
-                                        .frame(height: 1)
+            if previewEntries.isEmpty {
+                Text("입력하면 여기에서 나뉜 결과를 확인할 수 있어요.")
+                    .font(.system(size: 14, weight: .regular))
+                    .tracking(-0.15)
+                    .foregroundStyle(WordPackAddPalette.muted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                    .frame(height: 21)
+                    .padding(.vertical, 20)
+            } else {
+                ScrollView(.vertical) {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(previewEntries.enumerated()), id: \.element.id) { index, entry in
+                            previewRow(entry)
+                                .overlay(alignment: .bottom) {
+                                    if index < previewEntries.count - 1 {
+                                        Rectangle()
+                                            .fill(WordPackAddPalette.border)
+                                            .frame(height: 1)
+                                    }
                                 }
-                            }
+                        }
                     }
                 }
+                .frame(height: 141)
+                .scrollIndicators(.hidden)
+                .accessibilityLabel("입력 단어 미리보기")
             }
-            .frame(height: 141)
-            .scrollIndicators(.hidden)
-            .accessibilityLabel("입력 단어 미리보기")
 
             Button(action: addEntries) {
                 Text("\(previewEntries.count)개 추가하기")
