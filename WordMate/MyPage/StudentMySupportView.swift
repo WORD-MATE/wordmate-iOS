@@ -8,6 +8,9 @@ struct StudentMySupportView: View {
             StudentMenuLink(title: "공지사항", icon: .init(name: "MenuBellIcon"), value: "새 공지") {
                 notice = "공지사항"
             }
+            StudentMenuLink(title: "FAQ · 1:1 문의", icon: .init(name: "MenuInfoIcon")) {
+                notice = "FAQ · 1:1 문의"
+            }
         }
     }
 }
