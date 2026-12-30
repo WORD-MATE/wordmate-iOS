@@ -5,7 +5,7 @@ struct StudentMyPageView: View {
     @State private var notice: String?
 
     private enum MyPage: String, Identifiable {
-        case study
+        case study, activity
 
         var id: String { rawValue }
     }
@@ -33,6 +33,7 @@ struct StudentMyPageView: View {
         .fullScreenCover(item: $page) { page in
             switch page {
             case .study: StudentMyStudyView()
+            case .activity: StudentMyActivityView()
             }
         }
         .studentNotice($notice)
@@ -75,7 +76,7 @@ struct StudentMyPageView: View {
                 page = .study
             }
             StudentMenuLink(title: "활동", icon: .init(name: "MenuStarIcon"), value: "친구 · 업적 · XP 내역") {
-                notice = "활동"
+                page = .activity
             }
             StudentMenuLink(title: "설정", icon: .init(name: "MenuGearIcon"), value: "화면 · 알림 · 소리") {
                 notice = "설정"
