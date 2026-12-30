@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StudentMyStudyView: View {
     @State private var showsRecord = false
+    @State private var showsDailySentence = false
     @State private var showsWrongNote = false
     @State private var notice: String?
 
@@ -16,11 +17,14 @@ struct StudentMyStudyView: View {
             StudentMenuLink(
                 title: "오늘의 문장", icon: .init(name: "MenuSunIcon", x: 0.293, y: 0.297), showsDivider: false
             ) {
-                notice = "오늘의 문장"
+                showsDailySentence = true
             }
         }
         .fullScreenCover(isPresented: $showsRecord) {
             StudentStudyRecordView()
+        }
+        .fullScreenCover(isPresented: $showsDailySentence) {
+            StudentDailySentenceView()
         }
         .fullScreenCover(isPresented: $showsWrongNote) {
             StudentWrongNoteView()
