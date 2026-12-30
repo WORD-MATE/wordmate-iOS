@@ -4,7 +4,12 @@ struct StudentLoginDevicesView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
 
-    private let devices = LoginDevice.samples
+    @State private var devices = LoginDevice.samples
+    @State private var deviceToLogOut: LoginDevice?
+
+    init(deviceToLogOut: LoginDevice? = nil) {
+        _deviceToLogOut = State(initialValue: deviceToLogOut)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,7 +27,7 @@ struct StudentLoginDevicesView: View {
 
                     LoginDeviceList(
                         devices: devices,
-                        onLogout: { _ in notice = "기기 로그아웃" },
+                        onLogout: { deviceToLogOut = $0 },
                         onLogoutOthers: { notice = "다른 기기 모두 로그아웃" }
                     )
                 }
@@ -36,6 +41,18 @@ struct StudentLoginDevicesView: View {
         .ignoresSafeArea(.container, edges: .bottom)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
+        .studentBottomSheetOverlay(isPresented: deviceToLogOut != nil) {
+            if let device = deviceToLogOut {
+                DeviceLogoutSheet(
+                    device: device,
+                    onLogout: {
+                        devices.removeAll { $0.id == device.id }
+                        deviceToLogOut = nil
+                    },
+                    onCancel: { deviceToLogOut = nil }
+                )
+            }
+        }
         .studentNotice($notice)
     }
 }
