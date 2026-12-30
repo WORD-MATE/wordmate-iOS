@@ -20,6 +20,10 @@ struct StudentBattleJoinCodeView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(.horizontal, 20)
             .padding(.top, 24)
+
+            StudentBottomCTA(title: "참가하기", isEnabled: code.count == BattleCodeField.length) {
+                notice = "참가하기"
+            }
         }
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
