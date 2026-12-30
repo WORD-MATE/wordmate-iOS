@@ -9,7 +9,7 @@ enum XPCategory: String {
 
     var icon: (name: String, size: CGSize, x: CGFloat, y: CGFloat) {
         switch self {
-        case .study: ("XPStudyIcon", CGSize(width: 24, height: 24), 0, 0)
+        case .study: ("AchievementWordsIcon", CGSize(width: 24, height: 24), 0, 0)
         case .battle: ("XPBoltIcon", CGSize(width: 15.59, height: 22.079), 4.205, 0.96)
         case .sentence: ("XPSunIcon", CGSize(width: 19.872, height: 19.98), 2.064, 2.01)
         case .mission: ("XPMissionIcon", CGSize(width: 22.205, height: 22.342), 1.5, 0.229)
