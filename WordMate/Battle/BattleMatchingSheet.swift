@@ -8,6 +8,7 @@ struct BattleMatchingSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             StudentSheetTitle("상대를 찾고 있어요")
             waitingStatus
+            cancelButton
         }
         .studentSheetSurface()
     }
@@ -37,4 +38,16 @@ struct BattleMatchingSheet: View {
             .padding(.bottom, 12)
             .accessibilityLabel("\(elapsedSeconds)초째 찾는 중")
     }
+
+    private var cancelButton: some View {
+        Button(action: onCancel) {
+            StudentSheetActionLabel("매칭 취소", style: .secondary)
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 24)
+    }
+}
+
+#Preview("빠른 대결 · 789:20733") {
+    BattleMatchingSheet(onCancel: { })
 }
