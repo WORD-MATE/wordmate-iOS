@@ -5,20 +5,12 @@ struct StudentHelpView: View {
     private static let inquiryTab = "1:1 문의 2"
 
     @Environment(\.dismiss) private var dismiss
-    @State private var tab = Self.faqTab
+    @State private var tab: String
+    @State private var draft = InquiryDraft()
     @State private var notice: String?
 
-    private var tabSelection: Binding<String> {
-        Binding(
-            get: { tab },
-            set: { newTab in
-                if newTab == Self.inquiryTab {
-                    notice = "1:1 문의"
-                } else {
-                    tab = newTab
-                }
-            }
-        )
+    init(startsInquiry: Bool = false) {
+        _tab = State(initialValue: startsInquiry ? Self.inquiryTab : Self.faqTab)
     }
 
     var body: some View {
@@ -29,14 +21,25 @@ struct StudentHelpView: View {
                 VStack(spacing: 20) {
                     StudentSegmentedTabs(
                         options: [Self.faqTab, Self.inquiryTab],
-                        selection: tabSelection,
+                        selection: $tab,
                         fillsWidth: true
                     )
 
-                    FAQSection(
-                        onSelect: { _ in notice = "FAQ 답변" },
-                        onInquiry: { tabSelection.wrappedValue = Self.inquiryTab }
-                    )
+                    if tab == Self.faqTab {
+                        FAQSection(
+                            onSelect: { _ in notice = "FAQ 답변" },
+                            onInquiry: { tab = Self.inquiryTab }
+                        )
+                    } else {
+                        InquiryForm(
+                            draft: $draft,
+                            onSelectCategory: { notice = "문의 유형" },
+                            onCancel: {
+                                draft = InquiryDraft()
+                                tab = Self.faqTab
+                            }
+                        )
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -55,4 +58,8 @@ struct StudentHelpView: View {
 
 #Preview("FAQ · 635:14480") {
     StudentHelpView()
+}
+
+#Preview("문의 작성 · 635:14706") {
+    StudentHelpView(startsInquiry: true)
 }
