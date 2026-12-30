@@ -34,6 +34,11 @@ struct StudentDailyQuizView: View {
                         }
                     }
                     .padding(.top, 24)
+
+                    if isAnswered {
+                        DailyQuizWrongFeedback(explanation: question.explanation)
+                            .padding(.top, 16)
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
