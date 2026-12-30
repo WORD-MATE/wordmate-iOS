@@ -13,6 +13,16 @@ struct InquiryCategoryMenu: View {
             }
         }
         .padding(7)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 8))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255), lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+        .compositingGroup()
+        .shadow(color: .black.opacity(0.35), radius: 20, y: 16)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("문의 유형 목록")
     }
 
     private func row(_ category: String) -> some View {
