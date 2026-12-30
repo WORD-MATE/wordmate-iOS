@@ -85,6 +85,7 @@ struct StudentWordPackView: View {
                     .zIndex(1)
             }
         }
+        .ignoresSafeArea(.container, edges: .bottom)
         .foregroundStyle(StudentMainPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
