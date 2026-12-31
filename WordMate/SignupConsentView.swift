@@ -24,12 +24,17 @@ struct SignupConsentView: View {
     private let mutedInk = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     private let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
 
-    init(selectsAll: Bool = false) {
-        _selectedConsents = State(initialValue: selectsAll ? Set(ConsentKind.allCases) : [.service, .privacy])
+    init(selectsRequired: Bool = false, selectsAll: Bool = false) {
+        let initial = ConsentKind.allCases.filter { selectsAll || (selectsRequired && $0.isRequired) }
+        _selectedConsents = State(initialValue: Set(initial))
     }
 
     private var isAllSelected: Bool {
         selectedConsents.count == ConsentKind.allCases.count
+    }
+
+    private var canContinue: Bool {
+        ConsentKind.allCases.allSatisfy { !$0.isRequired || selectedConsents.contains($0) }
     }
 
     var body: some View {
@@ -83,13 +88,14 @@ struct SignupConsentView: View {
                 } label: {
                     Text("동의하고 시작하기")
                         .font(.system(size: rowTextSize, weight: .bold))
-                        .foregroundStyle(StudentPalette.accentInk)
+                        .foregroundStyle(canContinue ? StudentPalette.accentInk : StudentPalette.muted)
                         .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(lime, in: RoundedRectangle(cornerRadius: 6))
+                        .background(canContinue ? lime : StudentPalette.selected, in: RoundedRectangle(cornerRadius: 6))
                         .contentShape(RoundedRectangle(cornerRadius: 6))
                 }
-                .buttonStyle(.plain)
-                .accessibilityHint("다음 회원가입 단계는 아직 연결되지 않았습니다.")
+                .buttonStyle(ConsentButtonStyle())
+                .disabled(!canContinue)
+                .accessibilityHint(canContinue ? "다음 회원가입 단계는 아직 연결되지 않았습니다." : "필수 약관에 모두 동의하면 누를 수 있습니다.")
                 .padding(.bottom, 32)
             }
             .padding(.horizontal, 20)
@@ -164,8 +170,18 @@ struct SignupConsentView: View {
     }
 }
 
-#Preview("회원가입 필수만 · 456:5589") {
+private struct ConsentButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+
+#Preview("회원가입 첫 화면 · 456:5500") {
     SignupConsentView()
+}
+
+#Preview("회원가입 필수만 · 456:5589") {
+    SignupConsentView(selectsRequired: true)
 }
 
 #Preview("전체 동의 · 456:5686") {
