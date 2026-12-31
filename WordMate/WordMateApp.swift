@@ -30,8 +30,10 @@ struct WordMateApp: App {
             MarketingConsentView { }
         } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-all-preview") {
             SignupConsentView(selectsAll: true)
-        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-none-preview") {
             SignupConsentView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
+            SignupConsentView(selectsRequired: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-terms-preview") {
             StudentTermsView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-history-preview") {
