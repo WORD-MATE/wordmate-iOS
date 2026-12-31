@@ -3,129 +3,90 @@ import SwiftUI
 struct StudentLoginView: View {
     @ScaledMetric(relativeTo: .title2) private var sloganSize = 24.0
     @ScaledMetric(relativeTo: .body) private var buttonLabelSize = 16.0
-    @State private var showsLoginAvailability = false
-
-    private let ink = Color(red: 21 / 255, green: 22 / 255, blue: 26 / 255)
-    private let lime = Color(red: 182 / 255, green: 227 / 255, blue: 35 / 255)
-    private let buttonFill = Color(red: 239 / 255, green: 240 / 255, blue: 242 / 255)
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(verbatim: "wordmate")
-                        .font(.system(size: 27, weight: .semibold))
-                        .tracking(-0.8)
+                    Image("HomeLogo")
+                        .resizable()
+                        .frame(width: 121.952, height: 19.11)
+                        .frame(height: 56)
                         .accessibilityLabel("워드메이트")
                         .accessibilityAddTraits(.isHeader)
 
                     Spacer(minLength: 24)
-                    hero
+                    Image("LoginMateMark")
+                        .accessibilityHidden(true)
                     Spacer(minLength: 24)
                     footer
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 12)
-                .padding(.bottom, max(8, 24 - geometry.safeAreaInsets.bottom))
+                .padding(.bottom, 24)
                 .frame(minHeight: geometry.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .foregroundStyle(ink)
+        .ignoresSafeArea(.container, edges: .bottom)
+        .foregroundStyle(StudentPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
     }
 
-    private var hero: some View {
-        Text(verbatim: "mate")
-            .font(.system(size: 120, weight: .black))
-            .tracking(-3)
-            .lineLimit(1)
-            .minimumScaleFactor(0.65)
-            .scaleEffect(x: 1.16, y: 1.20, anchor: .leading)
-            .frame(width: 246, height: 104, alignment: .leading)
-            .background(alignment: .bottomLeading) {
-                Rectangle()
-                    .fill(lime)
-                    .frame(height: 21)
-                    .padding(.bottom, 24)
-            }
-            .offset(y: -20)
-            .accessibilityHidden(true)
-    }
-
     private var footer: some View {
         VStack(alignment: .leading, spacing: 20) {
-            ViewThatFits(in: .horizontal) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("매일 10분,")
-                    HStack(spacing: 0) {
-                        Text("단어로 ")
-                        Text("겨루고")
-                            .background(alignment: .bottom) {
-                                Rectangle()
-                                    .fill(lime)
-                                    .frame(height: sloganSize * 0.48)
-                            }
-                        Text(" 성장하기")
-                    }
-                }
-                .fixedSize(horizontal: true, vertical: false)
+            slogan
 
-                Text("매일 10분,\n단어로 겨루고 성장하기")
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(.system(size: sloganSize, weight: .heavy))
-            .tracking(-0.6)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("매일 10분, 단어로 겨루고 성장하기")
+            NavigationLink {
+                SignupConsentView()
+            } label: {
+                HStack(spacing: 8) {
+                    DataGSMMark()
+                        .fill(StudentPalette.ink, style: FillStyle(eoFill: true))
+                        .frame(width: 16, height: 16)
+                        .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 8) {
-                NavigationLink {
-                    SignupConsentView()
-                } label: {
-                    Text("회원가입")
+                    Text("DataGSM으로 로그인")
                         .font(.system(size: buttonLabelSize, weight: .bold))
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(Color(red: 182 / 255, green: 227 / 255, blue: 35 / 255), in: RoundedRectangle(cornerRadius: 6))
-                        .foregroundStyle(Color(red: 21 / 255, green: 22 / 255, blue: 26 / 255))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .accessibilityHint("회원가입 약관 동의 화면으로 이동합니다.")
-
-                Button {
-                    showsLoginAvailability = true
-                } label: {
-                    HStack(spacing: 8) {
-                        DataGSMMark()
-                            .fill(ink, style: FillStyle(eoFill: true))
-                            .frame(width: 16, height: 16)
-                            .accessibilityHidden(true)
-
-                        Text("DataGSM으로 로그인")
-                            .font(.system(size: buttonLabelSize, weight: .bold))
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(buttonFill, in: RoundedRectangle(cornerRadius: 6))
-                    .contentShape(RoundedRectangle(cornerRadius: 6))
-                }
-                .buttonStyle(.plain)
-                .accessibilityHint("아직 연결되지 않은 로그인 기능을 안내합니다.")
-
-                if showsLoginAvailability {
-                    Text("DataGSM 로그인은 아직 연결되지 않았습니다.")
-                        .font(.footnote)
-                        .onAppear {
-                            AccessibilityNotification.Announcement(
-                                "DataGSM 로그인은 아직 연결되지 않았습니다."
-                            ).post()
-                        }
-                }
+                .padding(.horizontal, 20)
+                .frame(maxWidth: .infinity, minHeight: 56)
+                .background(StudentPalette.control, in: RoundedRectangle(cornerRadius: 6))
+                .contentShape(RoundedRectangle(cornerRadius: 6))
             }
+            .buttonStyle(.plain)
+            .accessibilityHint("약관 동의 화면으로 이동합니다.")
         }
+    }
+
+    private var slogan: some View {
+        ViewThatFits(in: .horizontal) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("매일 10분,")
+                    .frame(height: sloganSize * 1.28)
+                HStack(spacing: 0) {
+                    Text("단어로 ")
+                    Text("겨루고")
+                        .background(alignment: .bottom) {
+                            Rectangle()
+                                .fill(StudentPalette.lime)
+                                .frame(height: sloganSize * 0.48)
+                        }
+                    Text(" 성장하기")
+                }
+                .frame(height: sloganSize * 1.28)
+            }
+            .fixedSize(horizontal: true, vertical: false)
+
+            Text("매일 10분,\n단어로 겨루고 성장하기")
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.system(size: sloganSize, weight: .heavy))
+        .tracking(-0.96)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("매일 10분, 단어로 겨루고 성장하기")
     }
 }
 
