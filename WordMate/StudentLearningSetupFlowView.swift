@@ -34,7 +34,8 @@ struct StudentLearningSetupFlowView: View {
                 .font(.system(size: 14, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(LearningSetupPalette.secondary)
-                .frame(maxWidth: .infinity, minHeight: 25, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 21, alignment: .leading)
+                .padding(.top, 4)
                 .padding(.horizontal, 20)
 
             ScrollView {
@@ -79,10 +80,11 @@ struct StudentLearningSetupFlowView: View {
                 Image("LearningBackIcon")
                     .resizable()
                     .frame(width: 22, height: 22)
-                    .frame(width: 32, height: 40)
+                    .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(.leading, -8)
             .accessibilityLabel("뒤로")
 
             Text("학습 설정")
@@ -95,19 +97,7 @@ struct StudentLearningSetupFlowView: View {
             Button {
                 showNotice("알림")
             } label: {
-                Image("LearningBellIcon")
-                    .resizable()
-                    .frame(width: 22, height: 22)
-                    .frame(width: 40, height: 40)
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .topTrailing) {
-                        Circle()
-                            .fill(LearningSetupPalette.unread)
-                            .frame(width: 8, height: 8)
-                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .padding(.top, 8)
-                            .padding(.trailing, 9)
-                    }
+                StudentNotificationBell()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("알림")
@@ -148,28 +138,28 @@ struct StudentLearningSetupFlowView: View {
                     Spacer()
 
                     selectionMark(isSelected)
-                        .padding(.top, 1)
                 }
                 .frame(height: 48, alignment: .top)
 
                 Text(mode.title)
                     .font(.system(size: 16, weight: .bold))
-                    .tracking(-0.15)
                     .lineLimit(1)
+                    .frame(height: 24)
 
                 Text(mode.description)
                     .font(.system(size: 13, weight: .regular))
-                    .tracking(-0.15)
                     .foregroundStyle(LearningSetupPalette.secondary)
                     .lineLimit(1)
+                    .frame(height: 19.5)
 
                 Text(mode.reward)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(LearningSetupPalette.muted)
+                    .frame(height: 18)
                     .padding(.top, 6)
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 162.5, alignment: .leading)
+            .padding(17.5)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 isSelected ? LearningSetupPalette.selectedCard : LearningSetupPalette.card,
                 in: RoundedRectangle(cornerRadius: 8)
@@ -275,7 +265,7 @@ struct StudentLearningSetupFlowView: View {
                     if isSelected {
                         RoundedRectangle(cornerRadius: 4)
                             .fill(Color.white)
-                            .shadow(color: .black.opacity(0.22), radius: 1, x: 0, y: 1)
+                            .shadow(color: .black.opacity(0.25), radius: 1, x: 0, y: 1)
                     }
                 }
                 .contentShape(RoundedRectangle(cornerRadius: 4))
@@ -321,8 +311,9 @@ struct StudentLearningSetupFlowView: View {
             .accessibilityValue(shufflesQuestions ? "켬" : "끔")
             .accessibilityHint("문제 순서를 섞거나 단어팩 순서를 따릅니다.")
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 16)
+        .frame(height: 42.5)
+        .padding(.horizontal, 21)
+        .padding(.vertical, 17)
         .background(LearningSetupPalette.card, in: RoundedRectangle(cornerRadius: 8))
     }
 
@@ -338,8 +329,7 @@ struct StudentLearningSetupFlowView: View {
         } label: {
             Text(page == .mode ? "다음" : "\(selectedQuestionCount.startLabel) 시작하기")
                 .font(.system(size: 15, weight: .bold))
-                .tracking(-0.15)
-                .foregroundStyle(LearningSetupPalette.ink)
+                .foregroundStyle(StudentPalette.accentInk)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
                 .background(LearningSetupPalette.lime, in: RoundedRectangle(cornerRadius: 6))
@@ -347,12 +337,8 @@ struct StudentLearningSetupFlowView: View {
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 20)
-        .frame(height: 73)
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(LearningSetupPalette.separator)
-                .frame(height: 1)
-        }
+        .padding(.top, 13)
+        .padding(.bottom, 12)
         .accessibilityHint(page == .mode ? "출제 옵션을 선택하는 화면으로 이동합니다." : "현재 선택값으로 학습을 시작합니다.")
     }
 
@@ -472,8 +458,6 @@ private enum LearningSetupPalette {
     static let iconBackground = Color(red: 232 / 255, green: 233 / 255, blue: 234 / 255)
     static let radioBorder = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
-    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
-    static let separator = Color(red: 229 / 255, green: 231 / 255, blue: 234 / 255)
 }
 
 #Preview("학습 방식") {
