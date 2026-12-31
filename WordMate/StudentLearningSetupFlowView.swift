@@ -186,21 +186,7 @@ struct StudentLearningSetupFlowView: View {
     private func modeIcon(_ mode: LearningMode) -> some View {
         switch mode {
         case .flashcards:
-            ZStack(alignment: .topLeading) {
-                Image("LearningFlashcardVector")
-                    .resizable()
-                    .frame(width: 8.45, height: 15.02)
-                    .offset(x: 10.26, y: 6.11)
-                Image("LearningFlashcardDetail")
-                    .resizable()
-                    .frame(width: 11.63, height: 17.06)
-                    .offset(x: 5.44, y: 1.92)
-                Image("LearningFlashcardMark")
-                    .resizable()
-                    .frame(width: 1.59, height: 1.98)
-                    .offset(x: 13.70, y: 9.39)
-            }
-            .frame(width: 24, height: 24, alignment: .topLeading)
+            LearningFlashcardIcon()
         case .multipleChoice:
             Image("LearningChoiceIcon")
                 .resizable()
