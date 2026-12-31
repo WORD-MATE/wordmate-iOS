@@ -1,16 +1,16 @@
 import SwiftUI
 
 struct FriendAchievements: View {
-    private let achievements = [
-        ("첫걸음", "AchievementFirstIcon"),
-        ("7일 연속 학습", "AchievementStreakIcon"),
-        ("30일 연속 학습", "AchievementStreakIcon"),
-        ("단어 100개", "AchievementWordsIcon"),
-        ("단어 1000개", "AchievementWordsIcon"),
-        ("오답 정복", "AchievementWrongIcon"),
-        ("나만의 단어팩", "AchievementPackIcon"),
-        ("첫 승리", "AchievementWinIcon"),
-        ("대결 10승", "AchievementBattleIcon")
+    private let achievements: [(String, AchievementIconKind)] = [
+        ("첫걸음", .first),
+        ("7일 연속 학습", .streak),
+        ("30일 연속 학습", .streak),
+        ("단어 100개", .words),
+        ("단어 1000개", .words),
+        ("오답 정복", .wrong),
+        ("나만의 단어팩", .pack),
+        ("첫 승리", .win),
+        ("대결 10승", .battle)
     ]
 
     var body: some View {
@@ -25,9 +25,7 @@ struct FriendAchievements: View {
             WordFlowLayout(spacing: 7.5, lineSpacing: 8) {
                 ForEach(achievements, id: \.0) { title, icon in
                     HStack(spacing: 6) {
-                        Image(icon)
-                            .resizable()
-                            .frame(width: 20, height: 20)
+                        AchievementIcon(kind: icon, size: 20)
                             .accessibilityHidden(true)
 
                         Text(title)

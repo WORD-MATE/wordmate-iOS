@@ -5,9 +5,7 @@ struct AchievementCard: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(achievement.icon)
-                .resizable()
-                .frame(width: achievement.iconSize.width, height: achievement.iconSize.height)
+            AchievementIcon(kind: achievement.icon)
                 .opacity(achievement.dimsIcon ? 0.45 : 1)
                 .frame(width: 48, height: 48)
                 .background(StudentPalette.iconTile, in: RoundedRectangle(cornerRadius: 6))
