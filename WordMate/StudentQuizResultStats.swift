@@ -15,12 +15,14 @@ struct StudentQuizResultStats: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.system(size: 13, weight: .regular))
-                .tracking(-0.1)
+                .tracking(-0.15)
                 .foregroundStyle(QuizResultPalette.muted)
+                .frame(height: 19.5)
             Text(value)
                 .font(.system(size: 26, weight: .heavy))
                 .tracking(-0.78)
                 .foregroundStyle(tint)
+                .frame(height: 39)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: 62.5, alignment: .topLeading)

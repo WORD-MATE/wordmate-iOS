@@ -48,8 +48,8 @@ struct StudentQuizResultView: View {
                     wordList
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 7)
-                .padding(.bottom, 24)
+                .padding(.top, 8)
+                .padding(.bottom, 32)
                 .frame(maxWidth: 560, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
@@ -64,12 +64,12 @@ struct StudentQuizResultView: View {
                 .font(.system(size: 15, weight: .regular))
                 .tracking(-0.15)
                 .foregroundStyle(QuizResultPalette.muted)
-                .frame(height: 23, alignment: .topLeading)
+                .frame(height: 22.5)
 
             Text(QuizResultContent.title)
                 .font(.system(size: 28, weight: .heavy))
                 .tracking(-0.98)
-                .frame(height: 42, alignment: .topLeading)
+                .frame(height: 42)
 
             StudentQuizResultScore()
 
@@ -87,12 +87,14 @@ struct StudentQuizResultView: View {
             } label: {
                 HStack(spacing: 2) {
                     Text("틀린 1개는 오답노트에 담았어요")
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
+                    Image("TeacherNextIcon")
+                        .resizable()
+                        .frame(width: 16, height: 16)
                 }
                 .font(.system(size: 13, weight: .semibold))
                 .tracking(-0.15)
-                .foregroundStyle(QuizResultPalette.muted)
+                .foregroundStyle(StudentPalette.muted)
+                .frame(height: 19.5)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -125,8 +127,8 @@ struct StudentQuizResultView: View {
         VStack(spacing: 0) {
             HStack {
                 Text("푼 단어 \(QuizResultContent.words.count)")
-                    .font(.system(size: 16, weight: .semibold))
-                    .tracking(-0.2)
+                    .font(.system(size: 16, weight: .bold))
+                    .tracking(-0.15)
 
                 Spacer(minLength: 8)
 
@@ -153,29 +155,23 @@ struct StudentQuizResultView: View {
                 .accessibilityLabel("틀린 단어만 보기")
                 .accessibilityValue(showsIncorrectOnly ? "켜짐" : "꺼짐")
             }
-            .frame(height: 24)
+            .frame(height: 26)
 
             VStack(spacing: 0) {
-                ForEach(Array(visibleWords.enumerated()), id: \.offset) { index, word in
+                ForEach(visibleWords) { word in
+                    divider
                     StudentQuizResultWordRow(word: word)
-                        .overlay(alignment: .bottom) {
-                            if index < visibleWords.count - 1 {
-                                Rectangle()
-                                    .fill(QuizResultPalette.divider)
-                                    .frame(height: 1)
-                            }
-                        }
                 }
             }
             .padding(.top, 8)
-            .overlay(alignment: .top) {
-                Rectangle()
-                    .fill(QuizResultPalette.divider)
-                    .frame(height: 1)
-                    .offset(y: 8)
-            }
         }
         .animation(.easeInOut(duration: 0.18), value: showsIncorrectOnly)
+    }
+
+    private var divider: some View {
+        Rectangle()
+            .fill(QuizResultPalette.divider)
+            .frame(height: 1)
     }
 }
 
