@@ -194,6 +194,8 @@ struct WordMateApp: App {
             }
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-question-preview") {
             StudentMultipleChoiceQuestionView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-notification-preview") {
+            StudentMainView(initiallyShowsNotifications: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-back-preview") {
             StudentFlashcardView(initiallyFlipped: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-preview") {
