@@ -23,6 +23,9 @@ struct TeacherStudentSheet: View {
 
                 TeacherStudentMissedWords(words: record.missedWords)
                     .padding(.top, 20)
+            } else {
+                TeacherEmptyRecord()
+                    .padding(.top, 20)
             }
 
             Button(action: onClose) {
@@ -38,4 +41,8 @@ struct TeacherStudentSheet: View {
 
 #Preview("열심히 하는 사람 · 932:24889") {
     TeacherStudentSheet(student: TeacherStudent.samples[0], className: "1학년 3반") { }
+}
+
+#Preview("안하는 사람 · 932:23724") {
+    TeacherStudentSheet(student: TeacherStudent.samples[1], className: "1학년 3반") { }
 }
