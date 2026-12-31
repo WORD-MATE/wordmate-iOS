@@ -21,21 +21,21 @@ struct StudentQuizCorrectFeedbackPanel: View {
                         .font(.system(size: 15, weight: .bold))
                         .tracking(-0.15)
                         .foregroundStyle(QuizQuestionPalette.ink)
-                        .frame(height: 22, alignment: .topLeading)
+                        .frame(height: 22)
 
                     Text(QuizQuestionContent.correctExample)
                         .font(.system(size: 14, weight: .regular))
                         .tracking(-0.15)
-                        .foregroundStyle(QuizQuestionPalette.muted)
+                        .foregroundStyle(StudentPalette.description)
                         .lineLimit(1)
-                        .frame(height: 23, alignment: .topLeading)
+                        .frame(height: 21)
                         .padding(.top, 2)
                 }
 
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: 59, alignment: .topLeading)
+            .frame(height: 45, alignment: .topLeading)
             .padding(.bottom, 14)
 
             Button(action: onNext) {
