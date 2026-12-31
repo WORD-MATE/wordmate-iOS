@@ -3,8 +3,12 @@ import SwiftUI
 struct StudentMainView: View {
     @State private var noticeTitle = ""
     @State private var showsNotice = false
-    @State private var showsNotifications = false
+    @State private var showsNotifications: Bool
     @State private var showsWrongNote = false
+
+    init(initiallyShowsNotifications: Bool = false) {
+        _showsNotifications = State(initialValue: initiallyShowsNotifications)
+    }
 
     var body: some View {
         Group {
