@@ -32,7 +32,7 @@ struct StudentWordPackView: View {
             wordCount: 50,
             title: "토익 빈출 동사",
             description: "Part 5·6 자주 나오는 동사",
-            progress: nil
+            progress: 0
         )
     ]
 
@@ -61,12 +61,12 @@ struct StudentWordPackView: View {
                         if visibleWordPacks.isEmpty {
                             emptySearchResult
                         } else {
-                            VStack(spacing: 14) {
+                            VStack(spacing: 12) {
                                 ForEach(visibleWordPacks) { pack in
                                     packCard(pack)
                                 }
                             }
-                            .padding(.top, 2)
+                            .padding(.top, 8)
                         }
                     }
                     .padding(.horizontal, 20)
@@ -81,13 +81,13 @@ struct StudentWordPackView: View {
             if showsNotifications {
                 StudentNotificationOverlay(onAction: showNotice)
                     .padding(.horizontal, 20)
-                    .padding(.top, 52)
+                    .padding(.top, 60)
                     .transition(.opacity.combined(with: .move(edge: .top)))
                     .zIndex(1)
             }
         }
         .ignoresSafeArea(.container, edges: .bottom)
-        .foregroundStyle(StudentMainPalette.ink)
+        .foregroundStyle(StudentPalette.ink)
         .background(Color.white.ignoresSafeArea())
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsWordPackDetail) {
@@ -114,19 +114,7 @@ struct StudentWordPackView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image("MyWordPackBellIcon")
-                    .resizable()
-                    .frame(width: 22, height: 22)
-                    .frame(width: 40, height: 40)
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .topTrailing) {
-                        Circle()
-                            .fill(WordPackPalette.unread)
-                            .frame(width: 8, height: 8)
-                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .padding(.top, 8)
-                            .padding(.trailing, 9)
-                    }
+                StudentNotificationBell()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("알림")
@@ -247,69 +235,15 @@ struct StudentWordPackView: View {
 
     private func packCard(_ pack: WordPackSample) -> some View {
         StudentMainNoticeButton(title: pack.title, onAction: openWordPack) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 6) {
-                    Text("\(pack.wordCount)단어")
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(StudentMainPalette.muted)
-                        .padding(.horizontal, 7)
-                        .frame(height: 22)
-                        .background(Color(red: 235 / 255, green: 237 / 255, blue: 240 / 255), in: RoundedRectangle(cornerRadius: 3))
-
-                    if let completionLabel = pack.completionLabel {
-                        Text(completionLabel)
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(StudentMainPalette.muted)
-                            .padding(.horizontal, 7)
-                            .frame(height: 22)
-                            .background(Color(red: 235 / 255, green: 237 / 255, blue: 240 / 255), in: RoundedRectangle(cornerRadius: 3))
-                    }
-
-                    Spacer(minLength: 0)
-                }
-
-                Text(pack.title)
-                    .font(.system(size: 16, weight: .bold))
-                    .tracking(-0.25)
-                    .foregroundStyle(StudentMainPalette.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85)
-
-                Text(pack.description)
-                    .font(.system(size: 12, weight: .regular))
-                    .foregroundStyle(StudentMainPalette.muted)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85)
-
-                if let progress = pack.progress {
-                    HStack(spacing: 8) {
-                        GeometryReader { geometry in
-                            ZStack(alignment: .leading) {
-                                Capsule()
-                                    .fill(Color(red: 229 / 255, green: 232 / 255, blue: 235 / 255))
-                                Capsule()
-                                    .fill(StudentMainPalette.lime)
-                                    .frame(width: geometry.size.width * progress)
-                            }
-                        }
-                        .frame(height: 4)
-
-                        Text("\(Int((progress * 100).rounded()))%")
-                            .font(.system(size: 11, weight: .regular))
-                            .foregroundStyle(StudentMainPalette.muted)
-                            .monospacedDigit()
-                    }
-                    .padding(.top, 6)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("학습 진행률 \(Int((progress * 100).rounded()))퍼센트")
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 18)
-            .frame(maxWidth: .infinity, minHeight: 140, alignment: .leading)
-            .background(StudentMainPalette.card, in: RoundedRectangle(cornerRadius: 8))
-            .contentShape(RoundedRectangle(cornerRadius: 8))
+            StudentWordPackCard(
+                wordCount: pack.wordCount,
+                title: pack.title,
+                description: pack.description,
+                progress: pack.progress,
+                status: pack.completionLabel
+            )
         }
+        .accessibilityValue("학습 진행률 \(Int((pack.progress * 100).rounded()))퍼센트")
         .accessibilityHint("단어팩 기능 안내를 표시합니다.")
     }
 
@@ -331,7 +265,6 @@ private enum WordPackPalette {
     static let controlBackground = Color(red: 239 / 255, green: 241 / 255, blue: 243 / 255)
     static let placeholder = Color(red: 115 / 255, green: 122 / 255, blue: 131 / 255)
     static let filterText = Color(red: 91 / 255, green: 98 / 255, blue: 108 / 255)
-    static let unread = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
     static let selectedFilter = Color(red: 18 / 255, green: 20 / 255, blue: 23 / 255)
 }
 
@@ -341,7 +274,7 @@ private struct WordPackSample: Identifiable {
     var completionLabel: String?
     let title: String
     let description: String
-    let progress: Double?
+    let progress: Double
 }
 
 #Preview("단어팩 기본 단어팩") {
