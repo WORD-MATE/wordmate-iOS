@@ -204,6 +204,8 @@ struct WordMateApp: App {
             StudentTypedAnswerWrongView(submittedAnswer: "ㅇ", onClose: { })
         } else if ProcessInfo.processInfo.arguments.contains("-show-typed-answer-preview") {
             StudentTypedAnswerView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-learning-options-preview") {
+            StudentLearningSetupFlowView(initialPage: .options)
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
             StudentLearningSetupFlowView()
         } else {
