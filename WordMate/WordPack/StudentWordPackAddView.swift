@@ -75,10 +75,11 @@ struct StudentWordPackAddView: View {
                 Image("WordPackDetailBackIcon")
                     .resizable()
                     .frame(width: 22, height: 22)
-                    .frame(width: 32, height: 40)
+                    .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(.leading, -8)
             .accessibilityLabel("뒤로")
 
             Text("단어 추가")
