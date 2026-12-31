@@ -11,6 +11,7 @@ struct StudentQuizWrongQuestionCard: View {
                 .foregroundStyle(QuizQuestionPalette.muted)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
+                .frame(height: 19.5)
 
             HStack(spacing: 4) {
                 Text(QuizWrongAnswerContent.word)
