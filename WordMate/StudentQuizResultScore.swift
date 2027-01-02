@@ -7,10 +7,12 @@ struct StudentQuizResultScore: View {
                 .font(.system(size: 96, weight: .heavy))
                 .tracking(-0.75)
                 .foregroundStyle(QuizQuestionPalette.ink)
+                .frame(height: 96)
             Text("%")
                 .font(.system(size: 32, weight: .heavy))
                 .foregroundStyle(QuizResultPalette.muted)
-                .offset(x: 127, y: 54)
+                .frame(height: 32)
+                .offset(x: 126.75, y: 54.5)
         }
         .frame(maxWidth: .infinity, minHeight: 96, maxHeight: 96, alignment: .topLeading)
         .accessibilityElement(children: .combine)

@@ -14,7 +14,9 @@ struct WordMateApp: App {
     @ViewBuilder
     private var rootView: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-show-teacher-absent-preview") {
+        if ProcessInfo.processInfo.arguments.contains("-show-main-preview") {
+            StudentMainView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-absent-preview") {
             TeacherDashboardView(openedStudent: TeacherStudent.samples[1])
         } else if ProcessInfo.processInfo.arguments.contains("-show-teacher-student-preview") {
             TeacherDashboardView(openedStudent: TeacherStudent.samples[0])
@@ -30,8 +32,10 @@ struct WordMateApp: App {
             MarketingConsentView { }
         } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-all-preview") {
             SignupConsentView(selectsAll: true)
-        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-none-preview") {
             SignupConsentView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-signup-consent-preview") {
+            SignupConsentView(selectsRequired: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-terms-preview") {
             StudentTermsView()
         } else if ProcessInfo.processInfo.arguments.contains("-show-inquiry-history-preview") {
@@ -194,6 +198,8 @@ struct WordMateApp: App {
             }
         } else if ProcessInfo.processInfo.arguments.contains("-show-quiz-question-preview") {
             StudentMultipleChoiceQuestionView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-notification-preview") {
+            StudentMainView(initiallyShowsNotifications: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-back-preview") {
             StudentFlashcardView(initiallyFlipped: true)
         } else if ProcessInfo.processInfo.arguments.contains("-show-flashcard-preview") {
@@ -202,6 +208,8 @@ struct WordMateApp: App {
             StudentTypedAnswerWrongView(submittedAnswer: "ㅇ", onClose: { })
         } else if ProcessInfo.processInfo.arguments.contains("-show-typed-answer-preview") {
             StudentTypedAnswerView()
+        } else if ProcessInfo.processInfo.arguments.contains("-show-learning-options-preview") {
+            StudentLearningSetupFlowView(initialPage: .options)
         } else if ProcessInfo.processInfo.arguments.contains("-show-learning-setup-preview") {
             StudentLearningSetupFlowView()
         } else {

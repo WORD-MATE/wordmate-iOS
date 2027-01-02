@@ -127,10 +127,11 @@ struct StudentWordPackDetailView: View {
                 Image("WordPackDetailBackIcon")
                     .resizable()
                     .frame(width: 22, height: 22)
-                    .frame(width: 32, height: 40)
+                    .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(.leading, -8)
             .accessibilityLabel("뒤로")
 
             Text(kind.title)
@@ -458,13 +459,6 @@ struct StudentWordPackDetailView: View {
         .padding(.top, 13)
         .padding(.bottom, 12)
         .background(Color.white)
-        .overlay(alignment: .top) {
-            if kind == .mine {
-                Rectangle()
-                    .fill(WordPackDetailPalette.border)
-                    .frame(height: 1)
-            }
-        }
     }
 
     private var addWordButton: some View {

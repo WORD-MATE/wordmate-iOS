@@ -4,7 +4,7 @@ struct StudentQuizResultWordRow: View {
     let word: QuizResultWord
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 14) {
             ZStack {
                 Circle()
                     .fill(word.isCorrect ? QuizQuestionPalette.lime : QuizQuestionPalette.wrong)
@@ -22,13 +22,13 @@ struct StudentQuizResultWordRow: View {
                     .tracking(-0.17)
                     .lineSpacing(0)
                     .foregroundStyle(QuizQuestionPalette.ink)
-                    .frame(height: 25.5, alignment: .topLeading)
+                    .frame(height: 25.5)
                 Text("\(word.meaning), \(word.derivatives)")
                     .font(.system(size: 14, weight: .regular))
                     .tracking(-0.15)
                     .foregroundStyle(QuizResultPalette.muted)
+                    .frame(height: 21)
                     .padding(.top, 2)
-                    .frame(height: 23, alignment: .topLeading)
             }
             Spacer(minLength: 0)
         }

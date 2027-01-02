@@ -113,7 +113,7 @@ struct StudentWrongNoteView: View {
             if showsNotifications {
                 StudentNotificationOverlay(onAction: onAction)
                     .padding(.horizontal, 20)
-                    .padding(.top, 56)
+                    .padding(.top, 60)
                     .transition(.opacity.combined(with: .move(edge: .top)))
                     .zIndex(1)
             }
@@ -157,18 +157,7 @@ struct StudentWrongNoteView: View {
                     showsNotifications.toggle()
                 }
             } label: {
-                Image("WrongNoteBellIcon")
-                    .resizable()
-                    .frame(width: 22, height: 22)
-                    .frame(width: 40, height: 40)
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .topLeading) {
-                        Circle()
-                            .fill(WrongNotePalette.notificationRed)
-                            .frame(width: 8, height: 8)
-                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                            .offset(x: 23, y: 8)
-                    }
+                StudentNotificationBell()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("알림")
@@ -184,9 +173,10 @@ struct StudentWrongNoteView: View {
         Text("틀린 단어는 문제 방식별로 따로 보관돼요. 외운 단어는 졸업시켜 정리하세요.")
             .font(.system(size: 14, weight: .regular))
             .tracking(-0.15)
-            .lineSpacing(4)
+            .lineSpacing(4.3)
             .foregroundStyle(WrongNotePalette.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
+            .frame(minHeight: 42)
             .accessibilityIdentifier("wrong-note-description")
     }
 
@@ -212,23 +202,19 @@ struct StudentWrongNoteView: View {
                 selectedWordIDs.removeAll()
             }
         } label: {
-            HStack(spacing: 4) {
-                Text(title)
-                Text("\(count)")
-                    .opacity(isSelected ? 0.64 : 0.58)
-            }
-            .font(.system(size: 13, weight: isSelected ? .bold : .semibold))
-            .tracking(-0.15)
-            .foregroundStyle(isSelected ? WrongNotePalette.ink : WrongNotePalette.muted)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                if isSelected {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(Color.white)
-                        .shadow(color: .black.opacity(0.14), radius: 2, x: 0, y: 1)
+            Text("\(title) \(count)")
+                .font(.system(size: 13, weight: .bold))
+                .tracking(-0.15)
+                .foregroundStyle(isSelected ? WrongNotePalette.ink : WrongNotePalette.muted)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background {
+                    if isSelected {
+                        RoundedRectangle(cornerRadius: 4)
+                            .fill(Color.white)
+                            .shadow(color: .black.opacity(0.25), radius: 1, x: 0, y: 1)
+                    }
                 }
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 4))
+                .contentShape(RoundedRectangle(cornerRadius: 4))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(title) \(count)개")
@@ -388,7 +374,7 @@ struct StudentWrongNoteView: View {
                     if isSelected {
                         RoundedRectangle(cornerRadius: 4)
                             .fill(Color.white)
-                            .shadow(color: .black.opacity(0.16), radius: 2, x: 0, y: 1)
+                            .shadow(color: .black.opacity(0.25), radius: 1, x: 0, y: 1)
                     }
                 }
                 .contentShape(RoundedRectangle(cornerRadius: 4))
@@ -464,7 +450,8 @@ struct StudentWrongNoteView: View {
 
                     selectionMark(isSelected: isSelected)
                 }
-                .frame(height: 26)
+                .frame(height: 22)
+                .padding(.bottom, 4)
 
                 Text(word.word)
                     .font(.system(size: 17, weight: .heavy))
@@ -494,6 +481,7 @@ struct StudentWrongNoteView: View {
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(WrongNotePalette.wrongRed)
                     }
+                    .frame(height: 18)
 
                     Text("\(word.source) · \(word.dateText)")
                         .font(.system(size: 12, weight: .regular))
@@ -501,10 +489,10 @@ struct StudentWrongNoteView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                         .foregroundStyle(WrongNotePalette.muted)
+                        .frame(height: 18)
                 }
-                .padding(.top, 6)
             }
-            .padding(14)
+            .padding(15)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 169)
             .background(isSelected ? WrongNotePalette.selectedCard : WrongNotePalette.card, in: RoundedRectangle(cornerRadius: 8))
@@ -650,7 +638,6 @@ private enum WrongNotePalette {
     static let lime = Color(red: 182 / 255, green: 224 / 255, blue: 42 / 255)
     static let selectionBorder = Color(red: 196 / 255, green: 201 / 255, blue: 207 / 255)
     static let wrongRed = Color(red: 193 / 255, green: 61 / 255, blue: 44 / 255)
-    static let notificationRed = Color(red: 240 / 255, green: 62 / 255, blue: 62 / 255)
 }
 
 #Preview("오답노트") {

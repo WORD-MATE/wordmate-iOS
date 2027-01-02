@@ -32,15 +32,19 @@ struct XPEntryRow: View {
     }
 
     private var categoryIcon: some View {
-        let icon = entry.category.icon
-
-        return Image(icon.name)
-            .resizable()
-            .frame(width: icon.size.width, height: icon.size.height)
-            .offset(x: icon.x, y: icon.y)
-            .frame(width: 24, height: 24, alignment: .topLeading)
-            .frame(width: 44, height: 44)
-            .background(StudentPalette.iconTile, in: RoundedRectangle(cornerRadius: 6))
-            .accessibilityHidden(true)
+        Group {
+            if let icon = entry.category.icon {
+                Image(icon.name)
+                    .resizable()
+                    .frame(width: icon.size.width, height: icon.size.height)
+                    .offset(x: icon.x, y: icon.y)
+                    .frame(width: 24, height: 24, alignment: .topLeading)
+            } else {
+                LearningFlashcardIcon()
+            }
+        }
+        .frame(width: 44, height: 44)
+        .background(StudentPalette.iconTile, in: RoundedRectangle(cornerRadius: 6))
+        .accessibilityHidden(true)
     }
 }

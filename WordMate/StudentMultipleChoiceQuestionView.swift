@@ -107,7 +107,8 @@ struct StudentMultipleChoiceQuestionView: View {
         VStack(spacing: 0) {
             StudentQuizProgressHeader(
                 onClose: showExitConfirmation,
-                currentQuestion: questionNumber
+                currentQuestion: questionNumber,
+                completedQuestions: savedQuestionCount
             )
 
             ScrollView {
